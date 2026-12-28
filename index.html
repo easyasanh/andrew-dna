@@ -3,303 +3,336 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Andrew Hariz — Genome &amp; Ancestry Atlas</title>
-  <meta name="description" content="An interactive visualization of Andrew Hariz's 23andMe chromosome painting, ancestry composition, traits, wellness profile, and DNA pedigree." />
+  <title>SPECIMEN AH-23 — Andrew Hariz Genomic Archive</title>
+  <meta name="description" content="Swiss archival visualization of Andrew Hariz's 23andMe genome, sub-regional ancestry, timeline, historical matches, traits, and 5-generation DNA pedigree." />
   <link rel="canonical" href="https://andrew.hariz.co.uk/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
-  <!-- Sticky Navigation -->
+  <!-- Masthead -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span class="brand-name">Andrew Hariz</span>
-        <span class="brand-sub">DNA Atlas</span>
+        <span class="brand-code mono">SPECIMEN AH-23</span>
+        <span class="brand-name">ANDREW HARIZ</span>
       </a>
       <nav class="site-nav" aria-label="Primary">
-        <a href="#genome" class="nav-link">Genome</a>
-        <a href="#atlas" class="nav-link">Atlas</a>
-        <a href="#traits" class="nav-link">Traits</a>
-        <a href="#pedigree" class="nav-link">Pedigree</a>
+        <a href="#genome" class="nav-link">01 GENOME</a>
+        <a href="#atlas" class="nav-link">02 ATLAS</a>
+        <a href="#timeline" class="nav-link">03 TIMELINE</a>
+        <a href="#historical" class="nav-link">04 HISTORICAL</a>
+        <a href="#traits" class="nav-link">05 TRAITS</a>
+        <a href="#pedigree" class="nav-link">06 PEDIGREE</a>
       </nav>
-      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light/dark mode">
-        <svg id="theme-icon-sun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-        </svg>
-        <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
+      <button id="theme-toggle" class="icon-btn mono" type="button" aria-label="Toggle inverted theme">
+        INVERT
       </button>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
+    <!-- Hero Specimen Header -->
     <section class="hero container">
-      <div class="hero-kicker">23andMe Personal Genomic Archive · Dec 2026</div>
-      <h1 class="hero-title">Two Strands, <em>Two Worlds</em></h1>
-      <p class="hero-lead">
-        Across all 23 chromosome pairs, one strand traces cleanly to the British &amp; Irish Isles while its partner weaves a tapestry across the Levant, Cyprus, the Balkans, and the Eastern Mediterranean.
-      </p>
+      <div class="hero-grid">
+        <div class="hero-main">
+          <div class="kicker mono">23ANDME GENOMIC ARCHIVE · UPDATED 2025-09-18 · 100.0% ASSIGNED</div>
+          <h1 class="hero-title">TWO STRANDS,<br />TWO WORLDS.</h1>
+          <p class="hero-lead">
+            Diploid genomic record across 23 chromosome pairs, 7 Levantine genetic groups, 45 sub-national regions, 21 historical DNA matches (1527 BCE–1504 CE), 45 biological traits, and 5 generations of reconstructed pedigree.
+          </p>
+        </div>
 
-      <!-- Key Stats Ribbon -->
-      <div class="stats-ribbon">
-        <div class="stat-card">
-          <div class="stat-label">European</div>
-          <div class="stat-value" style="color: var(--accent-eu)">57.7%</div>
-          <div class="stat-meta">51.7% British &amp; Irish · 6.0% Med/Balkan</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Western Asian &amp; N. African</div>
-          <div class="stat-value" style="color: var(--accent-wana)">42.3%</div>
-          <div class="stat-meta">37.4% Levantine · 4.9% Cypriot</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Deep Lineages</div>
-          <div class="stat-value mono">H <span class="stat-sep">/</span> J-L26</div>
-          <div class="stat-meta">Maternal mtDNA · Paternal Y-DNA</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Neanderthal Variants</div>
-          <div class="stat-value" style="color: var(--accent-purple)">Bottom 2%</div>
-          <div class="stat-meta">Fewer variants than 98% of customers</div>
+        <div class="hero-metrics">
+          <div class="metric-cell">
+            <div class="metric-label mono">EUROPEAN</div>
+            <div class="metric-val" style="color: var(--ink-blue)">57.7%</div>
+            <div class="metric-sub mono">51.7% BRITISH &amp; IRISH</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-label mono">W. ASIAN / N. AFRICAN</div>
+            <div class="metric-val" style="color: var(--ink-red)">42.3%</div>
+            <div class="metric-sub mono">37.4% LEVANTINE · 4.9% CYPRIOT</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-label mono">HAPLOGROUPS</div>
+            <div class="metric-val mono">H / J-L26</div>
+            <div class="metric-sub mono">1 IN 16 · 1 IN 29</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-label mono">NEANDERTHAL</div>
+            <div class="metric-val mono" style="color: var(--ink-ochre)">194</div>
+            <div class="metric-sub mono">OF 7,462 VARIANTS (&lt;2%)</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-label mono">HISTORICAL MATCHES</div>
+            <div class="metric-val mono">21</div>
+            <div class="metric-sub mono">1527 BCE – 1504 CE</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-label mono">SUB-REGIONS</div>
+            <div class="metric-val mono" style="color: var(--ink-green)">45</div>
+            <div class="metric-sub mono">7 LEVANTINE GROUPS</div>
+          </div>
         </div>
       </div>
 
-      <!-- Dual Strand Proportional Bar -->
-      <div class="hero-bar-wrap" aria-label="Overall ancestry split">
-        <div class="hero-bar" id="hero-ancestry-bar"></div>
-        <div class="hero-bar-legend" id="hero-bar-legend"></div>
+      <!-- Proportional Ancestry Strip -->
+      <div class="specimen-strip">
+        <div class="strip-bar" id="hero-ancestry-bar"></div>
+        <div class="strip-legend mono" id="hero-bar-legend"></div>
       </div>
     </section>
 
-    <!-- ===================== SECTION 1: GENOME KARYOTYPE & CIRCOS ===================== -->
+    <!-- ===================== 01. CHROMOSOME PAINTING ===================== -->
     <section id="genome" class="chapter container">
       <div class="chapter-header">
         <div>
-          <div class="chapter-num">01 · Chromosome Painting</div>
-          <h2 class="chapter-title">The 23-Pair Chromosomal Mosaic</h2>
+          <div class="kicker mono">FIG. 01 · DIPLOID CHROMOSOME PAINTING &amp; PARENTAL PHASING</div>
+          <h2 class="chapter-title">23-Pair Chromosomal Mosaic</h2>
           <p class="chapter-desc">
-            Every autosome pairs a maternal British &amp; Irish chromatid (verified by your 100% English X chromosome) with a paternal Eastern Mediterranean &amp; Levantine chromatid. Hover or click any band to inspect exact megabase coordinates.
+            Every autosome pairs a maternal British &amp; Irish chromatid (51.4% total, confirmed by 100% English chrX) with a paternal Eastern Mediterranean &amp; Levantine chromatid (48.6% total).
           </p>
         </div>
         <div class="controls-row">
-          <div class="segmented-control" role="group" aria-label="Genome view mode">
-            <button id="btn-linear" class="seg-btn active" type="button">Linear Karyotype</button>
-            <button id="btn-circos" class="seg-btn" type="button">Circular (Circos)</button>
+          <div class="segmented" role="group" aria-label="Genome view mode">
+            <button id="btn-linear" class="seg-btn active" type="button">LINEAR</button>
+            <button id="btn-circos" class="seg-btn" type="button">CIRCOS</button>
           </div>
-          <select id="strand-select" class="select-input" aria-label="Filter parental strand">
-            <option value="all">Both Parental Strands</option>
-            <option value="maternal">Maternal Strand (Isles)</option>
-            <option value="paternal">Paternal Strand (Med / Levant)</option>
+          <select id="strand-select" class="select-input mono" aria-label="Filter parental strand">
+            <option value="all">BOTH STRANDS</option>
+            <option value="maternal">MATERNAL (51.4%)</option>
+            <option value="paternal">PATERNAL (48.6%)</option>
           </select>
         </div>
       </div>
 
-      <div class="card">
-        <div id="karyotype-legend" class="chip-bar" aria-label="Filter by population"></div>
+      <!-- Parental Inheritance Split Bar -->
+      <div class="parental-grid" id="parental-inheritance"></div>
+
+      <div class="frame-box">
+        <div id="karyotype-legend" class="chip-bar"></div>
         <div class="viz-split">
           <div class="viz-main">
             <div id="karyotype-canvas" class="svg-scroll"></div>
           </div>
-          <aside class="inspector-panel">
-            <div class="inspector-heading">Segment Inspector</div>
-            <div id="segment-inspector" class="inspector-body">
-              <p class="muted">Hover or click any chromosome segment to inspect its exact base-pair coordinates, megabase span, and parental strand.</p>
-            </div>
-            <div class="inspector-divider"></div>
-            <div class="inspector-heading">Key Genomic Patterns</div>
-            <ul class="mini-facts">
-              <li><strong>12 pure Levantine</strong> paternal autosomes (chr2, 4, 5, 9, 11, 12, 14–16, 19, 21, 22).</li>
-              <li><strong>Pure Scottish</strong> maternal copies on <strong>chr6</strong> &amp; <strong>chr17</strong>.</li>
+          <aside class="inspector-col">
+            <div class="panel-label mono">SEGMENT INSPECTOR</div>
+            <div id="segment-inspector" class="inspector-body"></div>
+            <div class="rule-h"></div>
+            <div class="panel-label mono">OBSERVATIONS</div>
+            <ul class="facts-list">
+              <li><strong>12 autosomes</strong> are 100% Levantine end-to-end on the paternal strand.</li>
+              <li><strong>chr6 &amp; chr17</strong> maternal copies are 100% Scottish.</li>
               <li><strong>chr10 paternal</strong> is 94% Cypriot capped with Maltese.</li>
-              <li><strong>chr1 paternal</strong> is the most recombinantly diverse (11 segments across 6 populations).</li>
+              <li><strong>chr1 paternal</strong> spans 11 segments across 6 populations.</li>
             </ul>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- ===================== SECTION 2: MIGRATION ATLAS ===================== -->
+    <!-- ===================== 02. MIGRATION ATLAS & SUB-REGIONS ===================== -->
     <section id="atlas" class="chapter container">
       <div class="chapter-header">
         <div>
-          <div class="chapter-num">02 · Geographic Origins &amp; Deep Time</div>
-          <h2 class="chapter-title">Isles-to-Levant Migration Atlas</h2>
+          <div class="kicker mono">FIG. 02 · CARTOGRAPHY, GENETIC GROUPS &amp; SUB-NATIONAL REGIONS</div>
+          <h2 class="chapter-title">Geographic Atlas &amp; Regional Hotspots</h2>
           <p class="chapter-desc">
-            Ten distinct regional populations spanning the North Atlantic to the Eastern Mediterranean, anchored by ancient maternal (H) and paternal (J-L26) haplogroups.
+            Natural Earth 50m coastline projection across Europe, the Mediterranean, and the Levant. Click any highlighted country or marker to inspect its matched administrative sub-regions (0–5.0 evidence scale).
           </p>
         </div>
       </div>
 
       <div class="atlas-grid">
-        <div class="card atlas-map-card">
-          <div class="card-top-meta">
-            <span>Interactive Geographic Flow</span>
-            <span class="muted">Click any region marker</span>
+        <div class="frame-box atlas-map-cell">
+          <div class="cell-bar mono">
+            <span>MERCATOR · 11.5°W–43.5°E / 28.5°N–61.5°N</span>
+            <span>CLICK REGION TO INSPECT</span>
           </div>
           <div id="atlas-map-wrap" class="svg-scroll"></div>
         </div>
 
-        <div class="atlas-side">
-          <div class="card" id="atlas-inspector"></div>
-
-          <div class="haplo-grid">
-            <div class="card haplo-card">
-              <div class="haplo-tag">Maternal · mtDNA</div>
-              <div class="haplo-code" style="color: var(--accent-irish)">H</div>
-              <p class="haplo-text">Carried exclusively down the maternal line. Predominant across Europe since the post-glacial expansion (~20 kya).</p>
-            </div>
-            <div class="card haplo-card">
-              <div class="haplo-tag">Paternal · Y-DNA</div>
-              <div class="haplo-code" style="color: var(--accent-wana)">J-L26</div>
-              <p class="haplo-text">A core J2a1 paternal branch rooted in the ancient Levant &amp; Fertile Crescent, tracing Neolithic Mediterranean history.</p>
-            </div>
+        <div class="frame-box atlas-detail-cell">
+          <div class="cell-bar mono">
+            <span>REGION SPECIMEN</span>
+            <span>STRENGTH 0–5.0</span>
           </div>
-
-          <div class="card neanderthal-card">
-            <div class="neanderthal-head">
-              <div>
-                <div class="haplo-tag">Archaic DNA Outlier</div>
-                <div class="neanderthal-title">Neanderthal Ancestry</div>
-              </div>
-              <div class="neanderthal-badge">2nd Percentile</div>
-            </div>
-            <div id="neanderthal-curve"></div>
-            <p class="haplo-text">Fewer Neanderthal variants than <strong>98%</strong> of 23andMe customers—an unusually low archaic signal.</p>
-          </div>
+          <div id="atlas-inspector" class="atlas-inspector-body"></div>
         </div>
       </div>
 
-      <!-- Full Hierarchical Breakdown -->
-      <div class="card breakdown-card">
-        <div class="card-top-meta">
-          <span>Complete Ancestry Composition</span>
-          <span class="mono muted">100.0% Assigned</span>
+      <!-- 7 Levantine Genetic Groups Table -->
+      <div class="frame-box" style="margin-top: 16px;">
+        <div class="cell-bar mono">
+          <span>TABLE 02A · LEVANTINE GENETIC GROUPS (7 MATCHED)</span>
+          <span>VERY CLOSE → DISTANT</span>
+        </div>
+        <div id="genetic-groups-table" class="swiss-table-wrap"></div>
+      </div>
+
+      <!-- Full Hierarchical Composition -->
+      <div class="frame-box" style="margin-top: 16px;">
+        <div class="cell-bar mono">
+          <span>TABLE 02B · COMPLETE ANCESTRY COMPOSITION</span>
+          <span>100.0% ASSIGNED</span>
         </div>
         <div id="ancestry-breakdown" class="breakdown-grid"></div>
       </div>
     </section>
 
-    <!-- ===================== SECTION 3: GENETIC CHARACTER SHEET ===================== -->
-    <section id="traits" class="chapter container">
+    <!-- ===================== 03. ANCESTRY TIMELINE & DEEP LINEAGES ===================== -->
+    <section id="timeline" class="chapter container">
       <div class="chapter-header">
         <div>
-          <div class="chapter-num">03 · Biological Profile</div>
-          <h2 class="chapter-title">Genetic Character Sheet</h2>
+          <div class="kicker mono">FIG. 03 · CHRONOLOGY, HAPLOGROUPS &amp; ARCHAIC DNA</div>
+          <h2 class="chapter-title">Ancestry Timeline &amp; Deep Lineages</h2>
           <p class="chapter-desc">
-            All 8 Wellness and 37 Trait reports distilled into standout biological highlights and a searchable, filterable catalog.
+            Estimated generations ago when your most recent unmixed ancestor from each population lived (~1730–1970), alongside full mtDNA / Y-DNA phylogenetic chains and Neanderthal trait variants.
           </p>
         </div>
       </div>
 
-      <!-- Standout Bento Highlights -->
+      <div class="frame-box">
+        <div class="cell-bar mono">
+          <span>ANCESTRY TIMELINE · GENERATIONS 1 TO 8+ (~1970 TO 1730)</span>
+          <span>11 POPULATIONS</span>
+        </div>
+        <div id="ancestry-timeline-chart" class="svg-scroll"></div>
+      </div>
+
+      <div class="deep-grid">
+        <div class="frame-box deep-cell" id="haplo-maternal"></div>
+        <div class="frame-box deep-cell" id="haplo-paternal"></div>
+        <div class="frame-box deep-cell" id="neanderthal-plate"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 04. HISTORICAL MATCHES ===================== -->
+    <section id="historical" class="chapter container">
+      <div class="chapter-header">
+        <div>
+          <div class="kicker mono">FIG. 04 · ANCIENT DNA ARCHIVE (1527 BCE – 1504 CE)</div>
+          <h2 class="chapter-title">21 Historical Matches Across 7 Groups</h2>
+          <p class="chapter-desc">
+            Shared DNA segments with sequenced archaeological individuals—from Bronze Age Central Steppe nomads (1527 BCE) and Viking Age St. Brice's Day victims to Hungarian Renaissance royalty (Johannes Corvinus, 1473–1504 CE).
+          </p>
+        </div>
+      </div>
+
+      <div class="frame-box">
+        <div class="cell-bar mono">
+          <span>CHRONOLOGICAL DISTRIBUTION · 1527 BCE → 1504 CE</span>
+          <span>SHARED DNA: 0.06% – 0.08%</span>
+        </div>
+        <div id="historical-timeline-svg" class="svg-scroll"></div>
+        <div class="rule-h"></div>
+        <div id="historical-filters" class="chip-bar" style="padding: 12px 16px 0;"></div>
+        <div id="historical-table" class="swiss-table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 05. TRAITS & WELLNESS ===================== -->
+    <section id="traits" class="chapter container">
+      <div class="chapter-header">
+        <div>
+          <div class="kicker mono">TABLE 05 · BIOLOGICAL SPECIMEN LEDGER</div>
+          <h2 class="chapter-title">45 Wellness &amp; Trait Reports</h2>
+          <p class="chapter-desc">
+            Key phenotypic highlights and the complete searchable ledger across wellness, senses, physical appearance, and behavioral traits.
+          </p>
+        </div>
+      </div>
+
       <div class="bento-row">
-        <div class="card bento-widget">
-          <div class="widget-kicker">Circadian Rhythm</div>
+        <div class="frame-box bento-cell">
+          <div class="kicker mono">CIRCADIAN RHYTHM</div>
           <div class="clock-row">
             <div id="circadian-clock"></div>
             <div>
-              <div class="widget-big mono">8:39 <span class="widget-unit">AM</span></div>
-              <div class="widget-sub">Predicted wake-up time</div>
-              <div class="pill-row">
-                <span class="pill pill-warn">Light sleeper</span>
-                <span class="pill pill-warn">Active movement</span>
-              </div>
+              <div class="big-val mono">08:39 <span class="unit">AM</span></div>
+              <div class="muted-sm">Light sleeper · Active movement</div>
             </div>
           </div>
         </div>
-
-        <div class="card bento-widget">
-          <div class="widget-kicker">Athletic Fiber Profile</div>
-          <div class="widget-big" style="color: var(--accent-irish)">Elite Power</div>
-          <div class="widget-sub">Muscle composition common in elite power athletes</div>
-          <div class="power-bar-track">
-            <div class="power-bar-fill" style="width: 84%"></div>
-          </div>
-          <div class="power-bar-labels mono">
-            <span>Endurance</span>
-            <span>Fast-Twitch Power</span>
+        <div class="frame-box bento-cell">
+          <div class="kicker mono">MUSCLE COMPOSITION</div>
+          <div class="big-val" style="color: var(--ink-green)">ELITE POWER</div>
+          <div class="muted-sm">Common in elite power athletes</div>
+          <div class="bar-track"><div class="bar-fill" style="width:84%;background:var(--ink-green)"></div></div>
+        </div>
+        <div class="frame-box bento-cell">
+          <div class="kicker mono">METABOLISM &amp; DIET</div>
+          <div class="kv-list">
+            <div><span>Lactose</span><strong style="color:var(--ink-red)">Intolerant</strong></div>
+            <div><span>Caffeine</span><strong>Consumes less</strong></div>
+            <div><span>Alcohol Flush</span><strong style="color:var(--ink-green)">Unlikely</strong></div>
+            <div><span>Preference</span><strong>Salty</strong></div>
           </div>
         </div>
-
-        <div class="card bento-widget">
-          <div class="widget-kicker">Diet &amp; Metabolism</div>
-          <div class="matrix-list">
-            <div class="matrix-item"><span>Lactose</span><span class="pill pill-danger">Likely intolerant</span></div>
-            <div class="matrix-item"><span>Caffeine</span><span class="pill pill-neutral">Consumes less</span></div>
-            <div class="matrix-item"><span>Alcohol Flush</span><span class="pill pill-good">Unlikely to flush</span></div>
-            <div class="matrix-item"><span>Sweet vs. Salty</span><span class="pill pill-accent">Prefers salty</span></div>
-          </div>
-        </div>
-
-        <div class="card bento-widget">
-          <div class="widget-kicker">Senses &amp; Quirks</div>
-          <div class="matrix-list">
-            <div class="matrix-item"><span>Mosquitoes</span><span class="pill pill-warn">Bitten more often</span></div>
-            <div class="matrix-item"><span>Asparagus Odor</span><span class="pill pill-accent">Can smell</span></div>
-            <div class="matrix-item"><span>Cilantro</span><span class="pill pill-warn">Slight aversion</span></div>
-            <div class="matrix-item"><span>Heights &amp; Motion</span><span class="pill pill-good">Low fear / sickness</span></div>
+        <div class="frame-box bento-cell">
+          <div class="kicker mono">SENSES &amp; QUIRKS</div>
+          <div class="kv-list">
+            <div><span>Mosquitoes</span><strong style="color:var(--ink-red)">Bitten more</strong></div>
+            <div><span>Asparagus</span><strong>Can smell</strong></div>
+            <div><span>Cilantro</span><strong>Slight aversion</strong></div>
+            <div><span>Heights / Motion</span><strong style="color:var(--ink-green)">Low fear</strong></div>
           </div>
         </div>
       </div>
 
-      <!-- Filterable Full 45-Report Catalog -->
-      <div class="card">
+      <div class="frame-box">
         <div class="traits-toolbar">
           <div id="trait-tabs" class="chip-bar" role="tablist">
-            <button class="chip active" data-cat="all" type="button">All Reports (45)</button>
-            <button class="chip" data-cat="wellness" type="button">Wellness (8)</button>
-            <button class="chip" data-cat="senses" type="button">Senses &amp; Taste (7)</button>
-            <button class="chip" data-cat="appearance" type="button">Appearance (20)</button>
-            <button class="chip" data-cat="quirks" type="button">Body &amp; Quirks (10)</button>
-            <button class="chip" data-cat="coinflip" type="button">50/50 Coin Flips (3)</button>
+            <button class="chip active" data-cat="all" type="button">ALL (45)</button>
+            <button class="chip" data-cat="wellness" type="button">WELLNESS (8)</button>
+            <button class="chip" data-cat="senses" type="button">SENSES (7)</button>
+            <button class="chip" data-cat="appearance" type="button">APPEARANCE (20)</button>
+            <button class="chip" data-cat="quirks" type="button">QUIRKS (10)</button>
+            <button class="chip" data-cat="coinflip" type="button">50/50 (3)</button>
           </div>
-          <input id="trait-search" class="search-input" type="search" placeholder="Search 45 traits…" aria-label="Search traits" />
+          <input id="trait-search" class="search-input mono" type="search" placeholder="FILTER TRAITS..." aria-label="Search traits" />
         </div>
         <div id="traits-grid" class="traits-grid"></div>
       </div>
     </section>
 
-    <!-- ===================== SECTION 4: FAMILY PEDIGREE ===================== -->
+    <!-- ===================== 06. FULL-BLEED PEDIGREE ===================== -->
     <section id="pedigree" class="chapter pedigree-full-bleed">
       <div class="container">
         <div class="chapter-header">
           <div>
-            <div class="chapter-num">04 · DNA Relatives &amp; Lineage</div>
-            <h2 class="chapter-title">Living Pedigree &amp; DNA Constellation</h2>
+            <div class="kicker mono">PLATE 06 · 5-GENERATION DNA CONSTELLATION</div>
+            <h2 class="chapter-title">Living Pedigree</h2>
             <p class="chapter-desc">
-              All five generations of maternal (McCabe / Reid) and paternal (Hariz / Daimsis) lineage reconstructed from 23andMe DNA matches. Click any person to trace their genetic path to you; drag to pan or use the zoom controls.
+              Maternal (McCabe / Reid) and paternal (Hariz / Daimsis) lineages across five generations. Click any relative to trace their genetic path to you; drag to pan or zoom.
             </p>
           </div>
           <div class="controls-row">
-            <div class="segmented-control" role="group" aria-label="Tree version">
-              <button id="tree-v2025" class="seg-btn active" type="button">2025 Tree (33 nodes)</button>
-              <button id="tree-v2023" class="seg-btn" type="button">2023 Snapshot (31 nodes)</button>
+            <div class="segmented" role="group" aria-label="Tree version">
+              <button id="tree-v2025" class="seg-btn active" type="button">2025 TREE (33)</button>
+              <button id="tree-v2023" class="seg-btn" type="button">2023 SNAPSHOT (31)</button>
             </div>
-            <div class="segmented-control" role="group" aria-label="Zoom controls">
-              <button id="tree-zoom-out" class="seg-btn" type="button" title="Zoom out">−</button>
-              <button id="tree-zoom-fit" class="seg-btn" type="button" title="Fit to width">Fit</button>
-              <button id="tree-zoom-in" class="seg-btn" type="button" title="Zoom in">+</button>
+            <div class="segmented" role="group" aria-label="Zoom controls">
+              <button id="tree-zoom-out" class="seg-btn" type="button">−</button>
+              <button id="tree-zoom-fit" class="seg-btn" type="button">FIT</button>
+              <button id="tree-zoom-in" class="seg-btn" type="button">+</button>
             </div>
           </div>
         </div>
       </div>
 
       <div class="pedigree-wide-wrap">
-        <div class="card pedigree-stage-card">
-          <div class="pedigree-stage-meta">
+        <div class="frame-box">
+          <div class="cell-bar mono">
             <div class="pedigree-legend-inline">
-              <span><span class="swatch" style="background: var(--accent-irish)"></span> Maternal (McCabe / Reid)</span>
-              <span><span class="swatch" style="background: var(--accent-wana)"></span> Paternal (Hariz / Daimsis)</span>
-              <span><span class="swatch" style="background: var(--accent-eu)"></span> Highlighted DNA Path</span>
+              <span><span class="swatch" style="background: var(--ink-green)"></span> MATERNAL (MCCABE / REID)</span>
+              <span><span class="swatch" style="background: var(--ink-red)"></span> PATERNAL (HARIZ / DAIMSIS)</span>
+              <span><span class="swatch" style="background: var(--ink-blue)"></span> ACTIVE DNA PATH</span>
             </div>
-            <span class="muted mono" id="pedigree-zoom-readout">100% · Drag to pan</span>
+            <span id="pedigree-zoom-readout">100% · DRAG TO PAN</span>
           </div>
           <div id="pedigree-viewport" class="pedigree-viewport">
             <div id="pedigree-canvas"></div>
@@ -311,16 +344,12 @@
   </main>
 
   <footer class="site-footer container">
-    <div class="footer-inner">
-      <div>
-        <strong>Andrew Hariz</strong> · Personal Genomic Visualization · <span class="mono">andrew.hariz.co.uk</span>
-      </div>
-      <div class="muted">
-        Data sourced from 23andMe Reports Summary, Chromosome Painting &amp; DNA Family Tree · Static client-side visualization
-      </div>
+    <div class="footer-inner mono">
+      <span>SPECIMEN AH-23 · ANDREW HARIZ · andrew.hariz.co.uk</span>
+      <span>23ANDME GENOMIC ARCHIVE · STATIC CLIENT-SIDE EDITION</span>
     </div>
   </footer>
 
-  <script type="module" src="js/main.js?v=4"></script>
+  <script type="module" src="js/main.js?v=5"></script>
 </body>
 </html>

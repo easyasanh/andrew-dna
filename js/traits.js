@@ -1,4 +1,4 @@
-import { TRAITS_DATA } from '../data/genome-data.js?v=3';
+import { TRAITS_DATA } from '../data/genome-data.js?v=5';
 
 export function initTraits() {
   const clockEl = document.getElementById('circadian-clock');
@@ -9,36 +9,34 @@ export function initTraits() {
   let activeCat = 'all';
   let query = '';
 
-  // Render crisp 8:39 AM SVG analog circadian dial
   function renderClock() {
     const hrAngle = ((8 + 39 / 60) / 12) * 360 - 90;
     const minAngle = (39 / 60) * 360 - 90;
     const rad = deg => (deg * Math.PI) / 180;
-    const hx = 32 + 13 * Math.cos(rad(hrAngle));
-    const hy = 32 + 13 * Math.sin(rad(hrAngle));
-    const mx = 32 + 19 * Math.cos(rad(minAngle));
-    const my = 32 + 19 * Math.sin(rad(minAngle));
+    const hx = 30 + 12 * Math.cos(rad(hrAngle));
+    const hy = 30 + 12 * Math.sin(rad(hrAngle));
+    const mx = 30 + 18 * Math.cos(rad(minAngle));
+    const my = 30 + 18 * Math.sin(rad(minAngle));
 
     clockEl.innerHTML = `
-      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
-        <circle cx="32" cy="32" r="29" fill="var(--surface-alt)" stroke="var(--border-strong)" stroke-width="1.8" />
-        <circle cx="32" cy="8" r="1.5" fill="var(--text-muted)" />
-        <circle cx="56" cy="32" r="1.5" fill="var(--text-muted)" />
-        <circle cx="32" cy="56" r="1.5" fill="var(--text-muted)" />
-        <circle cx="8" cy="32" r="1.5" fill="var(--text-muted)" />
-        <line x1="32" y1="32" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="var(--text)" stroke-width="2.6" stroke-linecap="round" />
-        <line x1="32" y1="32" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="var(--accent-wana)" stroke-width="2" stroke-linecap="round" />
-        <circle cx="32" cy="32" r="2.6" fill="var(--text)" />
+      <svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true">
+        <circle cx="30" cy="30" r="28" fill="var(--surface-alt)" stroke="var(--rule)" stroke-width="1.5" />
+        <line x1="30" y1="4" x2="30" y2="9" stroke="var(--rule)" stroke-width="1.5" />
+        <line x1="56" y1="30" x2="51" y2="30" stroke="var(--rule)" stroke-width="1.5" />
+        <line x1="30" y1="56" x2="30" y2="51" stroke="var(--rule)" stroke-width="1.5" />
+        <line x1="4" y1="30" x2="9" y2="30" stroke="var(--rule)" stroke-width="1.5" />
+        <line x1="30" y1="30" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="var(--text)" stroke-width="2.5" />
+        <line x1="30" y1="30" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="var(--ink-red)" stroke-width="1.8" />
+        <circle cx="30" cy="30" r="2.5" fill="var(--text)" />
       </svg>
     `;
   }
 
-  function pillClass(tone) {
-    if (tone === 'standout') return 'pill-accent';
-    if (tone === 'positive') return 'pill-good';
-    if (tone === 'caution') return 'pill-warn';
-    if (tone === 'coinflip') return 'pill-neutral';
-    return 'pill-neutral';
+  function badgeClass(tone) {
+    if (tone === 'standout') return 'badge-solid';
+    if (tone === 'positive') return 'badge-green';
+    if (tone === 'caution') return 'badge-red';
+    return '';
   }
 
   function renderGrid() {
@@ -52,7 +50,7 @@ export function initTraits() {
     });
 
     if (!filtered.length) {
-      gridEl.innerHTML = `<div class="muted" style="grid-column:1/-1;padding:18px 0;text-align:center;">No traits match "${query}".</div>`;
+      gridEl.innerHTML = `<div class="muted mono" style="grid-column:1/-1;padding:20px;text-align:center;">NO TRAITS MATCH "${query.toUpperCase()}"</div>`;
       return;
     }
 
@@ -60,7 +58,7 @@ export function initTraits() {
       <article class="trait-card">
         <div class="trait-top">
           <div class="trait-name">${t.name}</div>
-          <span class="pill ${pillClass(t.tone)}">${t.tag}</span>
+          <span class="badge-tag ${badgeClass(t.tone)}">${t.tag}</span>
         </div>
         <div class="trait-result">${t.result}</div>
       </article>
