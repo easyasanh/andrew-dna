@@ -1,4 +1,4 @@
-import { FAMILY_TREES } from '../data/genome-data.js?v=3';
+import { FAMILY_TREES } from '../data/genome-data.js?v=4';
 
 export function initPedigree() {
   const viewportEl = document.getElementById('pedigree-viewport');

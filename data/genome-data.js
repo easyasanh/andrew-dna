@@ -417,53 +417,53 @@ export const TRAITS_DATA = [
 // Positioned by true biological generation row (row = up - down: +4 oldest at top, 0 your generation at bottom)
 export const FAMILY_TREES = {
   '2025': {
-    label: '2025 Computed Tree (v2.0.1)',
+    label: '2025 Computed Tree (v2.0.1 · Corrected McCabe Branch)',
     computed: '2025-04-24',
-    width: 2100,
+    width: 2120,
     height: 610,
     nodes: [
       // Row 0 (Your Generation: up - down = 0)
-      { id: 'you', row: 0, x: 920, y: 535, name: 'Andrew Hariz', rel: 'Self', branch: 'self', up: 0, down: 0, named: true, url: 'https://you.23andme.com/profile/85ddbf5a2ba625ae/', note: 'Anchor profile · 57.7% European · 42.3% WANA · Haplogroups H / J-L26' },
+      { id: 'you', row: 0, x: 1075, y: 535, name: 'Andrew Hariz', rel: 'Self', branch: 'self', up: 0, down: 0, named: true, url: 'https://you.23andme.com/profile/85ddbf5a2ba625ae/', note: 'Anchor profile · 57.7% European · 42.3% WANA · Haplogroups H / J-L26' },
       { id: 'david', row: 0, x: 115, y: 535, name: 'David Hoskins', rel: 'Half 1st Cousin', branch: 'maternal', up: 2, down: 2, named: true, url: 'https://you.23andme.com/profile/e3bfa5329eb8b1b8/', note: 'Maternal DNA match via Joan Reid (2 up, 2 down · 1 shared grandparent)' },
-      { id: 'kirsty', row: 0, x: 300, y: 535, name: 'Kirsty S', rel: '2nd Cousin', branch: 'maternal', up: 3, down: 3, named: true, url: 'https://you.23andme.com/profile/97ca829736ccf4fc/', note: 'Daughter of Julie S · Maternal Reid branch (3 up, 3 down · 2 shared ancestors)' },
-      { id: 'jchap', row: 0, x: 485, y: 535, name: 'J Chapman', rel: '2nd Cousin', branch: 'maternal', up: 3, down: 3, named: true, url: 'https://you.23andme.com/profile/95cb2bb1ffa07d83/', note: 'Maternal Reid branch (3 up, 3 down · 2 shared ancestors)' },
+      { id: 'kirsty', row: 0, x: 295, y: 535, name: 'Kirsty S', rel: '2nd Cousin', branch: 'maternal', up: 3, down: 3, named: true, url: 'https://you.23andme.com/profile/97ca829736ccf4fc/', note: 'Daughter of Julie S · Maternal Reid branch (3 up, 3 down · 2 shared ancestors)' },
+      { id: 'jchap', row: 0, x: 475, y: 535, name: 'J Chapman', rel: '2nd Cousin', branch: 'maternal', up: 3, down: 3, named: true, url: 'https://you.23andme.com/profile/95cb2bb1ffa07d83/', note: 'Maternal Reid branch (3 up, 3 down · 2 shared ancestors)' },
 
-      // Row +1 (Parents & 1st Cousins Once Removed: up - down = 1)
+      // Row +1 (Parents & Cousins 1R: up - down = 1)
       { id: 'half_uncle_m', row: 1, x: 115, y: 418, name: 'Half Uncle / Aunt', rel: 'Half Uncle / Aunt', branch: 'maternal', up: 2, down: 1, named: false, note: 'Child of Joan Reid & partner · Parent of David Hoskins' },
-      { id: 'julie', row: 1, x: 300, y: 418, name: 'Julie S', rel: '1st Cousin 1R', branch: 'maternal', up: 3, down: 2, named: true, url: 'https://you.23andme.com/profile/839d7126e751b613/', note: 'Maternal Reid branch · Parent of Kirsty S (3 up, 2 down)' },
-      { id: 'c1r_chap', row: 1, x: 485, y: 418, name: '1st Cousin 1R', rel: '1st Cousin 1R', branch: 'maternal', up: 3, down: 2, named: false, note: 'Inferred parent of J Chapman (Reid branch)' },
-      { id: 'mom', row: 1, x: 750, y: 418, name: 'Caroline McCabe', rel: 'Mother', branch: 'maternal', up: 1, down: 0, named: true, note: 'Maternal lineage · Haplogroup H · British & Irish strand' },
-      { id: 'dad', row: 1, x: 1090, y: 418, name: 'Toufic Hariz', rel: 'Father', branch: 'paternal', up: 1, down: 0, named: true, note: 'Paternal lineage · Haplogroup J-L26 · Levantine & Mediterranean strand' },
-      { id: 'carine', row: 1, x: 1320, y: 418, name: 'Carine Wiersma', rel: '1st Cousin 1R', branch: 'paternal', up: 3, down: 2, named: true, url: 'https://you.23andme.com/profile/4c13138acdf90192/', note: 'Paternal Hariz branch (3 up, 2 down · 2 shared ancestors)' },
-      { id: 'rg', row: 1, x: 1495, y: 418, name: 'R G', rel: 'Half 2nd Cousin 1R', branch: 'paternal', up: 4, down: 3, named: true, url: 'https://you.23andme.com/profile/78e3dceb00f65a56/', note: 'Paternal Hariz 2nd great-grandparent branch (4 up, 3 down)' },
-      { id: 'ziad', row: 1, x: 1665, y: 418, name: 'Ziad Haddad', rel: 'Half 2nd Cousin 1R', branch: 'paternal', up: 4, down: 3, named: true, url: 'https://you.23andme.com/profile/dffceddd78c5907e/', note: 'Paternal Hariz 2nd great-grandparent branch (4 up, 3 down)' },
-      { id: 'william', row: 1, x: 1835, y: 418, name: 'William Duggan', rel: 'Half 1st Cousin 1R', branch: 'paternal', up: 3, down: 2, named: true, url: 'https://you.23andme.com/profile/b7a2e382227462c6/', note: 'Paternal grandmother branch (3 up, 2 down · 1 shared ancestor)' },
-      { id: 'scott', row: 1, x: 2000, y: 418, name: 'Scott Austin', rel: 'Half 2nd Cousin 1R', branch: 'paternal', up: 4, down: 3, named: true, url: 'https://you.23andme.com/profile/1823a6f39e751fc9/', note: 'Paternal grandmother 2nd great-grandparent branch (4 up, 3 down)' },
+      { id: 'julie', row: 1, x: 295, y: 418, name: 'Julie S', rel: '1st Cousin 1R', branch: 'maternal', up: 3, down: 2, named: true, url: 'https://you.23andme.com/profile/839d7126e751b613/', note: 'Maternal Reid branch · Parent of Kirsty S (3 up, 2 down)' },
+      { id: 'c1r_chap', row: 1, x: 475, y: 418, name: '1st Cousin 1R', rel: '1st Cousin 1R', branch: 'maternal', up: 3, down: 2, named: false, note: 'Inferred parent of J Chapman (Reid branch)' },
+      { id: 'mom', row: 1, x: 745, y: 418, name: 'Caroline McCabe', rel: 'Mother', branch: 'maternal', up: 1, down: 0, named: true, note: 'Maternal lineage · Haplogroup H · British & Irish strand' },
+      { id: 'william', row: 1, x: 1015, y: 418, name: 'William Duggan', rel: 'Half 1st Cousin 1R', branch: 'maternal', up: 3, down: 2, named: true, url: 'https://you.23andme.com/profile/b7a2e382227462c6/', note: 'Maternal McCabe branch · Via half-sibling of Thomas McCabe (3 up, 2 down)' },
+      { id: 'scott', row: 1, x: 1190, y: 418, name: 'Scott Austin', rel: 'Half 2nd Cousin 1R', branch: 'maternal', up: 4, down: 3, named: true, url: 'https://you.23andme.com/profile/1823a6f39e751fc9/', note: 'Maternal McCabe branch · Via Thomas McCabe half-sibling line (4 up, 3 down)' },
+      { id: 'dad', row: 1, x: 1410, y: 418, name: 'Toufic Hariz', rel: 'Father', branch: 'paternal', up: 1, down: 0, named: true, note: 'Paternal lineage · Haplogroup J-L26 · Levantine & Mediterranean strand' },
+      { id: 'carine', row: 1, x: 1725, y: 418, name: 'Carine Wiersma', rel: '1st Cousin 1R', branch: 'paternal', up: 3, down: 2, named: true, url: 'https://you.23andme.com/profile/4c13138acdf90192/', note: 'Paternal Hariz branch (3 up, 2 down · 2 shared ancestors)' },
+      { id: 'rg', row: 1, x: 1875, y: 418, name: 'R G', rel: 'Half 2nd Cousin 1R', branch: 'paternal', up: 4, down: 3, named: true, url: 'https://you.23andme.com/profile/78e3dceb00f65a56/', note: 'Paternal Hariz 2nd great-grandparent branch (4 up, 3 down)' },
+      { id: 'ziad', row: 1, x: 2020, y: 418, name: 'Ziad Haddad', rel: 'Half 2nd Cousin 1R', branch: 'paternal', up: 4, down: 3, named: true, url: 'https://you.23andme.com/profile/dffceddd78c5907e/', note: 'Paternal Hariz 2nd great-grandparent branch (4 up, 3 down)' },
 
       // Row +2 (Grandparents, Great-Uncles/Aunts, Half 1C2R: up - down = 2)
-      { id: 'gu_julie', row: 2, x: 300, y: 298, name: 'Great-Uncle / Aunt', rel: 'Great-Uncle / Aunt', branch: 'maternal', up: 3, down: 1, named: false, note: 'Sibling of Joan Reid · Parent of Julie S' },
-      { id: 'gu_chap', row: 2, x: 485, y: 298, name: 'Great-Uncle / Aunt', rel: 'Great-Uncle / Aunt', branch: 'maternal', up: 3, down: 1, named: false, note: 'Sibling of Joan Reid · Grandparent of J Chapman' },
-      { id: 'mgm', row: 2, x: 665, y: 298, name: 'Joan Reid', rel: 'Maternal Grandmother', branch: 'maternal', up: 2, down: 0, named: true, deceased: true, note: 'Deceased · Maternal grandmother (Reid line)' },
-      { id: 'mgf', row: 2, x: 850, y: 298, name: 'Thomas McCabe', rel: 'Maternal Grandfather', branch: 'maternal', up: 2, down: 0, named: true, deceased: true, note: 'Deceased · Maternal grandfather (McCabe line)' },
-      { id: 'pgf', row: 2, x: 1035, y: 298, name: 'Fredy Hariz', rel: 'Paternal Grandfather', branch: 'paternal', up: 2, down: 0, named: true, deceased: true, note: 'Deceased · Paternal grandfather (Hariz line)' },
-      { id: 'pgm', row: 2, x: 1215, y: 298, name: 'Mosca Daimsis', rel: 'Paternal Grandmother', branch: 'paternal', up: 2, down: 0, named: true, note: 'Paternal grandmother (Daimsis line) · Connects to William Duggan & Scott Austin' },
-      { id: 'gu_carine', row: 2, x: 1385, y: 298, name: 'Great-Uncle / Aunt', rel: 'Great-Uncle / Aunt', branch: 'paternal', up: 3, down: 1, named: false, note: 'Sibling of Fredy Hariz · Parent of Carine Wiersma' },
-      { id: 'h1c2r_rg', row: 2, x: 1545, y: 298, name: 'Half 1C2R', rel: 'Half 1st Cousin 2R', branch: 'paternal', up: 4, down: 2, named: false, note: 'Inferred parent of R G (Hariz 2nd great-grandparent line)' },
-      { id: 'h1c2r_ziad', row: 2, x: 1690, y: 298, name: 'Half 1C2R', rel: 'Half 1st Cousin 2R', branch: 'paternal', up: 4, down: 2, named: false, note: 'Inferred parent of Ziad Haddad (Hariz 2nd great-grandparent line)' },
-      { id: 'hgu_will', row: 2, x: 1845, y: 298, name: 'Half Great-Uncle', rel: 'Half Great-Uncle / Aunt', branch: 'paternal', up: 3, down: 1, named: false, note: 'Half-sibling of Mosca Daimsis · Parent of William Duggan' },
-      { id: 'h1c2r_scott', row: 2, x: 2000, y: 298, name: 'Half 1C2R', rel: 'Half 1st Cousin 2R', branch: 'paternal', up: 4, down: 2, named: false, note: 'Inferred parent of Scott Austin' },
+      { id: 'gu_julie', row: 2, x: 295, y: 298, name: 'Great-Uncle / Aunt', rel: 'Great-Uncle / Aunt', branch: 'maternal', up: 3, down: 1, named: false, note: 'Sibling of Joan Reid · Parent of Julie S' },
+      { id: 'gu_chap', row: 2, x: 475, y: 298, name: 'Great-Uncle / Aunt', rel: 'Great-Uncle / Aunt', branch: 'maternal', up: 3, down: 1, named: false, note: 'Sibling of Joan Reid · Grandparent of J Chapman' },
+      { id: 'mgm', row: 2, x: 655, y: 298, name: 'Joan Reid', rel: 'Maternal Grandmother', branch: 'maternal', up: 2, down: 0, named: true, deceased: true, note: 'Deceased · Maternal grandmother (Reid line)' },
+      { id: 'mgf', row: 2, x: 845, y: 298, name: 'Thomas McCabe', rel: 'Maternal Grandfather', branch: 'maternal', up: 2, down: 0, named: true, deceased: true, note: 'Deceased · Maternal grandfather (McCabe line)' },
+      { id: 'hgu_will', row: 2, x: 1020, y: 298, name: 'Half Great-Uncle / Aunt', rel: 'Half Great-Uncle / Aunt', branch: 'maternal', up: 3, down: 1, named: false, note: 'Half-sibling of Thomas McCabe · Parent of William Duggan' },
+      { id: 'h1c2r_scott', row: 2, x: 1190, y: 298, name: 'Half 1C2R', rel: 'Half 1st Cousin 2R', branch: 'maternal', up: 4, down: 2, named: false, note: 'McCabe branch · Inferred parent of Scott Austin' },
+      { id: 'pgf', row: 2, x: 1365, y: 298, name: 'Fredy Hariz', rel: 'Paternal Grandfather', branch: 'paternal', up: 2, down: 0, named: true, deceased: true, note: 'Deceased · Paternal grandfather (Hariz line)' },
+      { id: 'pgm', row: 2, x: 1555, y: 298, name: 'Mosca Daimsis', rel: 'Paternal Grandmother', branch: 'paternal', up: 2, down: 0, named: true, note: 'Paternal grandmother (Daimsis line)' },
+      { id: 'gu_carine', row: 2, x: 1725, y: 298, name: 'Great-Uncle / Aunt', rel: 'Great-Uncle / Aunt', branch: 'paternal', up: 3, down: 1, named: false, note: 'Sibling of Fredy Hariz · Parent of Carine Wiersma' },
+      { id: 'h1c2r_rg', row: 2, x: 1875, y: 298, name: 'Half 1C2R', rel: 'Half 1st Cousin 2R', branch: 'paternal', up: 4, down: 2, named: false, note: 'Inferred parent of R G (Hariz 2nd great-grandparent line)' },
+      { id: 'h1c2r_ziad', row: 2, x: 2020, y: 298, name: 'Half 1C2R', rel: 'Half 1st Cousin 2R', branch: 'paternal', up: 4, down: 2, named: false, note: 'Inferred parent of Ziad Haddad (Hariz 2nd great-grandparent line)' },
 
       // Row +3 (Great-Grandparents & Half 2nd Great-Uncles: up - down = 3)
-      { id: 'gg_reid', row: 3, x: 485, y: 178, name: 'Reid Great-GP', rel: 'Maternal Great-Grandparents', branch: 'maternal', up: 3, down: 0, named: false, note: 'Parents of Joan Reid · Ancestors of Julie S, Kirsty S & J Chapman' },
-      { id: 'gg_mccabe', row: 3, x: 850, y: 178, name: 'McCabe Great-GP', rel: 'Maternal Great-Grandparents', branch: 'maternal', up: 3, down: 0, named: false, note: 'Parents of Thomas McCabe' },
-      { id: 'gg_hariz_a', row: 3, x: 1180, y: 178, name: 'Hariz Great-GP', rel: 'Paternal Great-Grandparents', branch: 'paternal', up: 3, down: 0, named: false, note: 'Parents of Fredy Hariz · Ancestors of Carine Wiersma' },
-      { id: 'h2gu_hariz', row: 3, x: 1615, y: 178, name: 'Half 2nd Great-Uncle', rel: 'Half 2nd Great-Uncle', branch: 'paternal', up: 4, down: 1, named: false, note: 'Half-sibling of Hariz Great-Grandparent · Ancestor of R G & Ziad Haddad' },
-      { id: 'gg_pgm_a', row: 3, x: 1825, y: 178, name: 'Daimsis Great-GP', rel: 'Paternal Great-Grandparents', branch: 'paternal', up: 3, down: 0, named: false, note: 'Parents of Mosca Daimsis · Ancestor of William Duggan' },
-      { id: 'h2gu_scott', row: 3, x: 2000, y: 178, name: 'Half 2nd Great-Uncle', rel: 'Half 2nd Great-Uncle', branch: 'paternal', up: 4, down: 1, named: false, note: 'Half-sibling of Daimsis Great-Grandparent · Ancestor of Scott Austin' },
+      { id: 'gg_reid', row: 3, x: 475, y: 178, name: 'Reid Great-GP', rel: 'Maternal Great-Grandparents', branch: 'maternal', up: 3, down: 0, named: false, note: 'Parents of Joan Reid · Ancestors of Julie S, Kirsty S & J Chapman' },
+      { id: 'gg_mccabe', row: 3, x: 925, y: 178, name: 'McCabe Great-GP', rel: 'Maternal Great-Grandparents', branch: 'maternal', up: 3, down: 0, named: false, note: 'Parents of Thomas McCabe · Shared ancestor of William Duggan' },
+      { id: 'h2gu_scott', row: 3, x: 1190, y: 178, name: 'Half 2nd Great-Uncle', rel: 'Half 2nd Great-Uncle', branch: 'maternal', up: 4, down: 1, named: false, note: 'McCabe branch · Ancestor of Scott Austin' },
+      { id: 'gg_hariz_a', row: 3, x: 1470, y: 178, name: 'Hariz Great-GP', rel: 'Paternal Great-Grandparents', branch: 'paternal', up: 3, down: 0, named: false, note: 'Parents of Fredy Hariz · Ancestors of Carine Wiersma' },
+      { id: 'gg_pgm_a', row: 3, x: 1650, y: 178, name: 'Daimsis Great-GP', rel: 'Paternal Great-Grandparents', branch: 'paternal', up: 3, down: 0, named: false, note: 'Parents of Mosca Daimsis' },
+      { id: 'h2gu_hariz', row: 3, x: 1945, y: 178, name: 'Half 2nd Great-Uncle', rel: 'Half 2nd Great-Uncle', branch: 'paternal', up: 4, down: 1, named: false, note: 'Half-sibling of Hariz Great-Grandparent · Ancestor of R G & Ziad Haddad' },
 
       // Row +4 (2nd Great-Grandparents: up - down = 4)
-      { id: 'g2_hariz', row: 4, x: 1400, y: 65, name: '2nd Great-GP (Hariz)', rel: 'Paternal 2nd Great-Grandparent', branch: 'paternal', up: 4, down: 0, named: false, note: 'Oldest shared ancestor on Hariz line · Connects Fredy Hariz, R G & Ziad Haddad' },
-      { id: 'g2_pgm', row: 4, x: 1910, y: 65, name: '2nd Great-GP (Daimsis)', rel: 'Paternal 2nd Great-Grandparent', branch: 'paternal', up: 4, down: 0, named: false, note: 'Oldest shared ancestor on Mosca Daimsis line · Connects Scott Austin' }
+      { id: 'g2_mccabe', row: 4, x: 1055, y: 65, name: '2nd Great-GP (McCabe)', rel: 'Maternal 2nd Great-Grandparent', branch: 'maternal', up: 4, down: 0, named: false, note: 'Oldest shared ancestor on McCabe line · Connects Thomas McCabe & Scott Austin' },
+      { id: 'g2_hariz', row: 4, x: 1705, y: 65, name: '2nd Great-GP (Hariz)', rel: 'Paternal 2nd Great-Grandparent', branch: 'paternal', up: 4, down: 0, named: false, note: 'Oldest shared ancestor on Hariz line · Connects Fredy Hariz, R G & Ziad Haddad' }
     ],
     edges: [
       // Core direct pedigree (bottom-up: child -> parent)
@@ -472,19 +472,19 @@ export const FAMILY_TREES = {
       ['dad', 'pgf'], ['dad', 'pgm'],
       ['mgm', 'gg_reid'], ['mgf', 'gg_mccabe'],
       ['pgf', 'gg_hariz_a'], ['pgm', 'gg_pgm_a'],
-      ['gg_hariz_a', 'g2_hariz'], ['gg_pgm_a', 'g2_pgm'],
+      ['gg_mccabe', 'g2_mccabe'], ['gg_hariz_a', 'g2_hariz'],
 
-      // Maternal DNA match descent branches (ancestor -> descendant)
+      // Maternal DNA match descent branches (Reid & McCabe)
       ['mgm', 'half_uncle_m'], ['half_uncle_m', 'david'],
       ['gg_reid', 'gu_julie'], ['gu_julie', 'julie'], ['julie', 'kirsty'],
       ['gg_reid', 'gu_chap'], ['gu_chap', 'c1r_chap'], ['c1r_chap', 'jchap'],
+      ['gg_mccabe', 'hgu_will'], ['hgu_will', 'william'],
+      ['g2_mccabe', 'h2gu_scott'], ['h2gu_scott', 'h1c2r_scott'], ['h1c2r_scott', 'scott'],
 
-      // Paternal DNA match descent branches
+      // Paternal DNA match descent branches (Hariz)
       ['gg_hariz_a', 'gu_carine'], ['gu_carine', 'carine'],
       ['g2_hariz', 'h2gu_hariz'], ['h2gu_hariz', 'h1c2r_rg'], ['h1c2r_rg', 'rg'],
-      ['h2gu_hariz', 'h1c2r_ziad'], ['h1c2r_ziad', 'ziad'],
-      ['gg_pgm_a', 'hgu_will'], ['hgu_will', 'william'],
-      ['g2_pgm', 'h2gu_scott'], ['h2gu_scott', 'h1c2r_scott'], ['h1c2r_scott', 'scott']
+      ['h2gu_hariz', 'h1c2r_ziad'], ['h1c2r_ziad', 'ziad']
     ]
   },
   '2023': {
