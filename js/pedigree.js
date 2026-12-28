@@ -1,4 +1,4 @@
-import { FAMILY_TREES } from '../data/genome-data.js';
+import { FAMILY_TREES } from '../data/genome-data.js?v=3';
 
 export function initPedigree() {
   const viewportEl = document.getElementById('pedigree-viewport');
@@ -165,7 +165,7 @@ export function initPedigree() {
       const isSelected = n.id === selectedId;
       const color = isSelected || (hasHighlight && inPath) ? 'var(--accent-eu)' : branchColor(n.branch);
       const opacity = hasHighlight && !inPath ? 0.35 : 1;
-      const boxW = Math.max(114, Math.min(184, n.name.length * 7.2 + 26));
+      const boxW = Math.max(126, n.name.length * 7.6 + 26, n.named ? n.rel.length * 6.5 + 24 : 0);
       const boxH = n.named ? 42 : 34;
 
       svg += `<g class="node-interactive" data-node="${n.id}" opacity="${opacity}">`;

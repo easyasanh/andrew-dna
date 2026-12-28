@@ -1,8 +1,8 @@
-import { ANCESTRY_HIERARCHY } from '../data/genome-data.js';
-import { initKaryotype } from './karyotype.js';
-import { initAtlas } from './atlas.js';
-import { initTraits } from './traits.js';
-import { initPedigree } from './pedigree.js';
+import { ANCESTRY_HIERARCHY } from '../data/genome-data.js?v=3';
+import { initKaryotype } from './karyotype.js?v=3';
+import { initAtlas } from './atlas.js?v=3';
+import { initTraits } from './traits.js?v=3';
+import { initPedigree } from './pedigree.js?v=3';
 
 // Render proportional hero ancestry bar
 function initHeroBar() {

@@ -1,4 +1,4 @@
-import { CHROMOSOMES, POPULATION_COLORS } from '../data/genome-data.js';
+import { CHROMOSOMES, POPULATION_COLORS } from '../data/genome-data.js?v=3';
 
 export function initKaryotype() {
   const legendEl = document.getElementById('karyotype-legend');

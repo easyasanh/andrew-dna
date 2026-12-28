@@ -1,4 +1,5 @@
-import { ANCESTRY_HIERARCHY, ATLAS_REGIONS } from '../data/genome-data.js';
+import { ANCESTRY_HIERARCHY, ATLAS_REGIONS } from '../data/genome-data.js?v=3';
+import { MAP_COUNTRIES, MAP_GRATICULE, MAP_MARKERS, MAP_SIZE } from '../data/map-paths.js?v=3';
 
 export function initAtlas() {
   const mapWrap = document.getElementById('atlas-map-wrap');
@@ -6,8 +7,7 @@ export function initAtlas() {
   const curveEl = document.getElementById('neanderthal-curve');
   const breakdownEl = document.getElementById('ancestry-breakdown');
 
-  const hub = { x: 298, y: 214 }; // Convergence visual focal point in Central Europe / Alps
-
+  const regionById = Object.fromEntries(ATLAS_REGIONS.map(r => [r.id, r]));
   let selectedId = 'levant';
 
   function renderInspector(region) {
@@ -28,83 +28,127 @@ export function initAtlas() {
     `;
   }
 
+  // Slight label offsets so nearby markers (Ireland/England/Scotland, Cyprus/Levant, Balkans) never collide
+  const LABEL_OFFSETS = {
+    'ireland': { dx: -26, dy: -6 },
+    'scotland': { dx: 0, dy: -16 },
+    'england': { dx: 26, dy: 6 },
+    'iberia': { dx: -22, dy: 4 },
+    'slovenia': { dx: -16, dy: -14 },
+    'italy-malta': { dx: -22, dy: 16 },
+    'balkans-west': { dx: -16, dy: 18 },
+    'balkans-east': { dx: 24, dy: -12 },
+    'cyprus': { dx: -24, dy: 16 },
+    'levant': { dx: 28, dy: 6 }
+  };
+
   function renderMap() {
-    let svg = `<svg viewBox="0 0 780 430" style="width:100%;min-width:520px;height:auto;display:block;">`;
+    const { width: W, height: H } = MAP_SIZE;
+
+    let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:540px;height:auto;display:block;border-radius:10px;border:1px solid var(--border);background:var(--surface-alt);">`;
+    svg += `<defs>
+      <clipPath id="atlas-clip"><rect x="0" y="0" width="${W}" height="${H}" rx="10" /></clipPath>
+      <linearGradient id="uk-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0891b2" />
+        <stop offset="42%" stop-color="#0891b2" />
+        <stop offset="48%" stop-color="#2563eb" />
+        <stop offset="100%" stop-color="#2563eb" />
+      </linearGradient>
+    </defs>`;
+
+    svg += `<g clip-path="url(#atlas-clip)">`;
 
     // Graticule grid
-    svg += `<g stroke="var(--border)" stroke-width="0.7" opacity="0.7">`;
-    [90, 180, 270, 360].forEach(y => {
-      svg += `<line x1="0" y1="${y}" x2="780" y2="${y}" />`;
+    svg += `<g stroke="var(--border)" stroke-width="0.65" opacity="0.65">`;
+    MAP_GRATICULE.lats.forEach(([, y]) => {
+      svg += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" />`;
     });
-    [130, 260, 390, 520, 650].forEach(x => {
-      svg += `<line x1="${x}" y1="0" x2="${x}" y2="430" />`;
+    MAP_GRATICULE.lons.forEach(([, x]) => {
+      svg += `<line x1="${x}" y1="0" x2="${x}" y2="${H}" />`;
     });
     svg += `</g>`;
 
-    // Stylized Europe + Mediterranean + Levant landmasses
-    svg += `<g fill="var(--surface-alt)" stroke="var(--border-strong)" stroke-width="1.2" stroke-linejoin="round">`;
-    // Ireland
-    svg += `<path d="M 102 132 L 128 118 L 138 144 L 120 172 L 96 160 Z" />`;
-    // Great Britain
-    svg += `<path d="M 152 68 L 178 78 L 184 122 L 204 166 L 172 184 L 148 172 L 158 134 L 144 106 Z" />`;
-    // Iberian Peninsula
-    svg += `<path d="M 118 258 L 204 246 L 214 300 L 142 328 L 108 302 Z" />`;
-    // Western & Central Europe
-    svg += `<path d="M 204 246 L 210 184 L 274 152 L 352 146 L 404 186 L 372 246 L 296 250 Z" />`;
-    // Italy
-    svg += `<path d="M 326 246 L 358 244 L 398 312 L 380 326 L 340 280 Z" />`;
-    // Sicily & Malta
-    svg += `<path d="M 358 320 L 382 322 L 374 338 L 356 332 Z" />`;
-    svg += `<circle cx="372" cy="348" r="4" />`;
-    // Balkans & Greece
-    svg += `<path d="M 404 186 L 502 188 L 520 248 L 468 318 L 436 296 L 414 246 Z" />`;
-    // Anatolia
-    svg += `<path d="M 526 242 L 668 238 L 682 296 L 542 302 Z" />`;
-    // Cyprus
-    svg += `<ellipse cx="604" cy="320" rx="16" ry="7" />`;
-    // Levant
-    svg += `<path d="M 672 296 L 732 302 L 738 402 L 662 410 L 646 364 L 664 322 Z" />`;
-    // North Africa coastline hint
-    svg += `<path d="M 120 368 L 276 356 L 366 376 L 456 410 L 580 410 L 646 392 L 646 430 L 120 430 Z" opacity="0.55" />`;
+    // Degree tick labels
+    svg += `<g font-size="9.5" font-family="var(--font-mono)" fill="var(--text-muted)" opacity="0.6">`;
+    MAP_GRATICULE.lats.forEach(([lat, y]) => {
+      if (y > 14 && y < H - 10) svg += `<text x="6" y="${y - 3}">${lat}°N</text>`;
+    });
+    MAP_GRATICULE.lons.forEach(([lon, x]) => {
+      if (x > 26 && x < W - 26) {
+        const lbl = lon === 0 ? '0°' : (lon > 0 ? `${lon}°E` : `${Math.abs(lon)}°W`);
+        svg += `<text x="${x + 4}" y="${H - 6}">${lbl}</text>`;
+      }
+    });
     svg += `</g>`;
 
-    // Sea labels
-    svg += `<g font-size="11" font-family="var(--font-mono)" fill="var(--text-muted)" opacity="0.65" letter-spacing="1.5">`;
-    svg += `<text x="38" y="218">ATLANTIC</text>`;
-    svg += `<text x="412" y="360">MEDITERRANEAN SEA</text>`;
+    // Real Natural Earth 50m Country Polygons
+    svg += `<g stroke-linejoin="round">`;
+    MAP_COUNTRIES.forEach(c => {
+      const reg = c.region ? regionById[c.region] : null;
+      if (!reg) {
+        svg += `<path d="${c.d}" fill="var(--surface)" stroke="var(--border)" stroke-width="0.7" opacity="0.82"><title>${c.name}</title></path>`;
+      } else {
+        // UK gets split gradient for Scotland (top) & England (bottom)
+        const isUK = c.iso === '826';
+        const isSelected = c.region === selectedId || (isUK && selectedId === 'scotland');
+        const fill = isUK ? 'url(#uk-grad)' : reg.color;
+        const fillOp = isSelected ? 0.82 : 0.42;
+        const stroke = isSelected ? 'var(--text)' : fill;
+        const strokeW = isSelected ? 1.4 : 0.9;
+        svg += `<path class="node-interactive" data-region="${c.region}" d="${c.d}" fill="${fill}" fill-opacity="${fillOp}" stroke="${stroke}" stroke-width="${strokeW}"><title>${c.name} (${reg.name}: ${reg.pct}%)</title></path>`;
+      }
+    });
     svg += `</g>`;
 
-    // Migration / convergence arcs
+    // Subtle sea labels
+    svg += `<g font-size="10" font-family="var(--font-mono)" fill="var(--text-muted)" opacity="0.55" letter-spacing="2">`;
+    svg += `<text x="26" y="248">ATLANTIC OCEAN</text>`;
+    svg += `<text x="366" y="422">MEDITERRANEAN SEA</text>`;
+    svg += `<text x="652" y="294">BLACK SEA</text>`;
+    svg += `</g>`;
+
+    // Subtle Great-Circle-style connection arcs linking Maternal Isles <-> Paternal Levant/Med
+    const eng = MAP_MARKERS['england'];
+    const lev = MAP_MARKERS['levant'];
+    if (eng && lev) {
+      const mx = (eng.x + lev.x) / 2;
+      const my = Math.min(eng.y, lev.y) - 65;
+      svg += `<path d="M ${eng.x} ${eng.y} Q ${mx} ${my} ${lev.x} ${lev.y}" fill="none" stroke="var(--text-muted)" stroke-width="1.2" stroke-dasharray="4 5" opacity="0.35" pointer-events="none" />`;
+    }
+
+    // Region Markers & Crisp Pill Labels
     ATLAS_REGIONS.forEach(r => {
-      const mx = (r.x + hub.x) / 2;
-      const my = Math.min(r.y, hub.y) - 48;
+      const pt = MAP_MARKERS[r.id];
+      if (!pt) return;
       const isSelected = r.id === selectedId;
-      const strokeW = Math.max(1.4, Math.sqrt(r.pct) * 1.15);
-      svg += `<path d="M ${r.x} ${r.y} Q ${mx} ${my} ${hub.x} ${hub.y}" fill="none" stroke="${r.color}" stroke-width="${isSelected ? strokeW + 1.5 : strokeW}" stroke-opacity="${isSelected ? 0.95 : 0.45}" stroke-dasharray="5 4" />`;
-    });
+      const rad = Math.max(4.5, Math.min(11, Math.sqrt(r.pct) * 1.9));
+      const off = LABEL_OFFSETS[r.id] || { dx: 0, dy: -16 };
+      const lx = pt.x + off.dx;
+      const ly = pt.y + off.dy;
+      const label = `${r.pct}%`;
+      const pillW = label.length * 6.5 + 12;
 
-    // Region nodes
-    ATLAS_REGIONS.forEach(r => {
-      const rad = Math.max(6, Math.sqrt(r.pct) * 3.1);
-      const isSelected = r.id === selectedId;
       svg += `<g class="node-interactive" data-region="${r.id}">`;
       if (isSelected) {
-        svg += `<circle cx="${r.x}" cy="${r.y}" r="${(rad + 10).toFixed(1)}" fill="${r.color}" opacity="0.22" />`;
+        svg += `<circle cx="${pt.x}" cy="${pt.y}" r="${(rad + 9).toFixed(1)}" fill="${r.color}" opacity="0.24" />`;
       }
-      svg += `<circle cx="${r.x}" cy="${r.y}" r="${rad.toFixed(1)}" fill="${r.color}" stroke="var(--surface)" stroke-width="2" />`;
-      svg += `<text x="${r.x}" y="${(r.y - rad - 6).toFixed(1)}" text-anchor="middle" font-size="11.5" font-family="var(--font-mono)" font-weight="600" fill="var(--text)" paint-order="stroke" stroke="var(--surface)" stroke-width="4" stroke-linejoin="round">${r.pct}%</text>`;
+      svg += `<circle cx="${pt.x}" cy="${pt.y}" r="${rad.toFixed(1)}" fill="${r.color}" stroke="var(--surface)" stroke-width="2" />`;
+      svg += `<rect x="${(lx - pillW / 2).toFixed(1)}" y="${(ly - 9).toFixed(1)}" width="${pillW.toFixed(1)}" height="18" rx="9" fill="var(--surface)" stroke="${isSelected ? r.color : 'var(--border-strong)'}" stroke-width="${isSelected ? 1.6 : 1}" />`;
+      svg += `<text x="${lx.toFixed(1)}" y="${(ly + 3.5).toFixed(1)}" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" font-weight="600" fill="var(--text)">${label}</text>`;
       svg += `</g>`;
     });
 
-    svg += `</svg>`;
+    svg += `</g></svg>`;
     mapWrap.innerHTML = svg;
 
     mapWrap.querySelectorAll('[data-region]').forEach(el => {
       el.addEventListener('click', () => {
         selectedId = el.dataset.region;
-        const reg = ATLAS_REGIONS.find(r => r.id === selectedId);
-        renderInspector(reg);
-        renderMap();
+        const reg = regionById[selectedId];
+        if (reg) {
+          renderInspector(reg);
+          renderMap();
+        }
       });
     });
   }
@@ -121,7 +165,7 @@ export function initAtlas() {
     }
     const linePath = `M ${pts.join(' L ')}`;
     const areaPath = `${linePath} L ${w},${h - 12} L 0,${h - 12} Z`;
-    const userX = 0.08 * w; // 2nd percentile on normal tail
+    const userX = 0.08 * w;
 
     curveEl.innerHTML = `
       <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block;margin:6px 0;">
