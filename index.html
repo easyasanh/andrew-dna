@@ -267,42 +267,44 @@
     </section>
 
     <!-- ===================== SECTION 4: FAMILY PEDIGREE ===================== -->
-    <section id="pedigree" class="chapter container">
-      <div class="chapter-header">
-        <div>
-          <div class="chapter-num">04 · DNA Relatives &amp; Lineage</div>
-          <h2 class="chapter-title">Living Pedigree &amp; DNA Constellation</h2>
-          <p class="chapter-desc">
-            Four generations of maternal (McCabe / Reid) and paternal (Hariz) lineage reconstructed from 23andMe DNA matches, with living relatives anonymized for public viewing.
-          </p>
-        </div>
-        <div class="controls-row">
-          <div class="segmented-control" role="group" aria-label="Tree version">
-            <button id="tree-v2025" class="seg-btn active" type="button">2025 Tree</button>
-            <button id="tree-v2023" class="seg-btn" type="button">2023 Snapshot</button>
+    <section id="pedigree" class="chapter pedigree-full-bleed">
+      <div class="container">
+        <div class="chapter-header">
+          <div>
+            <div class="chapter-num">04 · DNA Relatives &amp; Lineage</div>
+            <h2 class="chapter-title">Living Pedigree &amp; DNA Constellation</h2>
+            <p class="chapter-desc">
+              All five generations of maternal (McCabe / Reid) and paternal (Hariz / Daimsis) lineage reconstructed from 23andMe DNA matches. Click any person to trace their genetic path to you; drag to pan or use the zoom controls.
+            </p>
           </div>
-          <span class="pill pill-good">Living relatives anonymized</span>
+          <div class="controls-row">
+            <div class="segmented-control" role="group" aria-label="Tree version">
+              <button id="tree-v2025" class="seg-btn active" type="button">2025 Tree (33 nodes)</button>
+              <button id="tree-v2023" class="seg-btn" type="button">2023 Snapshot (31 nodes)</button>
+            </div>
+            <div class="segmented-control" role="group" aria-label="Zoom controls">
+              <button id="tree-zoom-out" class="seg-btn" type="button" title="Zoom out">−</button>
+              <button id="tree-zoom-fit" class="seg-btn" type="button" title="Fit to width">Fit</button>
+              <button id="tree-zoom-in" class="seg-btn" type="button" title="Zoom in">+</button>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="viz-split">
-          <div class="viz-main">
-            <div id="pedigree-canvas" class="svg-scroll"></div>
+      <div class="pedigree-wide-wrap">
+        <div class="card pedigree-stage-card">
+          <div class="pedigree-stage-meta">
+            <div class="pedigree-legend-inline">
+              <span><span class="swatch" style="background: var(--accent-irish)"></span> Maternal (McCabe / Reid)</span>
+              <span><span class="swatch" style="background: var(--accent-wana)"></span> Paternal (Hariz / Daimsis)</span>
+              <span><span class="swatch" style="background: var(--accent-eu)"></span> Highlighted DNA Path</span>
+            </div>
+            <span class="muted mono" id="pedigree-zoom-readout">100% · Drag to pan</span>
           </div>
-          <aside class="inspector-panel">
-            <div class="inspector-heading">Person Inspector</div>
-            <div id="pedigree-inspector" class="inspector-body">
-              <p class="muted">Click any node in the pedigree to view generation, branch, and relationship details.</p>
-            </div>
-            <div class="inspector-divider"></div>
-            <div class="inspector-heading">Legend</div>
-            <div class="pedigree-legend">
-              <div><span class="swatch" style="background: var(--accent-irish)"></span> Maternal Branch (Isles)</div>
-              <div><span class="swatch" style="background: var(--accent-wana)"></span> Paternal Branch (Levant / Med)</div>
-              <div><span class="swatch swatch-dashed"></span> Inferred DNA Match Link</div>
-            </div>
-          </aside>
+          <div id="pedigree-viewport" class="pedigree-viewport">
+            <div id="pedigree-canvas"></div>
+          </div>
+          <div id="pedigree-inspector" class="pedigree-inspector-bar"></div>
         </div>
       </div>
     </section>

@@ -666,15 +666,106 @@ body {
 .trait-name { font-size: 13px; font-weight: 600; line-height: 1.3; }
 .trait-result { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
 
-/* Pedigree Legend */
-.pedigree-legend {
+/* Full-bleed Pedigree Stage */
+.pedigree-full-bleed {
+  width: 100%;
+}
+
+.pedigree-wide-wrap {
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.pedigree-stage-card {
+  padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
+}
+
+.pedigree-stage-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   font-size: 12px;
+}
+
+.pedigree-legend-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
   color: var(--text-muted);
 }
-.pedigree-legend > div { display: flex; align-items: center; gap: 8px; }
+
+.pedigree-legend-inline > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pedigree-viewport {
+  width: 100%;
+  height: clamp(460px, 62vh, 660px);
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  cursor: grab;
+  position: relative;
+  touch-action: none;
+}
+
+.pedigree-viewport:active { cursor: grabbing; }
+
+#pedigree-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.pedigree-inspector-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 13px;
+}
+
+.pedigree-inspector-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.pedigree-inspector-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.profile-link {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-eu);
+  text-decoration: none;
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid color-mix(in srgb, var(--accent-eu) 35%, transparent);
+}
+
+.profile-link:hover {
+  background: color-mix(in srgb, var(--accent-eu) 12%, transparent);
+}
 
 /* Footer */
 .site-footer {
