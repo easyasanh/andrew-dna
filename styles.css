@@ -498,6 +498,7 @@ body {
   letter-spacing: 0.06em;
   padding: 2px 6px;
   border: 1px solid var(--rule);
+  white-space: nowrap;
 }
 .badge-solid { background: var(--invert-bg); color: var(--invert-fg); }
 .badge-red { border-color: var(--ink-red); color: var(--ink-red); }

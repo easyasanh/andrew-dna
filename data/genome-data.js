@@ -523,7 +523,7 @@ export const FAMILY_TREES = {
       { id: 'gu_chap', row: 2, x: 475, y: 298, name: 'Great-Uncle / Aunt', rel: 'Great-Uncle / Aunt', branch: 'maternal', up: 3, down: 1, named: false, note: 'Sibling of Joan Reid · Grandparent of J Chapman' },
       { id: 'mgm', row: 2, x: 655, y: 298, name: 'Joan Reid', rel: 'Maternal Grandmother', branch: 'maternal', up: 2, down: 0, named: true, deceased: true, note: 'Deceased · Maternal grandmother (Reid line)' },
       { id: 'mgf', row: 2, x: 845, y: 298, name: 'Thomas McCabe', rel: 'Maternal Grandfather', branch: 'maternal', up: 2, down: 0, named: true, deceased: true, note: 'Deceased · Maternal grandfather (McCabe line)' },
-      { id: 'hgu_will', row: 2, x: 1020, y: 298, name: 'Half Great-Uncle / Aunt', rel: 'Half Great-Uncle / Aunt', branch: 'maternal', up: 3, down: 1, named: false, note: 'Half-sibling of Thomas McCabe · Parent of William Duggan' },
+      { id: 'hgu_will', row: 2, x: 1025, y: 298, name: 'Half Great-Uncle', rel: 'Half Great-Uncle / Aunt', branch: 'maternal', up: 3, down: 1, named: false, note: 'Half-sibling of Thomas McCabe · Parent of William Duggan' },
       { id: 'h1c2r_scott', row: 2, x: 1190, y: 298, name: 'Half 1C2R', rel: 'Half 1st Cousin 2R', branch: 'maternal', up: 4, down: 2, named: false, note: 'McCabe branch · Inferred parent of Scott Austin' },
       { id: 'pgf', row: 2, x: 1365, y: 298, name: 'Fredy Hariz', rel: 'Paternal Grandfather', branch: 'paternal', up: 2, down: 0, named: true, deceased: true, note: 'Deceased · Paternal grandfather (Hariz line)' },
       { id: 'pgm', row: 2, x: 1555, y: 298, name: 'Mosca Daimsis', rel: 'Paternal Grandmother', branch: 'paternal', up: 2, down: 0, named: true, note: 'Paternal grandmother (Daimsis line)' },
