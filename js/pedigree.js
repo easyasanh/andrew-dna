@@ -1,4 +1,4 @@
-import { ARCHIVAL_RECORDS, FAMILY_TREES, LEEDS_CLUSTERS } from '../data/genome-data.js?v=15';
+import { ARCHIVAL_RECORDS, CONFESSIONAL_BREAKDOWN, FAMILY_TREES, LEEDS_CLUSTERS } from '../data/genome-data.js?v=16';
 
 export function initPedigree() {
   const viewportEl = document.getElementById('pedigree-viewport');
@@ -241,6 +241,28 @@ export function initPedigree() {
         <div class="leeds-row"><span class="muted">Ancestors:</span> <strong>${c.ancestors}</strong></div>
         <div class="leeds-row"><span class="muted">DNA Proof:</span> ${c.matches}</div>
         <div class="leeds-proof">${c.proof}</div>
+      </article>
+    `).join('');
+  }
+
+  // Render FIG. 06C: Confessional, Regional & Surname Taxonomy
+  const confEl = document.getElementById('confessional-taxonomy');
+  if (confEl) {
+    confEl.innerHTML = CONFESSIONAL_BREAKDOWN.map(r => `
+      <article class="leeds-card">
+        <div class="leeds-head">
+          <div>
+            <span class="badge-tag badge-solid" style="background:${r.color};border-color:${r.color};color:#fff;">${r.code}</span>
+            <strong style="margin-left:6px;font-size:13.5px;">${r.tradition}</strong>
+          </div>
+          <span class="mono" style="font-size:13px;font-weight:700;color:${r.color}">${r.confidence}%</span>
+        </div>
+        <div class="leeds-conf-track"><div class="leeds-conf-fill" style="width:${r.confidence}%;background:${r.color}"></div></div>
+        <div class="leeds-meta mono">${r.communion}</div>
+        <div class="leeds-row"><span class="muted">Regions:</span> <strong>${r.regions}</strong></div>
+        <div class="leeds-row"><span class="muted">Family Surnames:</span> <strong>${r.familySurnames}</strong></div>
+        <div class="leeds-row"><span class="muted">Matched Surnames:</span> ${r.matchSurnames}</div>
+        <div class="leeds-proof">${r.dnaSignal}</div>
       </article>
     `).join('');
   }
