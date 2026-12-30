@@ -594,7 +594,8 @@ export const FAMILY_TREES = {
     width: 2140,
     height: 610,
     nodes: [
-      { id: 'you', row: 0, x: 1020, y: 535, name: 'Andrew Hariz', rel: 'Self', branch: 'self', up: 0, down: 0, named: true, url: 'https://you.23andme.com/profile/85ddbf5a2ba625ae/', note: 'Anchor profile · 57.7% European · 42.3% WANA · Haplogroups H / J-L26' },
+      { id: 'you', row: 0, x: 960, y: 535, name: 'Andrew Hariz', rel: 'Self', branch: 'self', up: 0, down: 0, named: true, url: 'https://you.23andme.com/profile/85ddbf5a2ba625ae/', note: 'Anchor profile · 57.7% European · 42.3% WANA · Haplogroups H / J-L26' },
+      { id: 'melissa', row: 0, x: 1140, y: 535, name: 'Melissa Hariz', rel: 'Full Sister', branch: 'self', up: 1, down: 1, named: true, note: 'Full sister · Child of Caroline McCabe & Toufic Hariz · Shares maternal Haplogroup H and both Isles (McCabe/Reid) & Levant/Med (Hariz/Daimsis) lineages' },
       { id: 'david', row: 0, x: 115, y: 535, name: 'David Hoskins', rel: '346 cM · X-DNA', branch: 'maternal', up: 2, down: 2, named: true, url: 'https://you.23andme.com/profile/e3bfa5329eb8b1b8/', note: '4.65% / 346 cM (19 segs) + 56.6 cM X-DNA · mtDNA H · Lists Reid, Poole, Essex' },
       { id: 'kirsty', row: 0, x: 300, y: 535, name: 'Kirsty S', rel: '303 cM · 2nd Cousin', branch: 'maternal', up: 3, down: 3, named: true, url: 'https://you.23andme.com/profile/97ca829736ccf4fc/', note: '4.07% / 303 cM (13 segs) + 65.3 cM X-DNA · mtDNA H · Daughter of Julie S · Lists Reid, Poole, Lincolnshire, Essex' },
       { id: 'jchap', row: 0, x: 485, y: 535, name: 'J Chapman', rel: '2.71% · 2nd Cousin', branch: 'maternal', up: 3, down: 3, named: true, url: 'https://you.23andme.com/profile/95cb2bb1ffa07d83/', note: '2.71% (11 segs) · Reid/Poole cluster · Shares 4.34% with Julie S & 4.56% with David Hoskins' },
@@ -633,6 +634,7 @@ export const FAMILY_TREES = {
     ],
     edges: [
       ['you', 'mom'], ['you', 'dad'],
+      ['melissa', 'mom'], ['melissa', 'dad'],
       ['mom', 'mgm'], ['mom', 'mgf'],
       ['dad', 'pgf'], ['dad', 'pgm'],
       ['mgm', 'gg_reid'], ['mgf', 'gg_mccabe'],
@@ -653,7 +655,8 @@ export const FAMILY_TREES = {
     width: 2020,
     height: 610,
     nodes: [
-      { id: 'you', row: 0, x: 960, y: 535, name: 'Andrew Hariz', rel: 'Self', branch: 'self', up: 0, down: 0, named: true, url: 'https://you.23andme.com/profile/85ddbf5a2ba625ae/', note: '2023 computed tree snapshot (v1.7.3)' },
+      { id: 'you', row: 0, x: 880, y: 535, name: 'Andrew Hariz', rel: 'Self', branch: 'self', up: 0, down: 0, named: true, url: 'https://you.23andme.com/profile/85ddbf5a2ba625ae/', note: '2023 computed tree snapshot (v1.7.3)' },
+      { id: 'melissa', row: 0, x: 1060, y: 535, name: 'Melissa Hariz', rel: 'Full Sister', branch: 'self', up: 1, down: 1, named: true, note: 'Full sister · Child of Caroline McCabe & Toufic Hariz' },
       { id: 'kirsty', row: 0, x: 130, y: 535, name: 'Kirsty S', rel: '2nd Cousin', branch: 'maternal', up: 3, down: 3, named: true, url: 'https://you.23andme.com/profile/97ca829736ccf4fc/', note: 'Daughter of Julie S (3 up, 3 down)' },
       { id: 'david', row: 0, x: 325, y: 535, name: 'David Hoskins', rel: '2nd Cousin (2023)', branch: 'maternal', up: 3, down: 3, named: true, url: 'https://you.23andme.com/profile/e3bfa5329eb8b1b8/', note: 'Refined to Half 1st Cousin in 2025' },
       { id: 'jchap', row: 0, x: 520, y: 535, name: 'J Chapman', rel: '2nd Cousin', branch: 'maternal', up: 3, down: 3, named: true, url: 'https://you.23andme.com/profile/95cb2bb1ffa07d83/', note: 'Consistent across 2023 and 2025' },
@@ -691,6 +694,7 @@ export const FAMILY_TREES = {
     ],
     edges: [
       ['you', 'mom'], ['you', 'dad'],
+      ['melissa', 'mom'], ['melissa', 'dad'],
       ['mom', 'mgm'], ['mom', 'mgf'],
       ['dad', 'pgf'], ['dad', 'pgm'],
       ['mgm', 'gg_reid'], ['mgf', 'gg_mccabe'],
