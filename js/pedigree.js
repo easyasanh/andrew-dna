@@ -1,4 +1,4 @@
-import { FAMILY_TREES } from '../data/genome-data.js?v=7';
+import { FAMILY_TREES, LEEDS_CLUSTERS } from '../data/genome-data.js?v=8';
 
 export function initPedigree() {
   const viewportEl = document.getElementById('pedigree-viewport');
@@ -210,4 +210,25 @@ export function initPedigree() {
 
   render(true);
   renderInspector(FAMILY_TREES[version].nodes[0]);
+
+  // Render FIG. 06B: Leeds Method Clusters & Archival Confidence Diagram
+  const leedsEl = document.getElementById('leeds-diagram');
+  if (leedsEl) {
+    leedsEl.innerHTML = LEEDS_CLUSTERS.map(c => `
+      <article class="leeds-card">
+        <div class="leeds-head">
+          <div>
+            <span class="badge-tag badge-solid" style="background:${c.color};border-color:${c.color};color:#fff;">${c.code}</span>
+            <strong style="margin-left:6px;font-size:13.5px;">${c.side}</strong>
+          </div>
+          <span class="mono" style="font-size:13px;font-weight:700;color:${c.color}">${c.confidence}%</span>
+        </div>
+        <div class="leeds-conf-track"><div class="leeds-conf-fill" style="width:${c.confidence}%;background:${c.color}"></div></div>
+        <div class="leeds-meta mono">${c.origin}</div>
+        <div class="leeds-row"><span class="muted">Ancestors:</span> <strong>${c.ancestors}</strong></div>
+        <div class="leeds-row"><span class="muted">DNA Proof:</span> ${c.matches}</div>
+        <div class="leeds-proof">${c.proof}</div>
+      </article>
+    `).join('');
+  }
 }

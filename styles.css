@@ -649,6 +649,55 @@ body {
 }
 .profile-link:hover { background: var(--ink-blue); color: #fff; }
 
+/* FIG. 06B Leeds Method Clusters & Confidence Grid */
+.leeds-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.leeds-card {
+  padding: 16px;
+  border-right: 1px solid var(--rule-soft);
+  border-bottom: 1px solid var(--rule-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+}
+.leeds-card:nth-child(3n) { border-right: none; }
+.leeds-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.leeds-conf-track {
+  height: 5px;
+  background: var(--surface-alt);
+}
+.leeds-conf-fill { height: 100%; }
+.leeds-meta {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+}
+.leeds-row { line-height: 1.45; }
+.leeds-proof {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  padding-top: 6px;
+  border-top: 1px solid var(--rule-soft);
+  line-height: 1.45;
+}
+@media (max-width: 1024px) {
+  .leeds-grid { grid-template-columns: repeat(2, 1fr); }
+  .leeds-card:nth-child(3n) { border-right: 1px solid var(--rule-soft); }
+  .leeds-card:nth-child(2n) { border-right: none; }
+}
+@media (max-width: 640px) {
+  .leeds-grid { grid-template-columns: 1fr; }
+  .leeds-card { border-right: none !important; }
+}
+
 /* Footer */
 .site-footer { padding: 36px 0 48px; }
 .footer-inner {

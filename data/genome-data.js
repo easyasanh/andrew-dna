@@ -524,6 +524,51 @@ export const TRAITS_DATA = [
 ];
 
 // Complete 5-generation 2025 & 2023 Family Tree graphs
+export const LEEDS_CLUSTERS = [
+  {
+    code: 'CLUSTER A', side: 'Maternal · Joan D. Reid', confidence: 99, color: '#116a46',
+    origin: 'Hackney / Shoreditch → Sleaford (Lincs) → Dunmow (Essex)',
+    ancestors: 'James William Reid (1901–1961) × Louisa Annie Poole (1897–1972) · m. Mar 1920 Shoreditch (1c/178)',
+    matches: 'Julie S (542 cM + 66 cM X) · David Hoskins (346 cM + 56.6 cM X) · Kirsty S (303 cM + 65.3 cM X) · J Chapman (2.71%)',
+    proof: 'GRO birth/marriage/death records + 10-child migration trail (Joyce E. b. 1929 Sleaford, m. 1951 Dunmow) + shared mtDNA H & X-DNA.'
+  },
+  {
+    code: 'CLUSTER B', side: 'Maternal · Thomas McCabe', confidence: 98, color: '#0047ab',
+    origin: 'Cavan & Monaghan (Ulster Border, Ireland) → Cumbria / Essex',
+    ancestors: 'Thomas McCabe × Joan D. Reid (m. Jun 1957 Dunmow [null] & Dec 1973 Barking 5A/94)',
+    matches: 'William Duggan (227 cM, lists McCabe, Duggan, O\'Shea, Dolan) · Elizabeth / Tori / Tom McGinn · Frank Mayo',
+    proof: '0% overlap with Cluster A; 4 Irish-born grandparents; classic Cavan–Monaghan McCabe + McGinn + Duggan surname cluster.'
+  },
+  {
+    code: 'CLUSTER C1', side: 'Paternal · Fredy Hariz (Hreiz)', confidence: 93, color: '#d92d20',
+    origin: 'Al-Barbara (Baalbek, Beqaa) · Arsoun / Salima (Mount Lebanon) · Beirut',
+    ancestors: 'Hreiz / Hariz (حريز) Lebanese Christian line · Y-DNA J-L26',
+    matches: 'Carine Wiersma (326 cM, 115.6 cM Chr 9) · Ziad Haddad (0.97%, Baalbek) · RG (0.68%, 4 GP Beirut) · Chloe Waked (56 cM)',
+    proof: 'Colloquial حريز (Hreiz/Hraiz) registered in Christian Al-Barbara (Baalbek) & Baabda + Very Close NW Lebanon + J-L26 match.'
+  },
+  {
+    code: 'CLUSTER C2', side: 'Paternal · Bsharri / Qadisha & Mexico', confidence: 95, color: '#9d174d',
+    origin: 'Bsharri & Qadisha Valley (North Lebanon) → Beirut → Mexico City',
+    ancestors: 'Founding Bsharri Maronite clans (Kayrouz · Succar · Habchy · Haddad Abed)',
+    matches: 'Silvia Haddad Abed (99 cM, Mexico) · Charles H (52 cM, Pat GF Beirut) · Yara Succar (52 cM) · Charbel Habchy · Joseph Kayrouz',
+    proof: 'Matches your Close Qadisha Valley Genetic Group directly to Bsharri\'s historic Maronite clans & late-1800s Mexico diaspora.'
+  },
+  {
+    code: 'LINEAGE D', side: 'Paternal · Mosca Daimsis (Μόσχα)', confidence: 90, color: '#c27803',
+    origin: 'Lesbos (Aegean) · Mersin (Cilicia) · Syria → Beirut (1921–1922)',
+    ancestors: 'Mosca Daimsis (Greek Orthodox Μόσχα + Syrian Antiochian Orthodox)',
+    matches: 'Chr 10 unbroken 127.8 Mb Cypriot (94%) + 3.9% Balkan + 1.1% Italian/Maltese + Syria (Aleppo 2.7, Tartus 1.5, Damascus 5.0)',
+    proof: 'Cilician/Mersin & Aegean Greeks evacuated to Beirut in 1921–22; 0.0% paternal Irish DNA rules out Irish "Dempsey" rumour (92%).'
+  },
+  {
+    code: 'CLUSTER E', side: 'Maternal · Chr 9 Distant Irish', confidence: 99, color: '#006d77',
+    origin: 'Ireland → Acadian Canada / Massachusetts (Distant Chr 9 Segment)',
+    ancestors: 'Shared maternal Irish Chr 9 ancestor (not paternal / not Mosca Daimsis)',
+    matches: 'Scott Austin (53 cM, 1 seg 52.74 cM on Chr 9 · 99.4% EUR / 0.0% WANA · Landry, Leblanc)',
+    proof: 'Your Chr 9 is 100% Irish maternally and 100% Levantine paternally; with 0.0% WANA, Scott Austin must match on Maternal Chr 9.'
+  }
+];
+
 export const FAMILY_TREES = {
   '2025': {
     label: '2025 Tree (v2.0.1 · GRO + Leeds Verified)',
@@ -548,24 +593,24 @@ export const FAMILY_TREES = {
       { id: 'ziad', row: 1, x: 1845, y: 418, name: 'Ziad Haddad', rel: '0.97% · Baalbek', branch: 'paternal', up: 4, down: 3, named: true, url: 'https://you.23andme.com/profile/dffceddd78c5907e/', note: '0.97% (2 segs) · Maternal GM born in Baalbek, Beqaa · Shares 4.36% with RG & 1.13% with Carine' },
       { id: 'silvia', row: 1, x: 2015, y: 418, name: 'Silvia Haddad Abed', rel: '99 cM · Mexico', branch: 'paternal', up: 4, down: 3, named: true, note: '1.32% / 99 cM (5 segs) · Beirut/Bsharri → Mexico diaspora · Aunt of Charles H (52 cM) · Shared with Yara Succar & Kayrouz' },
 
-      { id: 'gu_julie', row: 2, x: 300, y: 298, name: 'Reid Sister (Lincs)', rel: 'Sleaford 1929–31', branch: 'maternal', up: 3, down: 1, named: false, note: 'Joyce E (1929), Mary E (1930), or Winifred C (1931) Reid — born Sleaford, Lincolnshire (matches Kirsty S\'s Lincolnshire GM)' },
-      { id: 'gu_chap', row: 2, x: 485, y: 298, name: 'Reid Sibling', rel: 'Dunmow 1933–42', branch: 'maternal', up: 3, down: 1, named: false, note: 'Sibling of Joan D. Reid (Jean 1922, John 1933, Jessie 1934, Anthony 1938, Violet 1942)' },
-      { id: 'mgm', row: 2, x: 660, y: 298, name: 'Joan D. Reid', rel: '1936 · Dunmow', branch: 'maternal', up: 2, down: 0, named: true, deceased: true, note: 'Born Dec 1936, Dunmow, Essex (GRO 4a/1296, mother: Poole) · Married Thomas McCabe Jun 1957 (Dunmow) & Dec 1973 (Barking)' },
-      { id: 'mgf', row: 2, x: 845, y: 298, name: 'Thomas McCabe', rel: 'Maternal Grandfather', branch: 'maternal', up: 2, down: 0, named: true, deceased: true, note: 'Irish McCabe clan (Cavan/Monaghan cluster) · Married Joan D. Reid Jun 1957 (null) & Dec 1973 (Barking)' },
-      { id: 'hgu_will', row: 2, x: 1025, y: 298, name: 'McCabe Sibling', rel: 'Cavan / Monaghan', branch: 'maternal', up: 3, down: 1, named: false, note: 'Sibling / half-sibling of Thomas McCabe · Ancestor of William Duggan (227 cM)' },
-      { id: 'pgf', row: 2, x: 1215, y: 298, name: 'Fredy Hariz', rel: 'Paternal Grandfather', branch: 'paternal', up: 2, down: 0, named: true, deceased: true, note: 'Deceased · Mount Lebanon / Beirut Maronite line (J-L26)' },
-      { id: 'pgm', row: 2, x: 1385, y: 298, name: 'Mosca Daimsis', rel: 'Paternal Grandmother', branch: 'paternal', up: 2, down: 0, named: true, note: 'Paternal grandmother (Daimsis line) · Eastern Mediterranean / Levantine–Cypriot bridge' },
+      { id: 'gu_julie', row: 2, x: 300, y: 298, name: 'Sleaford Siblings', rel: '1928–31 · Lincs', branch: 'maternal', up: 3, down: 1, named: false, note: 'Angus (1928), Joyce E (1929, m. Willis 1951 Dunmow), Mary E (1930), Winifred C (1931) — born Sleaford, Lincs (matches Kirsty S\'s Lincolnshire GM)' },
+      { id: 'gu_chap', row: 2, x: 485, y: 298, name: 'Dunmow Siblings', rel: '1922–42 · Essex', branch: 'maternal', up: 3, down: 1, named: false, note: 'Jean F (1922 Shoreditch), John W (1933), Jessie (1934), Anthony (1938), Violet L (1942 Dunmow)' },
+      { id: 'mgm', row: 2, x: 660, y: 298, name: 'Joan D. Reid', rel: 'b. Dec 1936 Dunmow', branch: 'maternal', up: 2, down: 0, named: true, deceased: true, note: 'Born Dec 1936, Dunmow, Essex (GRO 4a/1296, mother: Poole) · Married Thomas McCabe Jun 1957 (Dunmow, null) & Dec 1973 (Barking 5A/94)' },
+      { id: 'mgf', row: 2, x: 845, y: 298, name: 'Thomas McCabe', rel: 'Cavan / Monaghan', branch: 'maternal', up: 2, down: 0, named: true, deceased: true, note: 'Irish McCabe clan (Cavan/Monaghan cluster) · Married Joan D. Reid Jun 1957 (null; prior marriage) & Dec 1973 (Barking)' },
+      { id: 'hgu_will', row: 2, x: 1025, y: 298, name: 'McCabe Sibling', rel: 'Ireland · 98%', branch: 'maternal', up: 3, down: 1, named: false, note: 'Sibling / half-sibling of Thomas McCabe · Ancestor of William Duggan (227 cM, lists McCabe, Duggan, O\'Shea, Dolan)' },
+      { id: 'pgf', row: 2, x: 1215, y: 298, name: 'Fredy Hariz', rel: 'Hreiz · Lebanon', branch: 'paternal', up: 2, down: 0, named: true, deceased: true, note: 'Hreiz / Hariz (حريز) · Lebanese Christian line across Beirut, Mount Lebanon (Arsoun/Salima) & Al-Barbara, Baalbek (J-L26)' },
+      { id: 'pgm', row: 2, x: 1385, y: 298, name: 'Mosca Daimsis', rel: 'Μόσχα · Mersin/Lesbos', branch: 'paternal', up: 2, down: 0, named: true, note: 'Greek Orthodox (Μόσχα) · Lesbos & Mersin (Cilicia) + Syrian Antiochian Orthodox → 1921–22 evacuation to Beirut · Chr10 127.8 Mb Cypriot + 3.9% Balkan' },
       { id: 'gu_carine', row: 2, x: 1545, y: 298, name: 'Hariz Sibling', rel: 'Great-Uncle / Aunt', branch: 'paternal', up: 3, down: 1, named: false, note: 'Sibling of Fredy Hariz · Parent of Carine Wiersma (326 cM)' },
-      { id: 'h1c2r_rg', row: 2, x: 1700, y: 298, name: 'Beirut / Beqaa Line', rel: 'Half 1C2R', branch: 'paternal', up: 4, down: 2, named: false, note: 'Connects RG (Beirut) & Ziad Haddad (Baalbek)' },
+      { id: 'h1c2r_rg', row: 2, x: 1700, y: 298, name: 'Beirut / Baalbek', rel: 'Hreiz · Haddad', branch: 'paternal', up: 4, down: 2, named: false, note: 'Connects RG (4 GP Beirut), Ziad Haddad (Baalbek, Beqaa) & Chloe Waked (56 cM)' },
       { id: 'bsharri_link', row: 2, x: 2015, y: 298, name: 'Bsharri / Qadisha', rel: 'Kayrouz · Succar', branch: 'paternal', up: 4, down: 2, named: false, note: 'Founding Bsharri Maronite clans (Kayrouz, Succar, Habchy, Haddad Abed)' },
 
-      { id: 'gg_reid', row: 3, x: 485, y: 178, name: 'James W. Reid & Louisa A. Poole', rel: 'm. Mar 1920 Shoreditch', branch: 'maternal', up: 3, down: 0, named: true, deceased: true, note: 'CONFIRMED: Married Mar 1920 Shoreditch (1c/178). Louisa Annie Poole b. 14 Aug 1897 Hackney (1b/496), d. Dec 1972 Braintree, Essex (4a/1123). 10 children across Shoreditch, Sleaford & Dunmow.' },
-      { id: 'gg_mccabe', row: 3, x: 935, y: 178, name: 'McCabe Great-GP', rel: 'Ireland (Cavan/Mon.)', branch: 'maternal', up: 3, down: 0, named: false, note: 'Parents of Thomas McCabe · Shared ancestor of William Duggan & McGinn cluster' },
-      { id: 'gg_hariz_a', row: 3, x: 1380, y: 178, name: 'Hariz Great-GP', rel: 'NW Lebanon / Beirut', branch: 'paternal', up: 3, down: 0, named: false, note: 'Parents of Fredy Hariz · Shared ancestor of Carine Wiersma (326 cM)' },
-      { id: 'gg_pgm_a', row: 3, x: 1620, y: 178, name: 'Daimsis Great-GP', rel: 'Levant / Cyprus', branch: 'paternal', up: 3, down: 0, named: false, note: 'Parents of Mosca Daimsis' },
+      { id: 'gg_reid', row: 3, x: 485, y: 178, name: 'James William Reid & Louisa Annie Poole', rel: '1901–61 · 1897–72', branch: 'maternal', up: 3, down: 0, named: true, deceased: true, note: 'CONFIRMED: James William Reid (b. Dec 1901 Shoreditch 1c/61, d. Jun 1961 Bethnal Green) × Louisa Annie Poole (b. 14 Aug 1897 Hackney 1b/496, d. Dec 1972 Braintree 4a/1123). Married Mar 1920 Shoreditch (1c/178).' },
+      { id: 'gg_mccabe', row: 3, x: 935, y: 178, name: 'McCabe Great-GP', rel: 'Cavan / Monaghan', branch: 'maternal', up: 3, down: 0, named: false, note: 'Parents of Thomas McCabe · Shared ancestor of William Duggan & McGinn cluster' },
+      { id: 'gg_hariz_a', row: 3, x: 1380, y: 178, name: 'Hreiz / Hariz Great-GP', rel: 'Al-Barbara · Baabda', branch: 'paternal', up: 3, down: 0, named: false, note: 'Lebanese Christian حريز (Hreiz/Hariz) line: Al-Barbara (Baalbek), Arsoun/Salima (Baabda) & Beirut' },
+      { id: 'gg_pgm_a', row: 3, x: 1620, y: 178, name: 'Daimsis Great-GP', rel: 'Lesbos · Mersin · Syria', branch: 'paternal', up: 3, down: 0, named: false, note: 'Greek Orthodox (Lesbos / Mersin, Cilicia) & Syrian Antiochian Orthodox → Beirut (~1921–22)' },
       { id: 'h2gu_hariz', row: 3, x: 1855, y: 178, name: 'Beirut / Beqaa Branch', rel: '2nd Great-Uncle', branch: 'paternal', up: 4, down: 1, named: false, note: 'Connects RG, Ziad Haddad & Chloe Waked (56 cM)' },
 
-      { id: 'g2_hariz', row: 4, x: 1620, y: 65, name: '2nd Great-GP (Hariz / Mount Lebanon)', rel: '~1820–1860 · Lebanon', branch: 'paternal', up: 4, down: 0, named: false, note: 'Connects Fredy Hariz, Carine Wiersma, RG, Ziad Haddad & Bsharri/Qadisha cluster' }
+      { id: 'g2_hariz', row: 4, x: 1620, y: 65, name: 'Mount Lebanon · Cilicia · Bsharri Core', rel: '~1820–1870 · Levant', branch: 'paternal', up: 4, down: 0, named: false, note: 'Connects Hreiz/Hariz (Beirut/Baalbek), Daimsis (Mersin/Lesbos/Syria) & Bsharri/Qadisha Maronite cluster' }
     ],
     edges: [
       ['you', 'mom'], ['you', 'dad'],
