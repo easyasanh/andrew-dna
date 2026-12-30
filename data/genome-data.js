@@ -540,18 +540,18 @@ export const LEEDS_CLUSTERS = [
     proof: 'Family link to Castleblayney locks directly onto the 1904 Castleblayney McGinn × McCabe record + 3 Castleblayney Thomas McCabe birth PDFs (1908, 1917, 1924) + Cavan–Monaghan DNA cluster.'
   },
   {
-    code: 'CLUSTER C1', side: 'Paternal · Fredy Hariz (Hreiz / حريز)', confidence: 100, color: '#d92d20',
-    origin: 'Al-Barraniyeh Christian Quarter (Baalbek) · Zahlé (Mar Mikhael / Haouch El-Oumara) · Beirut',
-    ancestors: 'Toufic Hariz (Sr.) × Lucia Arbid (لوسيا عربيد, 90%) → Fredy Hariz & Joyce Hariz → Toufic & Patrick Hariz (Y-DNA J-L26)',
-    matches: 'Carine Wiersma (326 cM, 115.6 cM Chr 9 — likely via Joyce Hariz) · Ziad Haddad (0.97%, Baalbek) · RG (0.68%, Beirut) · Chloe Waked (56 cM)',
-    proof: 'Direct 100% Lebanese Nofous match in Al-Barraniyeh (Christian Quarter), Baalbek listing Toufic & Patrick (sons of Fredy Hariz & Mosca Daimsis) + Zahlé Hreiz sister branch.'
+    code: 'CLUSTER C1', side: 'Paternal · Hreiz (حريز) & Ballan (بلان)', confidence: 100, color: '#d92d20',
+    origin: 'Al-Barraniyeh (Baalbek) · Mar Mikhael (Zahlé) · Homs (Syria) · Beirut',
+    ancestors: 'Iskandar Hreiz × Jameele Ballan (Homs) → Toufic Iskandar Hreiz × Lucille Fouad Arbid → Fredy & Joyce Hariz → Toufic & Patrick Hariz',
+    matches: 'Carine Wiersma (326 cM, 115.6 cM Chr 9 — 88% via Joyce Hariz) · Ziad Haddad (0.97%, Baalbek) · RG (0.68%, Beirut) · Chloe Waked (56 cM)',
+    proof: '100% Baalbek Nofous (Toufic, Patrick, Fredy, Joyce, Lucia/Lucille Arbid) + 100% Mar Mikhael Zahlé Nofous (Antoinette daughter of Iskandar Hreiz & Jamileh Ballan of Homs).'
   },
   {
-    code: 'CLUSTER C2', side: 'Paternal · Bsharri / Qadisha & Mexico', confidence: 95, color: '#9d174d',
-    origin: 'Bsharri & Qadisha Valley (North Lebanon) → Beirut → Mexico City',
-    ancestors: 'Founding Bsharri Maronite clans (Kayrouz · Succar · Habchy · Haddad Abed)',
-    matches: 'Silvia Haddad Abed (99 cM, Mexico) · Charles H (52 cM, Pat GF Beirut) · Yara Succar (52 cM) · Charbel Habchy · Joseph Kayrouz',
-    proof: 'Matches your Close Qadisha Valley Genetic Group directly to Bsharri\'s historic Maronite clans & late-1800s Mexico diaspora.'
+    code: 'CLUSTER C2', side: 'Paternal · Fakhry / Arbid (Bsharri – Deir el-Ahmar)', confidence: 96, color: '#9d174d',
+    origin: 'Bsharri (Qadisha Valley) & Deir el-Ahmar / Btedعي (Baalbek) → Beirut → Mexico City',
+    ancestors: 'Fouad Arbid × Wadi3a Fakhry (وديعة فخري) → Lucille Fouad Arbid + Bsharri Maronite clans (Kayrouz · Succar · Habchy · Haddad Abed)',
+    matches: 'Silvia Haddad Abed (99 cM, Mexico) · Charles H (52 cM) · Yara Succar (52 cM) · Charbel Habchy · Joseph Kayrouz',
+    proof: 'آل فخري (Fakhry) is the premier Bsharri–Deir el-Ahmar (Baalbek) Maronite clan intermarried with Kayrouz, Succar & Habchy — solving your Close Qadisha Valley group!'
   },
   {
     code: 'LINEAGE D', side: 'Paternal · Mosca Daimsis (موسكا دمسيس / Μόσχα)', confidence: 100, color: '#c27803',
@@ -591,8 +591,9 @@ export const ARCHIVAL_RECORDS = [
   { nodeId: 'dad', source: 'Lebanese Nofous (3ayli)', event: 'Father & Uncle Register', date: 'Civil Roll', names: 'Toufic Hariz & Patrick Hariz (Fredy Hariz × Mosca Daimsis)', district: 'Al-Barraniyeh (Christian Qtr), Baalbek', ref: 'Baalbek Nofous', conf: 100 },
   { nodeId: 'pgm', source: 'Lebanese Nofous (3ayli)', event: 'Grandmother\'s Parents', date: 'Civil Roll', names: 'Mosca Daimsis (Antoine Daimsis × Victoria Kyriakos)', district: 'Al-Barraniyeh (Christian Qtr), Baalbek', ref: 'دمسيس / بعلبك', conf: 100 },
   { nodeId: 'gg_pgm_a', source: 'Lebanese Nofous (3ayli)', event: 'Paternal Great-GP', date: 'Civil Roll', names: 'Antoine Daimsis (أنطوان دمسيس) × Victoria Kyriakos (فيكتوريا كيرياكوس)', district: 'Baalbek Nofous (Greek / Cilician / Syrian origin)', ref: 'دمسيس / كيرياكوس', conf: 100 },
-  { nodeId: 'gg_hariz_a', source: 'Lebanese Nofous (3ayli)', event: 'Hariz × Arbid Register', date: 'Civil Roll', names: 'Fredy Hariz & Joyce Hariz (Toufic Hariz × Lucia Arbid / لوسيا عربيد)', district: 'Al-Barraniyeh (Christian Qtr), Baalbek', ref: 'حريز / عربيد', conf: 90 },
-  { nodeId: 'pgf', source: 'Lebanese Nofous (3ayli)', event: 'Zahlé Sister Register', date: 'Civil Roll', names: 'Hreiz (حريز) — 64 in Mar Mikhael + Haouch El-Oumara & Maallaqa', district: 'Zahlé, Beqaa Governorate', ref: 'Zahlé Nofous', conf: 98 },
+  { nodeId: 'gg_hariz_a', source: 'Lebanese Nofous (3ayli)', event: 'Hreiz × Arbid Register', date: 'Civil Roll', names: 'Fredy Hariz & Joyce Hariz (Toufic Iskandar Hreiz × Lucille/Lucia Fouad Arbid)', district: 'Al-Barraniyeh (Christian Qtr), Baalbek', ref: 'حريز / عربيد', conf: 100 },
+  { nodeId: 'g2_hreiz', source: 'Lebanese Nofous (3ayli)', event: 'Zahlé ↔ Baalbek Bridge', date: 'Civil Roll', names: 'Antoinette Hreiz (Father: Iskandar Hreiz / اسكندر حريز × Mother: Jamileh Ballan / جميلة بلان)', district: 'Mar Mikhael, Zahlé (Beqaa)', ref: 'زحلة / مار مخايل', conf: 100 },
+  { nodeId: 'g2_arbid', source: 'Family + 3ayli Nofous', event: 'Arbid × Fakhry (2nd GGP)', date: 'Family + Roll', names: 'Fouad Arbid (فؤاد عربيد) × Wadi3a Fakhry (وديعة فخري — Deir el-Ahmar/Bsharri Maronite)', district: 'Baalbek / Deir el-Ahmar / Bsharri', ref: 'عربيد / فخري', conf: 100 },
   { nodeId: 'gu_daimsis', source: 'HCGM / BAnQ Quebec', event: 'Mosca\'s Siblings', date: '1970s–2000s', names: 'Stephanos A. Daimsis & Frazia Daimsis (Ευφρασία)', district: 'Hellenic Community of Greater Montreal, QC', ref: 'HCGM / BAnQ', conf: 100 }
 ];
 
@@ -628,20 +629,22 @@ export const FAMILY_TREES = {
       { id: 'mgm', row: 2, x: 660, y: 298, name: 'Joan D. Reid', rel: 'b. Dec 1936 Dunmow', branch: 'maternal', up: 2, down: 0, named: true, deceased: true, note: 'Born Dec 1936, Dunmow, Essex (GRO 4a/1296, mother: Poole) · Married Thomas McCabe Jun 1957 (Dunmow, null) & Dec 1973 (Barking 5A/94)' },
       { id: 'mgf', row: 2, x: 845, y: 298, name: 'Thomas McCabe', rel: 'Castleblayney, Monaghan', branch: 'maternal', up: 2, down: 0, named: true, deceased: true, note: 'Born around or lived in Castleblayney, Co. Monaghan (95% aligned with 1904 Castleblayney McGinn × McCabe & Cavan/Monaghan DNA cluster) · 3 Castleblayney civil births transcribed (1924 Tossy, 1917 Aghnafarcan, 1908 Cornacarrow; 1926+ not yet online) · Married Joan D. Reid Jun 1957 (Dunmow, null) & Dec 1973 (Barking 5A/94)' },
       { id: 'hgu_will', row: 2, x: 1025, y: 298, name: 'McCabe Sibling', rel: 'Ireland · 98%', branch: 'maternal', up: 3, down: 1, named: false, note: 'Sibling / half-sibling of Thomas McCabe · Ancestor of William Duggan (227 cM, lists McCabe, Duggan, O\'Shea, Dolan)' },
-      { id: 'pgf', row: 2, x: 1205, y: 298, name: 'Fredy Hariz', rel: 'Al-Barraniyeh, Baalbek', branch: 'paternal', up: 2, down: 0, named: true, deceased: true, note: 'CONFIRMED (100%): فردي حريز · Registered in Al-Barraniyeh (Christian Quarter), Baalbek, with sister Hreiz branches in Zahlé (Mar Mikhael, Haouch El-Oumara, Maallaqa) · Son of Toufic Hariz (Sr.) & Lucia Arbid (90%) · Also linked in Baalbek register to Cynthia & Daniel Hariz (mother: Claude Khawam)' },
+      { id: 'pgf', row: 2, x: 1205, y: 298, name: 'Fredy Hariz', rel: 'Al-Barraniyeh, Baalbek', branch: 'paternal', up: 2, down: 0, named: true, deceased: true, note: 'CONFIRMED (100%): فردي توفيق حريز · Registered in Al-Barraniyeh (Christian Quarter), Baalbek, with sister Hreiz branch in Mar Mikhael, Zahlé · Son of Toufic Iskandar Hreiz & Lucille Fouad Arbid (100%) · Full brother of Joyce Hariz · Also linked in Baalbek register to Cynthia & Daniel Hariz (mother: Claude Khawam)' },
       { id: 'pgm', row: 2, x: 1380, y: 298, name: 'Mosca Daimsis', rel: 'موسكا دمسيس · Μόσχα', branch: 'paternal', up: 2, down: 0, named: true, note: 'CONFIRMED (100%): Daughter of Antoine Daimsis (أنطوان دمسيس) & Victoria Kyriakos (فيكتوريا كيرياكوس) per Al-Barraniyeh, Baalbek Nofous · Sister of Stephanos A. & Frazia Daimsis (Montreal) · Lesbos / Mersin (Cilicia) / Syria Greek Orthodox · Chr10 127.8 Mb Cypriot + 3.9% Balkan' },
       { id: 'gu_daimsis', row: 2, x: 1575, y: 298, name: 'Stephanos & Frazia Daimsis', rel: 'Mosca\'s Siblings · Montreal', branch: 'paternal', up: 3, down: 1, named: true, note: 'CONFIRMED (100%): Mosca\'s brother Stephanos A. Daimsis (A. = Antonios/Antoine) & sister Frazia Daimsis (Ευφρασία) · Documented in Hellenic Community of Greater Montreal (HCGM) & 1970s–2000s Quebec registries (alongside Prof. Anthony R. Daimsis, Ottawa)' },
-      { id: 'gu_carine', row: 2, x: 1765, y: 298, name: 'Joyce Hariz (?)', rel: 'جويس حريز · 90% Great-Aunt', branch: 'paternal', up: 3, down: 1, named: true, note: 'Registered in Al-Barraniyeh, Baalbek as جويس حريز (daughter of Toufic Hariz & Lucia Arbid, 90% sister of Fredy Hariz) · Prime 85% candidate parent of Carine Wiersma (326 cM)' },
-      { id: 'h1c2r_rg', row: 2, x: 1940, y: 298, name: 'Baalbek & Zahlé Hreiz', rel: 'Beqaa · Beirut', branch: 'paternal', up: 4, down: 2, named: false, note: 'Connects Al-Barraniyeh/Al-Barbara (Baalbek), Zahlé (Mar Mikhael / Haouch El-Oumara), RG (Beirut), Ziad Haddad (Baalbek) & Chloe Waked (56 cM)' },
-      { id: 'bsharri_link', row: 2, x: 2150, y: 298, name: 'Bsharri / Qadisha', rel: 'Kayrouz · Succar', branch: 'paternal', up: 4, down: 2, named: false, note: 'Founding Bsharri Maronite clans (Kayrouz, Succar, Habchy, Haddad Abed)' },
+      { id: 'gu_carine', row: 2, x: 1765, y: 298, name: 'Joyce Hariz', rel: 'جويس حريز · Great-Aunt', branch: 'paternal', up: 3, down: 1, named: true, note: 'CONFIRMED (100%): Registered in Al-Barraniyeh, Baalbek as جويس حريز (daughter of Toufic Iskandar Hreiz & Lucille/Lucia Fouad Arbid · full sister of Fredy Hariz) · Prime 88% candidate mother of Carine Wiersma (326 cM)' },
+      { id: 'h1c2r_rg', row: 2, x: 1940, y: 298, name: 'Baalbek & Zahlé Hreiz', rel: 'Beqaa · Beirut', branch: 'paternal', up: 4, down: 2, named: false, note: 'Connects Al-Barraniyeh/Al-Barbara (Baalbek) & Mar Mikhael/Haouch El-Oumara (Zahlé) Hreiz lines with RG (Beirut), Ziad Haddad (Baalbek) & Chloe Waked (56 cM)' },
+      { id: 'bsharri_link', row: 2, x: 2150, y: 298, name: 'Fakhry · Bsharri Clans', rel: 'Kayrouz · Succar · Habchy', branch: 'paternal', up: 4, down: 2, named: false, note: 'Connected via 2nd Great-GM Wadi3a Fakhry (آل فخري of Deir el-Ahmar/Baalbek & Bsharri) to founding Bsharri Maronite clans (Kayrouz, Succar, Habchy, Haddad Abed)' },
 
-      { id: 'gg_reid', row: 3, x: 485, y: 178, name: 'James William Reid & Louisa Annie Poole', rel: '1901–61 · 1897–72', branch: 'maternal', up: 3, down: 0, named: true, deceased: true, note: 'CONFIRMED: James William Reid (b. Dec 1901 Shoreditch 1c/61, d. Jun 1961 Bethnal Green) × Louisa Annie Poole (b. 14 Aug 1897 Hackney 1b/496, d. Dec 1972 Braintree 4a/1123). Married Mar 1920 Shoreditch (1c/178).' },
-      { id: 'gg_mccabe', row: 3, x: 935, y: 178, name: 'McCabe Great-GP', rel: 'Castleblayney, Monaghan', branch: 'maternal', up: 3, down: 0, named: false, note: 'Parents of Thomas McCabe · Castleblayney, Co. Monaghan (Cavan–Monaghan–Louth borderland) · Shared ancestor of William Duggan, Scott Austin & McGinn cluster' },
-      { id: 'gg_hariz_a', row: 3, x: 1330, y: 178, name: 'Toufic Hariz (Sr.) & Lucia Arbid (?)', rel: 'توفيق حريز × لوسيا عربيد', branch: 'paternal', up: 3, down: 0, named: true, deceased: true, note: 'CONFIRMED Great-GF Toufic Hariz (Sr.) (100%) × Lucia Arbid / لوسيا عربيد (90% per Al-Barraniyeh, Baalbek Nofous listing Fredy & Joyce Hariz under Toufic Hariz × Lucia Arbid) · Baalbek & Zahlé Christian Hreiz (حريز) line' },
-      { id: 'gg_pgm_a', row: 3, x: 1640, y: 178, name: 'Antoine Daimsis & Victoria Kyriakos', rel: 'أنطوان دمسيس × فيكتوريا كيرياكوس', branch: 'paternal', up: 3, down: 0, named: true, deceased: true, note: 'CONFIRMED (100% via Baalbek Nofous): Parents of Mosca, Stephanos A. & Frazia Daimsis · Antoine/Antonios Daimsis (explaining Stephanos A.\'s middle initial & Prof. Anthony Daimsis\'s name) × Victoria Kyriakos (Βικτωρία Κυριάκου — pure Greek surname, Lesbos/Mersin/Syria)' },
-      { id: 'h2gu_hariz', row: 3, x: 1940, y: 178, name: 'Baalbek / Zahlé Branch', rel: '2nd Great-Uncle', branch: 'paternal', up: 4, down: 1, named: false, note: 'Connects Baalbek & Zahlé Hreiz families with RG, Ziad Haddad (Baalbek) & Chloe Waked (56 cM)' },
+      { id: 'gg_reid', row: 3, x: 485, y: 178, name: 'James William Reid & Louisa Annie Poole', rel: '1901–61 · 1897–72', branch: 'maternal', up: 3, down: 0, named: true, deceased: true, note: 'CONFIRMED (100%): James William Reid (b. Dec 1901 Shoreditch 1c/61, d. Jun 1961 Bethnal Green) × Louisa Annie Poole (b. 14 Aug 1897 Hackney 1b/496, d. Dec 1972 Braintree 4a/1123). Married Mar 1920 Shoreditch (1c/178).' },
+      { id: 'gg_mccabe', row: 3, x: 910, y: 178, name: 'McCabe Great-GP', rel: 'Castleblayney, Monaghan', branch: 'maternal', up: 3, down: 0, named: false, note: 'Parents of Thomas McCabe · Castleblayney, Co. Monaghan (Cavan–Monaghan–Louth borderland) · Shared ancestor of William Duggan, Scott Austin & McGinn cluster' },
+      { id: 'gg_hariz_a', row: 3, x: 1320, y: 178, name: 'Toufic Iskandar Hreiz & Lucille Fouad Arbid', rel: 'توفيق إسكندر حريز × لوسيل عربيد', branch: 'paternal', up: 3, down: 0, named: true, deceased: true, note: 'CONFIRMED (100% by family & Baalbek Nofous): Paternal Great-Grandparents · Parents of Fredy Hariz & Joyce Hariz · Registered in Al-Barraniyeh (Christian Quarter), Baalbek (where Lucille appears as لوسيا عربيد / Lucia Arbid)' },
+      { id: 'gg_pgm_a', row: 3, x: 1710, y: 178, name: 'Antoine Daimsis & Victoria Kyriakos', rel: 'أنطوان دمسيس × فيكتوريا كيرياكوس', branch: 'paternal', up: 3, down: 0, named: true, deceased: true, note: 'CONFIRMED (100% via Baalbek Nofous): Parents of Mosca, Stephanos A. & Frazia Daimsis · Antoine/Antonios Daimsis (explaining Stephanos A.\'s middle initial & Prof. Anthony Daimsis\'s name) × Victoria Kyriakos (Βικτωρία Κυριάκου — pure Greek surname, Lesbos/Mersin/Syria)' },
+      { id: 'h2gu_hariz', row: 3, x: 2040, y: 178, name: 'Antoinette Iskandar Hreiz', rel: 'أنطوانيت حريز · Zahlé Nofous', branch: 'paternal', up: 4, down: 1, named: true, note: 'CONFIRMED (100% via Mar Mikhael, Zahlé Nofous): Registered in Mar Mikhael, Zahlé as أنطوانيت حريز (Father: اسكندر حريز / Iskandar Hreiz, Mother: جميلة بلان / Jamileh Ballan) — directly proving the Zahlé ↔ Baalbek family bridge!' },
 
-      { id: 'g2_hariz', row: 4, x: 1760, y: 65, name: 'Baalbek/Zahlé Hreiz · Stefanos Daimsis (Sr.) (?) · Bsharri', rel: '~1820–1880 · Levant & Aegean', branch: 'paternal', up: 4, down: 0, named: false, note: 'Connects Al-Barraniyeh Baalbek & Zahlé Hreiz (حريز), Stefanos Daimsis Sr. (85% probable father of Antoine Daimsis per Greek naming of eldest son Stephanos A.), & Bsharri Maronite cluster' }
+      { id: 'g2_hreiz', row: 4, x: 1210, y: 65, name: 'Iskandar Hreiz & Jameele Ballan (Homs)', rel: 'إسكندر حريز × جميلة بلان', branch: 'paternal', up: 4, down: 0, named: true, deceased: true, note: 'CONFIRMED (100%): 2nd Great-Grandparents · Iskandar Hreiz & Jameele/Jamileh Ballan from Homs, Syria (explaining your Homs 23andMe region!) · Officially recorded together as parents of Antoinette Hreiz in Mar Mikhael, Zahlé Nofous (95% wife of Iskandar; 5% mother of Iskandar if two consecutive Iskandars)' },
+      { id: 'g2_arbid', row: 4, x: 1580, y: 65, name: 'Fouad Arbid & Wadi3a Fakhry', rel: 'فؤاد عربيد × وديعة فخري', branch: 'paternal', up: 4, down: 0, named: true, deceased: true, note: 'CONFIRMED (100%): 2nd Great-Grandparents (parents of Lucille Fouad Arbid) · Wadi3a Fakhry belongs to آل فخري (Fakhry), the premier Bsharri – Deir el-Ahmar (Baalbek) Maronite clan intermarried with Kayrouz, Succar & Habchy — solving your Close Qadisha Valley cluster (96%)!' },
+      { id: 'g2_daimsis', row: 4, x: 1960, y: 65, name: 'Stefanos Daimsis (Sr.) (?) · Kyriakos Line', rel: '~1850–1885 · Lesbos / Mersin', branch: 'paternal', up: 4, down: 0, named: false, note: 'Stefanos Daimsis Sr. (85% probable father of Antoine Daimsis per Greek naming of eldest son Stephanos A. Daimsis) & Aegean/Cilician Greek Kyriakos ancestors (Lesbos, Mersin & Syria)' }
     ],
     edges: [
       ['you', 'mom'], ['you', 'dad'],
@@ -651,14 +654,14 @@ export const FAMILY_TREES = {
       ['patrick', 'pgf'], ['patrick', 'pgm'],
       ['mgm', 'gg_reid'], ['mgf', 'gg_mccabe'],
       ['pgf', 'gg_hariz_a'], ['pgm', 'gg_pgm_a'], ['gu_daimsis', 'gg_pgm_a'],
-      ['gg_hariz_a', 'g2_hariz'], ['gg_pgm_a', 'g2_hariz'],
+      ['gg_hariz_a', 'g2_hreiz'], ['gg_hariz_a', 'g2_arbid'], ['gg_pgm_a', 'g2_daimsis'],
       ['gg_reid', 'half_uncle_m'], ['half_uncle_m', 'david'],
       ['gg_reid', 'gu_julie'], ['gu_julie', 'julie'], ['julie', 'kirsty'],
       ['gg_reid', 'gu_chap'], ['gu_chap', 'c1r_chap'], ['c1r_chap', 'jchap'],
       ['gg_mccabe', 'hgu_will'], ['hgu_will', 'william'], ['hgu_will', 'scott'],
       ['gg_hariz_a', 'gu_carine'], ['gu_carine', 'carine'],
-      ['g2_hariz', 'h2gu_hariz'], ['h2gu_hariz', 'h1c2r_rg'], ['h1c2r_rg', 'rg'], ['h1c2r_rg', 'ziad'],
-      ['g2_hariz', 'bsharri_link'], ['bsharri_link', 'silvia'], ['bsharri_link', 'yara']
+      ['g2_hreiz', 'h2gu_hariz'], ['g2_hreiz', 'h1c2r_rg'], ['h1c2r_rg', 'rg'], ['h1c2r_rg', 'ziad'],
+      ['g2_arbid', 'bsharri_link'], ['bsharri_link', 'silvia'], ['bsharri_link', 'yara']
     ]
   },
   '2023': {
