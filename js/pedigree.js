@@ -1,4 +1,4 @@
-import { FAMILY_TREES, LEEDS_CLUSTERS } from '../data/genome-data.js?v=8';
+import { FAMILY_TREES, LEEDS_CLUSTERS } from '../data/genome-data.js?v=9';
 
 export function initPedigree() {
   const viewportEl = document.getElementById('pedigree-viewport');

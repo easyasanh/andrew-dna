@@ -534,10 +534,10 @@ export const LEEDS_CLUSTERS = [
   },
   {
     code: 'CLUSTER B', side: 'Maternal · Thomas McCabe', confidence: 98, color: '#0047ab',
-    origin: 'Cavan & Monaghan (Ulster Border, Ireland) → Cumbria / Essex',
+    origin: 'Cavan – Monaghan – Louth Border (Ireland) → Cumbria / Essex',
     ancestors: 'Thomas McCabe × Joan D. Reid (m. Jun 1957 Dunmow [null] & Dec 1973 Barking 5A/94)',
-    matches: 'William Duggan (227 cM, lists McCabe, Duggan, O\'Shea, Dolan) · Elizabeth / Tori / Tom McGinn · Frank Mayo',
-    proof: '0% overlap with Cluster A; 4 Irish-born grandparents; classic Cavan–Monaghan McCabe + McGinn + Duggan surname cluster.'
+    matches: 'William Duggan (227 cM, lists McCabe, Duggan, O\'Shea, Dolan) · Scott Austin (53 cM Chr 9, linked via William P. Byrne [McCabe]) · McGinn · Broderick · Thornton (Louth)',
+    proof: '0% overlap with Cluster A; 4 Irish GP; William P. Byrne (McCabe) links Scott Austin directly to the Cavan–Monaghan–Louth McCabe clan.'
   },
   {
     code: 'CLUSTER C1', side: 'Paternal · Fredy Hariz (Hreiz)', confidence: 93, color: '#d92d20',
@@ -554,18 +554,18 @@ export const LEEDS_CLUSTERS = [
     proof: 'Matches your Close Qadisha Valley Genetic Group directly to Bsharri\'s historic Maronite clans & late-1800s Mexico diaspora.'
   },
   {
-    code: 'LINEAGE D', side: 'Paternal · Mosca Daimsis (Μόσχα)', confidence: 90, color: '#c27803',
+    code: 'LINEAGE D', side: 'Paternal · Mosca Daimsis (Μόσχα)', confidence: 92, color: '#c27803',
     origin: 'Lesbos (Aegean) · Mersin (Cilicia) · Syria → Beirut (1921–1922)',
     ancestors: 'Mosca Daimsis (Greek Orthodox Μόσχα + Syrian Antiochian Orthodox)',
     matches: 'Chr 10 unbroken 127.8 Mb Cypriot (94%) + 3.9% Balkan + 1.1% Italian/Maltese + Syria (Aleppo 2.7, Tartus 1.5, Damascus 5.0)',
     proof: 'Cilician/Mersin & Aegean Greeks evacuated to Beirut in 1921–22; 0.0% paternal Irish DNA rules out Irish "Dempsey" rumour (92%).'
   },
   {
-    code: 'CLUSTER E', side: 'Maternal · Chr 9 Distant Irish', confidence: 99, color: '#006d77',
-    origin: 'Ireland → Acadian Canada / Massachusetts (Distant Chr 9 Segment)',
-    ancestors: 'Shared maternal Irish Chr 9 ancestor (not paternal / not Mosca Daimsis)',
-    matches: 'Scott Austin (53 cM, 1 seg 52.74 cM on Chr 9 · 99.4% EUR / 0.0% WANA · Landry, Leblanc)',
-    proof: 'Your Chr 9 is 100% Irish maternally and 100% Levantine paternally; with 0.0% WANA, Scott Austin must match on Maternal Chr 9.'
+    code: 'CLUSTER E', side: 'Paternal · Eastern Aegean, Cyprus & Hatay', confidence: 90, color: '#006d77',
+    origin: 'Samos (Mitilinii) · Patmos · Rhodes · Nicosia · Samandağ (Hatay) · Tartus',
+    ancestors: '19 Greek, 4 Cypriot & 13 Turkish/Hatay matches across your 5,000 relatives',
+    matches: 'Kayleigh Preston (26 cM, Mitilinii/Samos — founded by Lesbos settlers) · Sheryl Namee (Patmos/Tripoli) · Connie Minadakis (Rhodes/Crete) · Marla N (Samandağ/Tartus) · Sylvie Bachour (Cyprus/Syria)',
+    proof: 'Direct Eastern Aegean + Cyprus + Gulf of Iskenderun (Hatay/Mersin) matches independently corroborate Mosca Daimsis\'s Lesbos/Mersin/Syrian origins.'
   }
 ];
 
@@ -586,8 +586,9 @@ export const FAMILY_TREES = {
       { id: 'julie', row: 1, x: 300, y: 418, name: 'Julie S', rel: '542 cM · 1C1R', branch: 'maternal', up: 3, down: 2, named: true, url: 'https://you.23andme.com/profile/839d7126e751b613/', note: '7.29% / 542 cM (19 segs, longest 94.4 cM) + 66.0 cM X-DNA · mtDNA H · Lists Reid, Walsh, Brennan, Moore' },
       { id: 'c1r_chap', row: 1, x: 485, y: 418, name: '1st Cousin 1R', rel: 'Reid × Poole Line', branch: 'maternal', up: 3, down: 2, named: false, note: 'Parent of J Chapman (Reid × Poole Essex branch)' },
       { id: 'mom', row: 1, x: 745, y: 418, name: 'Caroline McCabe', rel: 'Mother', branch: 'maternal', up: 1, down: 0, named: true, note: 'Maternal lineage · Haplogroup H · 51.4% British & Irish' },
-      { id: 'william', row: 1, x: 1020, y: 418, name: 'William Duggan', rel: '227 cM · Half 1C1R', branch: 'maternal', up: 3, down: 2, named: true, url: 'https://you.23andme.com/profile/b7a2e382227462c6/', note: '3.04% / 227 cM (9 segs) · 100% Irish GP · Lists McCabe, Duggan, O\'Shea, Dolan · Cavan/Monaghan cluster with McGinn' },
-      { id: 'dad', row: 1, x: 1300, y: 418, name: 'Toufic Hariz', rel: 'Father', branch: 'paternal', up: 1, down: 0, named: true, note: 'Paternal lineage · Haplogroup J-L26 · 48.6% Levant/Cyprus/Balkan' },
+      { id: 'william', row: 1, x: 960, y: 418, name: 'William Duggan', rel: '227 cM · Half 1C1R', branch: 'maternal', up: 3, down: 2, named: true, url: 'https://you.23andme.com/profile/b7a2e382227462c6/', note: '3.04% / 227 cM (9 segs) · 100% Irish GP · Lists McCabe, Duggan, O\'Shea, Dolan · Cavan/Monaghan/Louth cluster with McGinn & Broderick' },
+      { id: 'scott', row: 1, x: 1135, y: 418, name: 'Scott Austin', rel: '53 cM · Chr 9 McCabe', branch: 'maternal', up: 4, down: 3, named: true, url: 'https://you.23andme.com/profile/1823a6f39e751fc9/', note: '0.71% / 53 cM (52.74 cM on Maternal Irish Chr 9) · Confirmed McCabe branch via William P. Byrne (14 cM, lists McCabe)' },
+      { id: 'dad', row: 1, x: 1330, y: 418, name: 'Toufic Hariz', rel: 'Father', branch: 'paternal', up: 1, down: 0, named: true, note: 'Paternal lineage · Haplogroup J-L26 · 48.6% Levant/Cyprus/Balkan' },
       { id: 'carine', row: 1, x: 1525, y: 418, name: 'Carine Wiersma', rel: '326 cM · 1C1R', branch: 'paternal', up: 3, down: 2, named: true, url: 'https://you.23andme.com/profile/4c13138acdf90192/', note: '4.37% / 326 cM (7 segs, longest 115.6 cM on Chr 9) · 100% WANA · Beirut/Beqaa cluster' },
       { id: 'rg', row: 1, x: 1685, y: 418, name: 'R G', rel: '0.68% · Beirut', branch: 'paternal', up: 4, down: 3, named: true, url: 'https://you.23andme.com/profile/78e3dceb00f65a56/', note: '0.68% (2 segs) · All 4 GP born in Beirut · Shares 2.02% with Carine & 4.36% with Ziad Haddad' },
       { id: 'ziad', row: 1, x: 1845, y: 418, name: 'Ziad Haddad', rel: '0.97% · Baalbek', branch: 'paternal', up: 4, down: 3, named: true, url: 'https://you.23andme.com/profile/dffceddd78c5907e/', note: '0.97% (2 segs) · Maternal GM born in Baalbek, Beqaa · Shares 4.36% with RG & 1.13% with Carine' },
@@ -622,7 +623,7 @@ export const FAMILY_TREES = {
       ['gg_reid', 'half_uncle_m'], ['half_uncle_m', 'david'],
       ['gg_reid', 'gu_julie'], ['gu_julie', 'julie'], ['julie', 'kirsty'],
       ['gg_reid', 'gu_chap'], ['gu_chap', 'c1r_chap'], ['c1r_chap', 'jchap'],
-      ['gg_mccabe', 'hgu_will'], ['hgu_will', 'william'],
+      ['gg_mccabe', 'hgu_will'], ['hgu_will', 'william'], ['hgu_will', 'scott'],
       ['gg_hariz_a', 'gu_carine'], ['gu_carine', 'carine'],
       ['g2_hariz', 'h2gu_hariz'], ['h2gu_hariz', 'h1c2r_rg'], ['h1c2r_rg', 'rg'], ['h1c2r_rg', 'ziad'],
       ['g2_hariz', 'bsharri_link'], ['bsharri_link', 'silvia'], ['bsharri_link', 'yara']
