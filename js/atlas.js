@@ -165,7 +165,7 @@ export function initAtlas() {
     });
   }
 
-  function renderInsetMap(container, data, topLabels) {
+  function renderInsetMap(container, data, labelOffsets) {
     const { w, h, countries, points } = data;
     let svg = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block;border:1px solid var(--rule-soft);background:var(--surface-alt);">`;
     svg += `<g stroke-linejoin="round">`;
@@ -179,20 +179,39 @@ export function initAtlas() {
       svg += `<g>`;
       svg += `<circle cx="${p.x}" cy="${p.y}" r="${(r + 3).toFixed(1)}" fill="${p.color}" opacity="0.18" />`;
       svg += `<circle cx="${p.x}" cy="${p.y}" r="${r.toFixed(1)}" fill="${p.color}" stroke="var(--surface)" stroke-width="1.3"><title>${p.name} — Strength ${p.score.toFixed(1)} / 5.0</title></circle>`;
-      if (topLabels.includes(p.name)) {
-        const dx = p.x > w * 0.72 ? -8 : 8;
-        const anchor = p.x > w * 0.72 ? 'end' : 'start';
-        svg += `<text x="${(p.x + dx).toFixed(1)}" y="${(p.y + 3).toFixed(1)}" text-anchor="${anchor}" font-size="9.5" font-family="var(--font-mono)" font-weight="600" fill="var(--text)" paint-order="stroke" stroke="var(--surface)" stroke-width="3">${p.name} ${p.score.toFixed(1)}</text>`;
-      }
       svg += `</g>`;
+    });
+
+    // Render crisp labels on top of all circles so dots never obscure text
+    points.forEach(p => {
+      const cfg = labelOffsets[p.name];
+      if (!cfg) return;
+      svg += `<text x="${(p.x + cfg.dx).toFixed(1)}" y="${(p.y + cfg.dy).toFixed(1)}" text-anchor="${cfg.anchor}" font-size="9.5" font-family="var(--font-mono)" font-weight="600" fill="var(--text)" paint-order="stroke" stroke="var(--surface)" stroke-width="3.5" pointer-events="none">${p.name} ${p.score.toFixed(1)}</text>`;
     });
 
     svg += `</svg>`;
     container.innerHTML = svg;
   }
 
-  renderInsetMap(levantInsetEl, LEVANT_INSET, ['Beirut', 'Damascus', 'Aleppo', 'Homs', 'Qadisha Valley', 'Cyprus (4.9%)']);
-  renderInsetMap(islesInsetEl, ISLES_INSET, ['Dublin', 'Belfast', 'Cork', 'Galway', 'Cumbria', 'Tyne & Wear', 'London', 'Glasgow', 'Edinburgh']);
+  renderInsetMap(levantInsetEl, LEVANT_INSET, {
+    'Beirut': { dx: -14, dy: 3, anchor: 'end' },
+    'Damascus': { dx: 13, dy: 4, anchor: 'start' },
+    'Aleppo': { dx: 10, dy: 3, anchor: 'start' },
+    'Homs': { dx: 10, dy: 3, anchor: 'start' },
+    'Qadisha Valley': { dx: -12, dy: -6, anchor: 'end' },
+    'Cyprus (4.9%)': { dx: 0, dy: -14, anchor: 'middle' }
+  });
+  renderInsetMap(islesInsetEl, ISLES_INSET, {
+    'Dublin': { dx: -13, dy: 3, anchor: 'end' },
+    'Belfast': { dx: -13, dy: -4, anchor: 'end' },
+    'Cork': { dx: 0, dy: 18, anchor: 'middle' },
+    'Galway': { dx: -12, dy: 3, anchor: 'end' },
+    'Cumbria': { dx: -13, dy: 3, anchor: 'end' },
+    'Tyne & Wear': { dx: 11, dy: 3, anchor: 'start' },
+    'London': { dx: 11, dy: 4, anchor: 'start' },
+    'Glasgow': { dx: -14, dy: 3, anchor: 'end' },
+    'Edinburgh': { dx: 10, dy: 3, anchor: 'start' }
+  });
 
   // 7 Levantine Genetic Groups Table
   groupsTableEl.innerHTML = `

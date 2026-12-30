@@ -53,8 +53,13 @@ export function initHistorical() {
       }
       svg += `<circle cx="${pt.x}" cy="${pt.y}" r="${r.toFixed(1)}" fill="${mainColor}" stroke="var(--surface)" stroke-width="1.5"><title>${country}: ${visibleList.map(x => x.m.name).join(', ')}</title></circle>`;
       const label = `${country === 'United Kingdom' ? 'Oxford, UK' : country} (${visibleList.length || list.length})`;
-      const dy = country === 'Slovakia' ? -12 : (country === 'Croatia' ? 15 : -10);
-      svg += `<text x="${pt.x}" y="${(pt.y + dy).toFixed(1)}" text-anchor="middle" font-size="9" font-family="var(--font-mono)" font-weight="${isHovered ? 700 : 600}" fill="var(--text)" paint-order="stroke" stroke="var(--surface)" stroke-width="3">${label}</text>`;
+      const offsets = {
+        'Slovakia': { dx: -8, dy: -10, anchor: 'end' },
+        'Hungary': { dx: 14, dy: 4, anchor: 'start' },
+        'Croatia': { dx: -8, dy: 14, anchor: 'end' }
+      };
+      const off = offsets[country] || { dx: 0, dy: -11, anchor: 'middle' };
+      svg += `<text x="${(pt.x + off.dx).toFixed(1)}" y="${(pt.y + off.dy).toFixed(1)}" text-anchor="${off.anchor}" font-size="9" font-family="var(--font-mono)" font-weight="${isHovered ? 700 : 600}" fill="var(--text)" paint-order="stroke" stroke="var(--surface)" stroke-width="3">${label}</text>`;
       svg += `</g>`;
     });
 
