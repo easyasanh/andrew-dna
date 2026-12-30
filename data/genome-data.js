@@ -689,7 +689,7 @@ export const ARCHIVAL_RECORDS = [
 
 export const FAMILY_TREES = {
   '2025': {
-    label: '2025 Master Tree (v3.0 · 61 Nodes · 1756–2025 Verified)',
+    label: '2025 Master Tree (v3.0 · 64 Nodes · 1756–2025 Verified)',
     computed: '2025-04-24',
     width: 3020,
     height: 725,
