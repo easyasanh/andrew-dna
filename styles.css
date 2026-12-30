@@ -655,6 +655,188 @@ body {
   display: inline-block;
 }
 
+/* Interactive Map Viewport + Mobile Fullscreen (iOS Safari + Android + Desktop) */
+.map-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--surface-alt);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}
+.map-btn-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+.map-ctrl-btn {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  line-height: 1.2;
+}
+.map-ctrl-btn:hover, .map-ctrl-btn.active {
+  background: var(--invert-bg);
+  color: var(--invert-fg);
+}
+.map-ctrl-btn.fs-btn {
+  border-color: var(--ink-blue);
+  color: var(--ink-blue);
+  font-weight: 700;
+}
+.map-ctrl-btn.fs-btn:hover, .is-map-fullscreen .map-ctrl-btn.fs-btn {
+  background: var(--ink-blue);
+  color: #fff;
+}
+
+.map-interactive-stage {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--surface-alt);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.map-interactive-stage.is-zoomed,
+.is-map-fullscreen .map-interactive-stage {
+  touch-action: none;
+  cursor: grab;
+}
+.map-interactive-stage.is-zoomed:active,
+.is-map-fullscreen .map-interactive-stage:active {
+  cursor: grabbing;
+}
+
+body.has-fullscreen-overlay {
+  overflow: hidden !important;
+}
+
+/* Atlas Fullscreen Overlay (works on iOS Safari where requestFullscreen is unsupported on div) */
+.atlas-grid.is-map-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.atlas-grid.is-map-fullscreen .atlas-map-cell {
+  flex: 1 1 58%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--rule);
+}
+.atlas-grid.is-map-fullscreen .atlas-map-cell .map-interactive-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.atlas-grid.is-map-fullscreen .atlas-detail-cell {
+  flex: 0 0 42%;
+  max-height: 44dvh;
+  overflow-y: auto;
+  border-top: none;
+}
+
+/* Historical & Pedigree Fullscreen Overlay */
+.frame-box.is-map-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100vw;
+  height: 100dvh;
+  margin: 0 !important;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.frame-box.is-map-fullscreen .pedigree-viewport {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 56dvh;
+}
+.frame-box.is-map-fullscreen .pedigree-inspector-bar {
+  max-height: 38dvh;
+  overflow-y: auto;
+}
+
+/* Archival Ancestor Portrait Gallery & Dossier Thumbnails */
+.dossier-portrait {
+  width: 54px;
+  height: 54px;
+  object-fit: cover;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  flex-shrink: 0;
+}
+.portrait-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+}
+.portrait-card {
+  display: flex;
+  gap: 12px;
+  padding: 12px 14px;
+  border-right: 1px solid var(--rule-soft);
+  border-bottom: 1px solid var(--rule-soft);
+  cursor: pointer;
+  background: var(--surface);
+  transition: background 0.12s;
+}
+.portrait-card:hover {
+  background: var(--surface-alt);
+}
+.portrait-card img {
+  width: 64px;
+  height: 76px;
+  object-fit: cover;
+  border: 1px solid var(--rule);
+  flex-shrink: 0;
+  filter: contrast(1.04);
+}
+.portrait-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.portrait-name {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.portrait-dates {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-blue);
+  font-weight: 600;
+}
+.portrait-caption {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
 .dossier-records {
   padding-top: 8px;
   border-top: 1px solid var(--rule-soft);

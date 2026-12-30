@@ -1,9 +1,10 @@
-import { ANCESTRY_HIERARCHY, ATLAS_REGIONS, LEVANTINE_GENETIC_GROUPS, SUBREGIONS } from '../data/genome-data.js?v=6';
+import { ANCESTRY_HIERARCHY, ATLAS_REGIONS, LEVANTINE_GENETIC_GROUPS, SUBREGIONS } from '../data/genome-data.js?v=18';
 import { MAP_COUNTRIES, MAP_GRATICULE, MAP_MARKERS, MAP_SIZE } from '../data/map-paths.js?v=3';
 import { ISLES_INSET, LEVANT_INSET } from '../data/inset-maps.js?v=6';
 
 export function initAtlas() {
   const mapWrap = document.getElementById('atlas-map-wrap');
+  const atlasGrid = mapWrap?.closest('.atlas-grid');
   const inspector = document.getElementById('atlas-inspector');
   const levantInsetEl = document.getElementById('inset-levant');
   const islesInsetEl = document.getElementById('inset-isles');
@@ -12,6 +13,75 @@ export function initAtlas() {
 
   const regionById = Object.fromEntries(ATLAS_REGIONS.map(r => [r.id, r]));
   let selectedId = 'levant';
+  const { width: W, height: H } = MAP_SIZE;
+  let vb = { x: 0, y: 0, w: W, h: H };
+  let activePreset = 'all';
+  let isFullscreen = false;
+
+  const PRESETS = {
+    all: { x: 0, y: 0, w: W, h: H },
+    isles: { x: 18, y: 48, w: 250, h: 162 },
+    med: { x: 335, y: 195, w: 395, h: 256 },
+    levant: { x: 565, y: 278, w: 248, h: 162 }
+  };
+
+  function clampVb(next) {
+    const w = Math.max(W / 7, Math.min(W, next.w));
+    const h = (w / W) * H;
+    const x = Math.max(0, Math.min(W - w, next.x));
+    const y = Math.max(0, Math.min(H - h, next.y));
+    return { x, y, w, h };
+  }
+
+  function applyVb() {
+    const svgEl = mapWrap.querySelector('svg');
+    if (svgEl) svgEl.setAttribute('viewBox', `${vb.x.toFixed(1)} ${vb.y.toFixed(1)} ${vb.w.toFixed(1)} ${vb.h.toFixed(1)}`);
+    mapWrap.classList.toggle('is-zoomed', vb.w < W * 0.98);
+    const zoomReadout = document.getElementById('atlas-zoom-pct');
+    if (zoomReadout) zoomReadout.textContent = `${Math.round((W / vb.w) * 100)}%`;
+  }
+
+  function zoomAtlas(factor, clientX, clientY) {
+    const svgEl = mapWrap.querySelector('svg');
+    if (!svgEl) return;
+    const rect = svgEl.getBoundingClientRect();
+    const rx = clientX !== undefined ? Math.max(0, Math.min(1, (clientX - rect.left) / rect.width)) : 0.5;
+    const ry = clientY !== undefined ? Math.max(0, Math.min(1, (clientY - rect.top) / rect.height)) : 0.5;
+    const newW = vb.w / factor;
+    const newH = (newW / W) * H;
+    vb = clampVb({
+      x: vb.x + (vb.w - newW) * rx,
+      y: vb.y + (vb.h - newH) * ry,
+      w: newW,
+      h: newH
+    });
+    activePreset = vb.w >= W * 0.98 ? 'all' : '';
+    syncToolbarState();
+    applyVb();
+  }
+
+  function setPreset(key) {
+    if (!PRESETS[key]) return;
+    vb = clampVb(PRESETS[key]);
+    activePreset = key;
+    syncToolbarState();
+    applyVb();
+  }
+
+  function toggleFullscreen(force) {
+    isFullscreen = typeof force === 'boolean' ? force : !isFullscreen;
+    atlasGrid?.classList.toggle('is-map-fullscreen', isFullscreen);
+    document.body.classList.toggle('has-fullscreen-overlay', isFullscreen);
+    syncToolbarState();
+  }
+
+  function syncToolbarState() {
+    document.querySelectorAll('[data-atlas-preset]').forEach(b => {
+      b.classList.toggle('active', b.dataset.atlasPreset === activePreset);
+    });
+    const fsBtn = document.getElementById('atlas-fs-btn');
+    if (fsBtn) fsBtn.textContent = isFullscreen ? '✕ EXIT FULLSCREEN' : '⛶ FULLSCREEN';
+  }
 
   const REGION_TO_KARYO = {
     'levant': 'Levantine',
@@ -77,9 +147,7 @@ export function initAtlas() {
   };
 
   function renderMap() {
-    const { width: W, height: H } = MAP_SIZE;
-
-    let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:540px;height:auto;display:block;border:1px solid var(--rule);background:var(--surface-alt);">`;
+    let svg = `<svg viewBox="${vb.x.toFixed(1)} ${vb.y.toFixed(1)} ${vb.w.toFixed(1)} ${vb.h.toFixed(1)}" style="width:100%;height:auto;max-height:100%;display:block;background:var(--surface-alt);">`;
     svg += `<defs>
       <clipPath id="atlas-clip"><rect x="0" y="0" width="${W}" height="${H}" /></clipPath>
       <linearGradient id="uk-grad" x1="0" y1="0" x2="0" y2="1">
@@ -144,6 +212,7 @@ export function initAtlas() {
       const pillW = label.length * 6.5 + 10;
 
       svg += `<g class="node-interactive" data-region="${r.id}">`;
+      svg += `<circle cx="${pt.x}" cy="${pt.y}" r="16" fill="transparent" />`;
       svg += `<circle cx="${pt.x}" cy="${pt.y}" r="${rad.toFixed(1)}" fill="${r.color}" stroke="var(--surface)" stroke-width="1.8" />`;
       svg += `<rect x="${(lx - pillW / 2).toFixed(1)}" y="${(ly - 8.5).toFixed(1)}" width="${pillW.toFixed(1)}" height="17" fill="${isSelected ? 'var(--invert-bg)' : 'var(--surface)'}" stroke="var(--rule)" stroke-width="${isSelected ? 1.5 : 1}" />`;
       svg += `<text x="${lx.toFixed(1)}" y="${(ly + 3.5).toFixed(1)}" text-anchor="middle" font-size="10" font-family="var(--font-mono)" font-weight="600" fill="${isSelected ? 'var(--invert-fg)' : 'var(--text)'}">${label}</text>`;
@@ -152,9 +221,11 @@ export function initAtlas() {
 
     svg += `</g></svg>`;
     mapWrap.innerHTML = svg;
+    applyVb();
 
     mapWrap.querySelectorAll('[data-region]').forEach(el => {
       el.addEventListener('click', () => {
+        if (wasDragged) return;
         selectedId = el.dataset.region;
         const reg = regionById[selectedId];
         if (reg) {
@@ -164,6 +235,111 @@ export function initAtlas() {
       });
     });
   }
+
+  let wasDragged = false;
+  (function bindMapGestures() {
+    let dragging = false;
+    let startPt = null;
+    let pinchDist = null;
+
+    mapWrap.classList.add('map-interactive-stage');
+
+    // Toolbar buttons
+    document.querySelectorAll('[data-atlas-preset]').forEach(btn => {
+      btn.addEventListener('click', () => setPreset(btn.dataset.atlasPreset));
+    });
+    document.getElementById('atlas-zoom-in')?.addEventListener('click', () => zoomAtlas(1.45));
+    document.getElementById('atlas-zoom-out')?.addEventListener('click', () => zoomAtlas(1 / 1.45));
+    document.getElementById('atlas-fs-btn')?.addEventListener('click', () => toggleFullscreen());
+
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && isFullscreen) toggleFullscreen(false);
+    });
+
+    // Mouse / 1-finger pan when zoomed or fullscreen
+    mapWrap.addEventListener('mousedown', e => {
+      if (vb.w >= W * 0.98 && !isFullscreen) return;
+      dragging = true;
+      wasDragged = false;
+      startPt = { x: e.clientX, y: e.clientY, vx: vb.x, vy: vb.y };
+    });
+    window.addEventListener('mousemove', e => {
+      if (!dragging || !startPt) return;
+      const svgEl = mapWrap.querySelector('svg');
+      if (!svgEl) return;
+      const rect = svgEl.getBoundingClientRect();
+      const dx = e.clientX - startPt.x, dy = e.clientY - startPt.y;
+      if (Math.hypot(dx, dy) > 5) wasDragged = true;
+      vb = clampVb({
+        x: startPt.vx - (dx / rect.width) * vb.w,
+        y: startPt.vy - (dy / rect.height) * vb.h,
+        w: vb.w,
+        h: vb.h
+      });
+      applyVb();
+    });
+    window.addEventListener('mouseup', () => {
+      dragging = false;
+      setTimeout(() => { wasDragged = false; }, 40);
+    });
+
+    // Touch 1-finger pan + 2-finger pinch-to-zoom (iPhone & Android)
+    mapWrap.addEventListener('touchstart', e => {
+      wasDragged = false;
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        const [a, b] = e.touches;
+        pinchDist = Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY);
+        dragging = false;
+      } else if (e.touches.length === 1 && (vb.w < W * 0.98 || isFullscreen)) {
+        const t = e.touches[0];
+        dragging = true;
+        startPt = { x: t.clientX, y: t.clientY, vx: vb.x, vy: vb.y };
+      }
+    }, { passive: false });
+
+    mapWrap.addEventListener('touchmove', e => {
+      const svgEl = mapWrap.querySelector('svg');
+      if (!svgEl) return;
+      if (e.touches.length === 2 && pinchDist) {
+        e.preventDefault();
+        wasDragged = true;
+        const [a, b] = e.touches;
+        const nextDist = Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY);
+        const factor = nextDist / pinchDist;
+        pinchDist = nextDist;
+        zoomAtlas(factor, (a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
+      } else if (e.touches.length === 1 && dragging && startPt) {
+        const t = e.touches[0];
+        const dx = t.clientX - startPt.x, dy = t.clientY - startPt.y;
+        if (Math.hypot(dx, dy) > 6) {
+          wasDragged = true;
+          e.preventDefault();
+          const rect = svgEl.getBoundingClientRect();
+          vb = clampVb({
+            x: startPt.vx - (dx / rect.width) * vb.w,
+            y: startPt.vy - (dy / rect.height) * vb.h,
+            w: vb.w,
+            h: vb.h
+          });
+          applyVb();
+        }
+      }
+    }, { passive: false });
+
+    mapWrap.addEventListener('touchend', () => {
+      dragging = false;
+      pinchDist = null;
+      setTimeout(() => { wasDragged = false; }, 60);
+    });
+
+    mapWrap.addEventListener('wheel', e => {
+      if (e.ctrlKey || e.metaKey || isFullscreen) {
+        e.preventDefault();
+        zoomAtlas(e.deltaY < 0 ? 1.15 : 0.87, e.clientX, e.clientY);
+      }
+    }, { passive: false });
+  })();
 
   function renderInsetMap(container, data, labelOffsets) {
     const { w, h, countries, points } = data;

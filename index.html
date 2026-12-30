@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
   <!-- Masthead -->
@@ -159,11 +159,21 @@
 
       <div class="atlas-grid">
         <div class="frame-box atlas-map-cell">
-          <div class="cell-bar mono">
-            <span>MERCATOR · 11.5°W–43.5°E / 28.5°N–61.5°N</span>
-            <span>CLICK REGION TO INSPECT</span>
+          <div class="map-toolbar">
+            <div class="map-btn-group" role="group" aria-label="Map region presets">
+              <button type="button" class="map-ctrl-btn active" data-atlas-preset="all">ALL</button>
+              <button type="button" class="map-ctrl-btn" data-atlas-preset="isles">ISLES</button>
+              <button type="button" class="map-ctrl-btn" data-atlas-preset="med">AEGEAN/MED</button>
+              <button type="button" class="map-ctrl-btn" data-atlas-preset="levant">LEVANT</button>
+            </div>
+            <div class="map-btn-group">
+              <button type="button" class="map-ctrl-btn" id="atlas-zoom-out" aria-label="Zoom out">−</button>
+              <span id="atlas-zoom-pct" class="mono" style="min-width:38px;text-align:center;">100%</span>
+              <button type="button" class="map-ctrl-btn" id="atlas-zoom-in" aria-label="Zoom in">+</button>
+              <button type="button" class="map-ctrl-btn fs-btn" id="atlas-fs-btn">⛶ FULLSCREEN</button>
+            </div>
           </div>
-          <div id="atlas-map-wrap" class="svg-scroll"></div>
+          <div id="atlas-map-wrap"></div>
         </div>
 
         <div class="frame-box atlas-detail-cell">
@@ -271,11 +281,16 @@
       </div>
 
       <div class="frame-box">
-        <div class="cell-bar mono">
+        <div class="map-toolbar">
           <span>ANCIENT DNA GEOGRAPHY · 21 SEQUENCED INDIVIDUALS (EURASIA)</span>
-          <span>SYNCED WITH TIMELINE &amp; TABLE</span>
+          <div class="map-btn-group">
+            <button type="button" class="map-ctrl-btn" id="hist-zoom-out" aria-label="Zoom out">−</button>
+            <button type="button" class="map-ctrl-btn" id="hist-zoom-fit">FIT</button>
+            <button type="button" class="map-ctrl-btn" id="hist-zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" class="map-ctrl-btn fs-btn" id="hist-fs-btn">⛶ FULLSCREEN</button>
+          </div>
         </div>
-        <div id="historical-map-svg" class="svg-scroll" style="padding: 10px 12px 0;"></div>
+        <div id="historical-map-svg" style="padding: 10px 12px 0;"></div>
         <div class="cell-bar mono" style="border-top: 1px solid var(--rule);">
           <span>CHRONOLOGICAL DISTRIBUTION · 1527 BCE → 1504 CE</span>
           <span>SHARED DNA: 0.06% – 0.08%</span>
@@ -357,21 +372,22 @@
       <div class="container">
         <div class="chapter-header">
           <div>
-            <div class="kicker mono">PLATE 06 · 5-GENERATION DNA CONSTELLATION</div>
-            <h2 class="chapter-title">Living Pedigree</h2>
+            <div class="kicker mono">PLATE 06 · 9-GENERATION DNA &amp; ARCHIVAL CONSTELLATION (1756–2025)</div>
+            <h2 class="chapter-title">Living Pedigree &amp; Ancestor Archive</h2>
             <p class="chapter-desc">
-              Maternal (McCabe / Reid) and paternal (Hariz / Daimsis) lineages across five generations. Click any relative to trace their genetic path to you; drag to pan or zoom.
+              Maternal (McCabe / Reid / Poole / Black — traced to 1756) and paternal (Hreiz / Arbid / Fakhry / Ballan / Daimsis / Kyriakos) lineages across 60 clickable nodes and 10 archival portraits.
             </p>
           </div>
           <div class="controls-row">
             <div class="segmented" role="group" aria-label="Tree version">
-              <button id="tree-v2025" class="seg-btn active" type="button">2025 TREE (47)</button>
+              <button id="tree-v2025" class="seg-btn active" type="button">2025 MASTER (61)</button>
               <button id="tree-v2023" class="seg-btn" type="button">2023 SNAPSHOT (32)</button>
             </div>
             <div class="segmented" role="group" aria-label="Zoom controls">
               <button id="tree-zoom-out" class="seg-btn" type="button">−</button>
               <button id="tree-zoom-fit" class="seg-btn" type="button">FIT</button>
               <button id="tree-zoom-in" class="seg-btn" type="button">+</button>
+              <button id="tree-fullscreen" class="seg-btn" type="button" style="color:var(--ink-blue);font-weight:700;">⛶ FULLSCREEN</button>
             </div>
           </div>
         </div>
@@ -411,11 +427,20 @@
           <div id="confessional-taxonomy" class="leeds-grid"></div>
         </div>
 
+        <!-- Archival Ancestor Portrait Gallery -->
+        <div class="frame-box" style="margin-top: 16px;">
+          <div class="cell-bar mono">
+            <span>FIG. 06D · ARCHIVAL ANCESTOR PORTRAIT SPECIMENS (1804–2014)</span>
+            <span>10 HISTORICAL PORTRAITS · CLICK TO TRACE ON PEDIGREE</span>
+          </div>
+          <div id="portrait-gallery" class="portrait-grid"></div>
+        </div>
+
         <!-- Confirmed Archival Civil Registration Ledger -->
         <div class="frame-box" style="margin-top: 16px;">
           <div class="cell-bar mono">
-            <span>TABLE 06D · PRIMARY CIVIL REGISTRATION LEDGER (GRO · IRISHGENEALOGY · LEBANESE NOFOUS · HCGM QUEBEC)</span>
-            <span>26 DIRECT SOURCE LINKS</span>
+            <span>TABLE 06E · PRIMARY CIVIL &amp; ARCHIVAL LEDGER (GRO · IRISHGENEALOGY · LEBANESE NOFOUS · MYHERITAGE · HCGM)</span>
+            <span>28 DIRECT SOURCE LINKS</span>
           </div>
           <div id="archival-ledger" class="swiss-table-wrap"></div>
         </div>
@@ -430,6 +455,6 @@
     </div>
   </footer>
 
-  <script type="module" src="js/main.js?v=17"></script>
+  <script type="module" src="js/main.js?v=18"></script>
 </body>
 </html>

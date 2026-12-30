@@ -1,8 +1,9 @@
-import { HISTORICAL_MATCHES } from '../data/genome-data.js?v=6';
+import { HISTORICAL_MATCHES } from '../data/genome-data.js?v=18';
 import { ANCIENT_MAP } from '../data/inset-maps.js?v=6';
 
 export function initHistorical() {
   const mapWrap = document.getElementById('historical-map-svg');
+  const histFrame = mapWrap?.closest('.frame-box');
   const svgWrap = document.getElementById('historical-timeline-svg');
   const filterWrap = document.getElementById('historical-filters');
   const tableWrap = document.getElementById('historical-table');
@@ -10,6 +11,36 @@ export function initHistorical() {
   const groups = ['All', ...Array.from(new Set(HISTORICAL_MATCHES.map(m => m.group)))];
   let activeGroup = 'All';
   let hoveredIdx = null;
+  const { w: HW, h: HH } = ANCIENT_MAP;
+  let hvb = { x: 0, y: 0, w: HW, h: HH };
+  let histFs = false;
+
+  function clampHvb(next) {
+    const w = Math.max(HW / 6, Math.min(HW, next.w));
+    const h = (w / HW) * HH;
+    return {
+      x: Math.max(0, Math.min(HW - w, next.x)),
+      y: Math.max(0, Math.min(HH - h, next.y)),
+      w, h
+    };
+  }
+
+  function applyHvb() {
+    const svgEl = mapWrap.querySelector('svg');
+    if (svgEl) svgEl.setAttribute('viewBox', `${hvb.x.toFixed(1)} ${hvb.y.toFixed(1)} ${hvb.w.toFixed(1)} ${hvb.h.toFixed(1)}`);
+    mapWrap.classList.toggle('is-zoomed', hvb.w < HW * 0.98);
+  }
+
+  function zoomHist(factor, cx, cy) {
+    const svgEl = mapWrap.querySelector('svg');
+    if (!svgEl) return;
+    const rect = svgEl.getBoundingClientRect();
+    const rx = cx !== undefined ? Math.max(0, Math.min(1, (cx - rect.left) / rect.width)) : 0.5;
+    const ry = cy !== undefined ? Math.max(0, Math.min(1, (cy - rect.top) / rect.height)) : 0.5;
+    const nw = hvb.w / factor, nh = (nw / HW) * HH;
+    hvb = clampHvb({ x: hvb.x + (hvb.w - nw) * rx, y: hvb.y + (hvb.h - nh) * ry, w: nw, h: nh });
+    applyHvb();
+  }
 
   const groupColors = {
     'Hungarian Royalty': '#d92d20',
@@ -22,8 +53,8 @@ export function initHistorical() {
   };
 
   function renderAncientMap() {
-    const { w, h, countries, coords } = ANCIENT_MAP;
-    let svg = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;min-width:660px;height:auto;display:block;border:1px solid var(--rule-soft);background:var(--surface-alt);">`;
+    const { countries, coords } = ANCIENT_MAP;
+    let svg = `<svg viewBox="${hvb.x.toFixed(1)} ${hvb.y.toFixed(1)} ${hvb.w.toFixed(1)} ${hvb.h.toFixed(1)}" style="width:100%;height:auto;display:block;border:1px solid var(--rule-soft);background:var(--surface-alt);">`;
     svg += `<g stroke-linejoin="round">`;
     countries.forEach(c => {
       svg += `<path d="${c.d}" fill="var(--surface)" stroke="var(--rule-soft)" stroke-width="0.6" />`;
@@ -65,7 +96,68 @@ export function initHistorical() {
 
     svg += `</svg>`;
     mapWrap.innerHTML = svg;
+    applyHvb();
   }
+
+  (function bindHistMapControls() {
+    if (!mapWrap) return;
+    mapWrap.classList.add('map-interactive-stage');
+    let dragging = false, startPt = null, pinchDist = null;
+
+    document.getElementById('hist-zoom-in')?.addEventListener('click', () => zoomHist(1.45));
+    document.getElementById('hist-zoom-out')?.addEventListener('click', () => zoomHist(1 / 1.45));
+    document.getElementById('hist-zoom-fit')?.addEventListener('click', () => { hvb = { x: 0, y: 0, w: HW, h: HH }; applyHvb(); });
+    const fsBtn = document.getElementById('hist-fs-btn');
+    fsBtn?.addEventListener('click', () => {
+      histFs = !histFs;
+      histFrame?.classList.toggle('is-map-fullscreen', histFs);
+      document.body.classList.toggle('has-fullscreen-overlay', histFs);
+      fsBtn.textContent = histFs ? '✕ EXIT FULLSCREEN' : '⛶ FULLSCREEN';
+    });
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && histFs) {
+        histFs = false;
+        histFrame?.classList.remove('is-map-fullscreen');
+        document.body.classList.remove('has-fullscreen-overlay');
+        if (fsBtn) fsBtn.textContent = '⛶ FULLSCREEN';
+      }
+    });
+
+    mapWrap.addEventListener('touchstart', e => {
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        const [a, b] = e.touches;
+        pinchDist = Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY);
+        dragging = false;
+      } else if (e.touches.length === 1 && (hvb.w < HW * 0.98 || histFs)) {
+        const t = e.touches[0];
+        dragging = true;
+        startPt = { x: t.clientX, y: t.clientY, vx: hvb.x, vy: hvb.y };
+      }
+    }, { passive: false });
+
+    mapWrap.addEventListener('touchmove', e => {
+      const svgEl = mapWrap.querySelector('svg');
+      if (!svgEl) return;
+      if (e.touches.length === 2 && pinchDist) {
+        e.preventDefault();
+        const [a, b] = e.touches;
+        const d = Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY);
+        zoomHist(d / pinchDist, (a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
+        pinchDist = d;
+      } else if (e.touches.length === 1 && dragging && startPt) {
+        const t = e.touches[0];
+        const dx = t.clientX - startPt.x, dy = t.clientY - startPt.y;
+        if (Math.hypot(dx, dy) > 6) {
+          e.preventDefault();
+          const rect = svgEl.getBoundingClientRect();
+          hvb = clampHvb({ x: startPt.vx - (dx / rect.width) * hvb.w, y: startPt.vy - (dy / rect.height) * hvb.h, w: hvb.w, h: hvb.h });
+          applyHvb();
+        }
+      }
+    }, { passive: false });
+    mapWrap.addEventListener('touchend', () => { dragging = false; pinchDist = null; });
+  })();
 
   function renderTimeline() {
     const W = 960, H = 180, leftPad = 56, rightPad = 24, topPad = 24, botPad = 34;

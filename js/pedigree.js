@@ -1,4 +1,4 @@
-import { ARCHIVAL_RECORDS, CONFESSIONAL_BREAKDOWN, FAMILY_TREES, LEEDS_CLUSTERS } from '../data/genome-data.js?v=17';
+import { ARCHIVAL_PORTRAITS, ARCHIVAL_RECORDS, CONFESSIONAL_BREAKDOWN, FAMILY_TREES, LEEDS_CLUSTERS } from '../data/genome-data.js?v=18';
 
 export function initPedigree() {
   const viewportEl = document.getElementById('pedigree-viewport');
@@ -126,6 +126,7 @@ export function initPedigree() {
       <div style="width:100%;display:flex;flex-direction:column;gap:10px;">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
           <div class="pedigree-inspector-main">
+            ${node.photo ? `<img class="dossier-portrait" src="${node.photo}" alt="${node.name}" />` : ''}
             <span class="swatch" style="background:${color}"></span>
             <strong style="font-size:15px;">${node.name}</strong>
             <span class="badge-tag">${node.rel}</span>
@@ -148,13 +149,23 @@ export function initPedigree() {
     const path = computePathToSelf(tree, selectedId);
     const hasHighlight = selectedId !== 'you';
 
-    const rowBands = [
-      { y: 65, label: 'GEN +4 · 2ND GREAT-GRANDPARENTS' },
-      { y: 178, label: 'GEN +3 · GREAT-GRANDPARENTS & 2ND GREAT-UNCLES' },
-      { y: 298, label: 'GEN +2 · GRANDPARENTS & GREAT-UNCLES' },
-      { y: 418, label: 'GEN +1 · PARENTS & COUSINS (1R)' },
-      { y: 535, label: 'GEN 0 · YOUR GENERATION' }
-    ];
+    const hasGen5 = tree.nodes.some(n => n.row === 5);
+    const rowBands = hasGen5
+      ? [
+          { y: 62, label: 'GEN +5 (TO +8) · 3RD–6TH GREAT-GRANDPARENTS (1756–1920)' },
+          { y: 176, label: 'GEN +4 · 2ND GREAT-GRANDPARENTS' },
+          { y: 292, label: 'GEN +3 · GREAT-GRANDPARENTS & 2ND GREAT-AUNTS/UNCLES' },
+          { y: 410, label: 'GEN +2 · GRANDPARENTS & GREAT-AUNTS/UNCLES' },
+          { y: 528, label: 'GEN +1 · PARENTS, UNCLES & 1R COUSINS' },
+          { y: 648, label: 'GEN 0 · YOUR GENERATION' }
+        ]
+      : [
+          { y: 65, label: 'GEN +4 · 2ND GREAT-GRANDPARENTS' },
+          { y: 178, label: 'GEN +3 · GREAT-GRANDPARENTS & 2ND GREAT-UNCLES' },
+          { y: 298, label: 'GEN +2 · GRANDPARENTS & GREAT-UNCLES' },
+          { y: 418, label: 'GEN +1 · PARENTS & COUSINS (1R)' },
+          { y: 535, label: 'GEN 0 · YOUR GENERATION' }
+        ];
 
     let svg = `<svg width="100%" height="100%" style="display:block;"><g id="pedigree-world">`;
 
@@ -224,6 +235,48 @@ export function initPedigree() {
   });
   viewportEl.addEventListener('pointerup', () => { dragging = false; });
   viewportEl.addEventListener('pointercancel', () => { dragging = false; });
+
+  // 2-finger pinch-to-zoom + Fullscreen on Pedigree for mobile phones
+  let pedPinchDist = null;
+  viewportEl.addEventListener('touchstart', e => {
+    if (e.touches.length === 2) {
+      e.preventDefault();
+      dragging = false;
+      const [a, b] = e.touches;
+      pedPinchDist = Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY);
+    }
+  }, { passive: false });
+  viewportEl.addEventListener('touchmove', e => {
+    if (e.touches.length === 2 && pedPinchDist) {
+      e.preventDefault();
+      const [a, b] = e.touches;
+      const d = Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY);
+      const rect = viewportEl.getBoundingClientRect();
+      zoomBy(d / pedPinchDist, ((a.clientX + b.clientX) / 2) - rect.left, ((a.clientY + b.clientY) / 2) - rect.top);
+      pedPinchDist = d;
+    }
+  }, { passive: false });
+  viewportEl.addEventListener('touchend', () => { pedPinchDist = null; });
+
+  const pedFrame = viewportEl.closest('.frame-box');
+  const pedFsBtn = document.getElementById('tree-fullscreen');
+  let pedFs = false;
+  pedFsBtn?.addEventListener('click', () => {
+    pedFs = !pedFs;
+    pedFrame?.classList.toggle('is-map-fullscreen', pedFs);
+    document.body.classList.toggle('has-fullscreen-overlay', pedFs);
+    pedFsBtn.textContent = pedFs ? '✕ EXIT' : '⛶ FULLSCREEN';
+    setTimeout(() => fitToViewport(), 50);
+  });
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && pedFs) {
+      pedFs = false;
+      pedFrame?.classList.remove('is-map-fullscreen');
+      document.body.classList.remove('has-fullscreen-overlay');
+      if (pedFsBtn) pedFsBtn.textContent = '⛶ FULLSCREEN';
+      setTimeout(() => fitToViewport(), 50);
+    }
+  });
   viewportEl.addEventListener('wheel', e => {
     if (e.ctrlKey || e.metaKey) {
       e.preventDefault();
@@ -289,6 +342,39 @@ export function initPedigree() {
         <div class="leeds-proof">${r.dnaSignal}</div>
       </article>
     `).join('');
+  }
+
+  // Render FIG. 06D: Archival Ancestor Portrait Gallery
+  const portraitEl = document.getElementById('portrait-gallery');
+  if (portraitEl) {
+    portraitEl.innerHTML = ARCHIVAL_PORTRAITS.map(p => `
+      <article class="portrait-card" data-jump-portrait="${p.nodeId}" title="Click to highlight ${p.name} on the pedigree tree">
+        <img src="${p.src}" alt="${p.name}" loading="lazy" />
+        <div class="portrait-meta">
+          <div class="portrait-name">${p.name}</div>
+          <div class="portrait-dates">${p.dates} · ${p.role}</div>
+          <div class="portrait-caption">${p.caption}</div>
+        </div>
+      </article>
+    `).join('');
+
+    portraitEl.querySelectorAll('[data-jump-portrait]').forEach(card => {
+      card.addEventListener('click', () => {
+        const targetId = card.dataset.jumpPortrait;
+        if (version !== '2025') {
+          version = '2025';
+          btn2025.classList.add('active');
+          btn2023.classList.remove('active');
+        }
+        const node = FAMILY_TREES['2025'].nodes.find(n => n.id === targetId);
+        if (node) {
+          selectedId = node.id;
+          renderInspector(node);
+          render(false);
+          document.getElementById('pedigree-viewport')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    });
   }
 
   // Render TABLE 06D: Clickable Primary Civil Registration Ledger with Direct External Links

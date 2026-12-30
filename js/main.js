@@ -1,10 +1,10 @@
-import { ANCESTRY_HIERARCHY } from '../data/genome-data.js?v=17';
+import { ANCESTRY_HIERARCHY } from '../data/genome-data.js?v=18';
 import { initKaryotype } from './karyotype.js?v=6';
-import { initAtlas } from './atlas.js?v=6';
+import { initAtlas } from './atlas.js?v=18';
 import { initTimeline } from './timeline.js?v=6';
-import { initHistorical } from './historical.js?v=6';
+import { initHistorical } from './historical.js?v=18';
 import { initTraits } from './traits.js?v=5';
-import { initPedigree } from './pedigree.js?v=17';
+import { initPedigree } from './pedigree.js?v=18';
 
 function initHeroBar() {
   const bar = document.getElementById('hero-ancestry-bar');
