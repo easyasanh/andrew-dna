@@ -1,4 +1,4 @@
-import { FAMILY_TREES, LEEDS_CLUSTERS } from '../data/genome-data.js?v=9';
+import { ARCHIVAL_RECORDS, FAMILY_TREES, LEEDS_CLUSTERS } from '../data/genome-data.js?v=10';
 
 export function initPedigree() {
   const viewportEl = document.getElementById('pedigree-viewport');
@@ -90,17 +90,30 @@ export function initPedigree() {
   function renderInspector(node) {
     const color = branchColor(node.branch);
     const stepsText = node.id === 'you' ? 'ANCHOR (0 STEPS)' : `${node.up} UP · ${node.down} DOWN`;
+    const relatedRecords = ARCHIVAL_RECORDS.filter(r => r.nodeId === node.id);
+    const recHtml = relatedRecords.length
+      ? `<div class="dossier-records">
+          <div class="kicker mono" style="margin:0 0 6px;">LINKED CIVIL REGISTRATION RECORDS (${relatedRecords.length})</div>
+          ${relatedRecords.map(r => `<div class="dossier-rec-row"><span class="badge-tag ${r.conf >= 95 ? 'badge-solid' : ''}">${r.conf}%</span> <strong>${r.event}</strong> · <span class="mono">${r.date}</span> · ${r.names} · ${r.district} <span class="mono muted">(${r.ref})</span></div>`).join('')}
+        </div>`
+      : '';
+
     inspectorEl.innerHTML = `
-      <div class="pedigree-inspector-main">
-        <span class="swatch" style="background:${color}"></span>
-        <strong style="font-size:14px;">${node.name}</strong>
-        <span class="badge-tag">${node.rel}</span>
-        <span class="muted">${node.note}</span>
-      </div>
-      <div class="pedigree-inspector-meta">
-        <span class="badge-tag">${stepsText}</span>
-        <span class="badge-tag">${node.branch}</span>
-        ${node.url ? `<a class="profile-link" href="${node.url}" target="_blank" rel="noopener noreferrer">23ANDME PROFILE ↗</a>` : ''}
+      <div style="width:100%;display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+          <div class="pedigree-inspector-main">
+            <span class="swatch" style="background:${color}"></span>
+            <strong style="font-size:15px;">${node.name}</strong>
+            <span class="badge-tag">${node.rel}</span>
+            <span class="badge-tag">${stepsText}</span>
+            <span class="badge-tag">${node.branch}</span>
+          </div>
+          <div class="pedigree-inspector-meta">
+            ${node.url ? `<a class="profile-link" href="${node.url}" target="_blank" rel="noopener noreferrer">23ANDME PROFILE ↗</a>` : ''}
+          </div>
+        </div>
+        <div style="font-size:12.5px;line-height:1.5;color:var(--text);">${node.note}</div>
+        ${recHtml}
       </div>
     `;
   }
@@ -230,5 +243,56 @@ export function initPedigree() {
         <div class="leeds-proof">${c.proof}</div>
       </article>
     `).join('');
+  }
+
+  // Render TABLE 06C: Clickable Primary Civil Registration Ledger
+  const ledgerEl = document.getElementById('archival-ledger');
+  if (ledgerEl) {
+    ledgerEl.innerHTML = `
+      <table class="swiss-table">
+        <thead>
+          <tr>
+            <th>Archive</th>
+            <th>Event</th>
+            <th>Date</th>
+            <th>Names</th>
+            <th>District</th>
+            <th>Ref</th>
+            <th>Conf.</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${ARCHIVAL_RECORDS.map(r => `
+            <tr data-jump-node="${r.nodeId}" style="cursor:pointer;" title="Click to highlight ${r.names} on the pedigree above">
+              <td class="mono muted">${r.source}</td>
+              <td>${r.event}</td>
+              <td class="mono">${r.date}</td>
+              <td><strong>${r.names}</strong></td>
+              <td>${r.district}</td>
+              <td class="mono muted">${r.ref}</td>
+              <td><span class="badge-tag ${r.conf >= 95 ? 'badge-solid' : (r.conf >= 80 ? 'badge-green' : '')}">${r.conf}%</span></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `;
+
+    ledgerEl.querySelectorAll('[data-jump-node]').forEach(row => {
+      row.addEventListener('click', () => {
+        const targetId = row.dataset.jumpNode;
+        if (version !== '2025') {
+          version = '2025';
+          btn2025.classList.add('active');
+          btn2023.classList.remove('active');
+        }
+        const node = FAMILY_TREES['2025'].nodes.find(n => n.id === targetId);
+        if (node) {
+          selectedId = node.id;
+          renderInspector(node);
+          render(false);
+          document.getElementById('pedigree-viewport')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    });
   }
 }

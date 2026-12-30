@@ -569,6 +569,24 @@ export const LEEDS_CLUSTERS = [
   }
 ];
 
+export const ARCHIVAL_RECORDS = [
+  { nodeId: 'gg_reid', source: 'GRO / FreeBMD', event: 'Great-GM Birth', date: '14 Aug 1897', names: 'Louisa Annie Poole', district: 'Hackney, London', ref: '1b / 496', conf: 99.9 },
+  { nodeId: 'gg_reid', source: 'GRO / FreeBMD', event: 'Great-GF Birth', date: 'Dec 1901', names: 'James William Reid', district: 'Shoreditch, London', ref: '1c / 61', conf: 96 },
+  { nodeId: 'gg_reid', source: 'GRO / FreeBMD', event: 'Great-GP Marriage', date: 'Mar 1920', names: 'James W. Reid × Louisa A. Poole', district: 'Shoreditch, London', ref: '1c / 178', conf: 100 },
+  { nodeId: 'gu_julie', source: 'GRO / FreeBMD', event: '10 Children Trail', date: '1922–1942', names: 'Jean (Shoreditch) · Angus, Joyce, Mary, Winifred (Sleaford) · John, Jessie, Joan, Anthony, Violet (Dunmow)', district: 'Shoreditch → Sleaford → Dunmow', ref: 'Multiple GRO', conf: 98 },
+  { nodeId: 'mgm', source: 'GRO / FreeBMD', event: 'Grandmother Birth', date: 'Dec 1936', names: 'Joan D. Reid (mother: Poole)', district: 'Dunmow, Essex', ref: '4a / 1296', conf: 100 },
+  { nodeId: 'gu_julie', source: 'GRO / FreeBMD', event: 'Sister Marriage', date: 'Mar 1951', names: 'Joyce E. Reid × Willis', district: 'Dunmow, Essex', ref: '4a / 1398', conf: 99 },
+  { nodeId: 'mgf', source: 'GRO / FreeBMD', event: 'Grandparents Marriage (1st)', date: 'Jun 1957', names: 'Thomas McCabe × Joan D. Reid (null; prior marriage)', district: 'Dunmow, Essex', ref: '4a / 1112', conf: 100 },
+  { nodeId: 'gg_reid', source: 'GRO / FreeBMD', event: 'Great-GF Death (Lead)', date: 'Dec 1951', names: 'James Reid (age 64, b. ~1887)', district: 'Dunmow, Essex', ref: '4a / 543', conf: 65 },
+  { nodeId: 'gg_reid', source: 'GRO / FreeBMD', event: 'Great-GM Death', date: 'Dec 1972', names: 'Louisa Annie Reid (DoB 14 Aug 1897)', district: 'Braintree, Essex', ref: '4a / 1123', conf: 99.9 },
+  { nodeId: 'mgf', source: 'GRO / FreeBMD', event: 'Grandparents Marriage (2nd)', date: 'Dec 1973', names: 'Thomas McCabe × Joan D. Reid', district: 'Barking, Essex', ref: '5A / 94', conf: 100 },
+  { nodeId: 'mgf', source: 'GRO / FreeBMD', event: 'Grandfather Death (Lead)', date: '1993', names: 'Thomas Anthony McCabe (DoB 12 Jan 1935)', district: 'Harlow, Essex', ref: '4721B / 5', conf: 70 },
+  { nodeId: 'gg_mccabe', source: 'IrishGenealogy.ie', event: 'McCabe × McGinn Lead', date: '18 Aug 1904', names: 'Patrick McGinn × Elizabeth McCabe', district: 'Castleblayney, Monaghan', ref: 'ID 2071557', conf: 80 },
+  { nodeId: 'hgu_will', source: 'IrishGenealogy.ie', event: 'McCabe × Dougan Lead', date: '04 Mar 1919', names: 'Peter Dougan × Mary McCabe', district: 'Belfast', ref: 'ID 1830687', conf: 75 },
+  { nodeId: 'hgu_will', source: 'IrishGenealogy.ie', event: 'McCabe × Duggan Lead', date: '22 Jan 1947', names: 'Hugh McCabe × Mary Duggan', district: 'Dublin', ref: 'ID 1051445', conf: 75 },
+  { nodeId: 'gg_mccabe', source: 'IrishGenealogy.ie', event: 'McCabe × Dolan Cluster', date: '1881–1932', names: '9 of 10 Ireland marriages in Cavan–Monaghan–Leitrim', district: 'Monaghan · Carrickmacross · Bawnboy · Clones · Mohill', ref: 'ID 1261257+', conf: 90 }
+];
+
 export const FAMILY_TREES = {
   '2025': {
     label: '2025 Tree (v2.0.1 · GRO + Leeds Verified)',
