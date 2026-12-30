@@ -153,8 +153,36 @@ export const PARENTAL_INHERITANCE = {
     { name: 'Greek & Balkan', pct: 3.9, color: '#9d174d' },
     { name: 'Italian & Maltese', pct: 1.1, color: '#b91c1c' },
     { name: 'Portuguese, Slovenian & English', pct: 1.3, color: '#3f6212' }
+  ],
+  phasingMatrix: [
+    { pop: 'Irish', total: 24.3, maternal: 14.4, paternal: 0.0, inconclusive: 9.9, color: '#116a46' },
+    { pop: 'English', total: 23.0, maternal: 18.2, paternal: 0.1, inconclusive: 4.7, color: '#0047ab' },
+    { pop: 'Scottish', total: 4.4, maternal: 0.6, paternal: 0.0, inconclusive: 3.8, color: '#006d77' },
+    { pop: 'Levantine', total: 37.4, maternal: 0.0, paternal: 25.9, inconclusive: 11.5, color: '#d92d20' },
+    { pop: 'Cypriot', total: 4.9, maternal: 0.0, paternal: 1.5, inconclusive: 3.4, color: '#c27803' },
+    { pop: 'Bulgarian, Moldovan & Romanian', total: 2.4, maternal: 0.0, paternal: 1.4, inconclusive: 1.0, color: '#9d174d' },
+    { pop: 'Albanian & Macedonian', total: 1.5, maternal: 0.0, paternal: 1.2, inconclusive: 0.3, color: '#5b21b6' },
+    { pop: 'Southern Italian', total: 0.8, maternal: 0.0, paternal: 0.2, inconclusive: 0.6, color: '#b91c1c' },
+    { pop: 'Portuguese & Galician', total: 0.6, maternal: 0.0, paternal: 0.0, inconclusive: 0.6, color: '#3f6212' },
+    { pop: 'Slovenian', total: 0.4, maternal: 0.0, paternal: 0.0, inconclusive: 0.4, color: '#1d4ed8' },
+    { pop: 'Maltese', total: 0.3, maternal: 0.0, paternal: 0.1, inconclusive: 0.2, color: '#991b1b' }
   ]
 };
+
+// Curated trait gene loci (GRCh37/hg19 Mb coordinates matching 23andMe build)
+export const TRAIT_LOCI = [
+  { gene: 'OR2M7', chr: '1', pos: 248400000, band: '1q44', trait: 'Asparagus Odor Detection', result: 'Likely can smell', note: 'Olfactory receptor cluster governing detection of asparagus metabolites.' },
+  { gene: 'EDAR', chr: '2', pos: 109510000, band: '2q12.3', trait: 'Hair Thickness', result: 'Less likely to have thick hair', note: 'Key regulator of hair shaft thickness and follicle morphology.' },
+  { gene: 'LCT / MCM6', chr: '2', pos: 136608646, band: '2q21.3', trait: 'Lactose Intolerance', result: 'Likely intolerant', note: 'Enhancer locus controlling adult lactase persistence.' },
+  { gene: 'PER2', chr: '2', pos: 239152678, band: '2q37.3', trait: 'Wake-Up Time', result: 'Likely to wake up around 8:39 am', note: 'Core circadian pacemaker gene influencing morningness/eveningness.' },
+  { gene: 'TAS2R38', chr: '7', pos: 141672604, band: '7q34', trait: 'Bitter Taste', result: 'Likely can taste', note: 'Bitter taste receptor (PTC/PROP sensitivity).' },
+  { gene: 'OR6A2', chr: '11', pos: 6924000, band: '11p15.4', trait: 'Cilantro Taste Aversion', result: 'Slightly higher odds of disliking cilantro', note: 'Olfactory receptor sensitive to soapy aldehydes in coriander.' },
+  { gene: 'ACTN3', chr: '11', pos: 66328095, band: '11q13.2', trait: 'Muscle Composition', result: 'Common in elite power athletes', note: 'Fast-twitch alpha-actinin-3 skeletal muscle fiber protein.' },
+  { gene: 'ALDH2', chr: '12', pos: 112241766, band: '12q24.12', trait: 'Alcohol Flush Reaction', result: 'Unlikely to flush', note: 'Aldehyde dehydrogenase 2 enzyme clearing acetaldehyde.' },
+  { gene: 'HERC2 / OCA2', chr: '15', pos: 28365618, band: '15q13.1', trait: 'Eye Color', result: 'Likely brown or hazel eyes', note: 'Primary enhancer regulating iris melanin expression.' },
+  { gene: 'CYP1A2', chr: '15', pos: 75041917, band: '15q24.1', trait: 'Caffeine Consumption', result: 'Likely to consume less', note: 'Hepatic cytochrome P450 enzyme governing caffeine metabolism.' },
+  { gene: 'ABCC11', chr: '16', pos: 48258198, band: '16q12.1', trait: 'Earwax Type', result: 'Likely wet earwax', note: 'Apocrine gland transporter determining wet vs. dry cerumen.' }
+];
 
 export const LEVANTINE_GENETIC_GROUPS = [
   { name: 'Northwestern Lebanon', strength: 'Very Close', area: 'Mount Lebanon slopes (Beirut–Tripoli)', notes: 'Predominantly Maronite Catholic community · Common Y-DNA: J-L26, E-M78, J-CTS5368' },

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <!-- Masthead -->
@@ -32,6 +32,16 @@
       </button>
     </div>
   </header>
+
+  <!-- Desktop Swiss Margin Index Rail -->
+  <aside class="margin-rail mono" aria-label="Chapter progress">
+    <a href="#genome" data-rail="genome">01</a>
+    <a href="#atlas" data-rail="atlas">02</a>
+    <a href="#timeline" data-rail="timeline">03</a>
+    <a href="#historical" data-rail="historical">04</a>
+    <a href="#traits" data-rail="traits">05</a>
+    <a href="#pedigree" data-rail="pedigree">06</a>
+  </aside>
 
   <main id="top">
     <!-- Hero Specimen Header -->
@@ -101,6 +111,7 @@
             <button id="btn-linear" class="seg-btn active" type="button">LINEAR</button>
             <button id="btn-circos" class="seg-btn" type="button">CIRCOS</button>
           </div>
+          <button id="btn-loci" class="icon-btn mono active-btn" type="button" title="Toggle mapped trait gene loci on chromosomes">TRAIT LOCI: ON</button>
           <select id="strand-select" class="select-input mono" aria-label="Filter parental strand">
             <option value="all">BOTH STRANDS</option>
             <option value="maternal">MATERNAL (51.4%)</option>
@@ -164,6 +175,24 @@
         </div>
       </div>
 
+      <!-- Two Zoomed Sub-Regional Inset Maps -->
+      <div class="inset-maps-grid" style="margin-top: 16px;">
+        <div class="frame-box">
+          <div class="cell-bar mono">
+            <span>INSET 02A · LEVANT &amp; SYRIA HOTSPOTS</span>
+            <span>9 GOVERNORATES + CYPRUS</span>
+          </div>
+          <div id="inset-levant" class="svg-scroll" style="padding: 10px;"></div>
+        </div>
+        <div class="frame-box">
+          <div class="cell-bar mono">
+            <span>INSET 02B · BRITISH &amp; IRISH ISLES HOTSPOTS</span>
+            <span>36 MATCHED COUNTIES &amp; CITIES</span>
+          </div>
+          <div id="inset-isles" class="svg-scroll" style="padding: 10px;"></div>
+        </div>
+      </div>
+
       <!-- 7 Levantine Genetic Groups Table -->
       <div class="frame-box" style="margin-top: 16px;">
         <div class="cell-bar mono">
@@ -208,6 +237,25 @@
         <div class="frame-box deep-cell" id="haplo-paternal"></div>
         <div class="frame-box deep-cell" id="neanderthal-plate"></div>
       </div>
+
+      <!-- Genomic Synthesis: Recombination Asymmetry + Full Phasing Matrix -->
+      <div class="synthesis-grid" style="margin-top: 16px;">
+        <div class="frame-box">
+          <div class="cell-bar mono">
+            <span>FIG. 03B · RECOMBINATION ASYMMETRY (MATERNAL VS PATERNAL)</span>
+            <span>SEGMENTS PER CHROMOSOME</span>
+          </div>
+          <div id="recombination-chart" class="svg-scroll" style="padding: 12px;"></div>
+          <div id="synthesis-notes" class="synthesis-notes"></div>
+        </div>
+        <div class="frame-box">
+          <div class="cell-bar mono">
+            <span>TABLE 03C · FAMILY PHASING (RESOLVED VS INCONCLUSIVE)</span>
+            <span>33.2% MAT · 30.4% PAT · 36.4% INC</span>
+          </div>
+          <div id="phasing-matrix" class="swiss-table-wrap"></div>
+        </div>
+      </div>
     </section>
 
     <!-- ===================== 04. HISTORICAL MATCHES ===================== -->
@@ -224,6 +272,11 @@
 
       <div class="frame-box">
         <div class="cell-bar mono">
+          <span>ANCIENT DNA GEOGRAPHY · 21 SEQUENCED INDIVIDUALS (EURASIA)</span>
+          <span>SYNCED WITH TIMELINE &amp; TABLE</span>
+        </div>
+        <div id="historical-map-svg" class="svg-scroll" style="padding: 10px 12px 0;"></div>
+        <div class="cell-bar mono" style="border-top: 1px solid var(--rule);">
           <span>CHRONOLOGICAL DISTRIBUTION · 1527 BCE → 1504 CE</span>
           <span>SHARED DNA: 0.06% – 0.08%</span>
         </div>
@@ -346,10 +399,10 @@
   <footer class="site-footer container">
     <div class="footer-inner mono">
       <span>SPECIMEN AH-23 · ANDREW HARIZ · andrew.hariz.co.uk</span>
-      <span>23ANDME GENOMIC ARCHIVE · STATIC CLIENT-SIDE EDITION</span>
+      <span>KEYS: [1–6] CHAPTERS · [I] INVERT · [/] SEARCH TRAITS · [CMD+P] PRINT MONOGRAPH</span>
     </div>
   </footer>
 
-  <script type="module" src="js/main.js?v=5"></script>
+  <script type="module" src="js/main.js?v=6"></script>
 </body>
 </html>

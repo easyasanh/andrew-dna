@@ -1,17 +1,32 @@
-import { ANCESTRY_HIERARCHY, ATLAS_REGIONS, LEVANTINE_GENETIC_GROUPS, SUBREGIONS } from '../data/genome-data.js?v=5';
+import { ANCESTRY_HIERARCHY, ATLAS_REGIONS, LEVANTINE_GENETIC_GROUPS, SUBREGIONS } from '../data/genome-data.js?v=6';
 import { MAP_COUNTRIES, MAP_GRATICULE, MAP_MARKERS, MAP_SIZE } from '../data/map-paths.js?v=3';
+import { ISLES_INSET, LEVANT_INSET } from '../data/inset-maps.js?v=6';
 
 export function initAtlas() {
   const mapWrap = document.getElementById('atlas-map-wrap');
   const inspector = document.getElementById('atlas-inspector');
+  const levantInsetEl = document.getElementById('inset-levant');
+  const islesInsetEl = document.getElementById('inset-isles');
   const groupsTableEl = document.getElementById('genetic-groups-table');
   const breakdownEl = document.getElementById('ancestry-breakdown');
 
   const regionById = Object.fromEntries(ATLAS_REGIONS.map(r => [r.id, r]));
   let selectedId = 'levant';
 
+  const REGION_TO_KARYO = {
+    'levant': 'Levantine',
+    'ireland': 'Irish',
+    'england': 'English',
+    'scotland': 'Scottish',
+    'cyprus': 'Cypriot',
+    'balkans-east': 'Bulgarian, Moldovan & Romanian',
+    'balkans-west': 'Albanian & Macedonian',
+    'italy-malta': 'Maltese'
+  };
+
   function renderInspector(region) {
     const subs = SUBREGIONS[region.id] || [];
+    const karyoPop = REGION_TO_KARYO[region.id];
     const subHtml = subs.length
       ? subs.map(g => `
           <div class="subregion-group">
@@ -34,12 +49,18 @@ export function initAtlas() {
         <span class="mono" style="font-size:20px;font-weight:700;color:${region.color}">${region.pct.toFixed(1)}%</span>
       </div>
       <p style="font-size:12.5px;color:var(--text-muted);margin:10px 0;">${region.story}</p>
-      <div style="display:flex;flex-wrap:wrap;gap:4px;">
+      <div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;">
         <span class="badge-tag badge-solid">${region.strand}</span>
-        ${region.chrs.slice(0, 6).map(c => `<span class="badge-tag">${c}</span>`).join('')}
+        ${region.chrs.slice(0, 5).map(c => `<span class="badge-tag">${c}</span>`).join('')}
+        ${karyoPop ? `<button type="button" class="jump-link mono" id="atlas-jump-karyo">INSPECT ON KARYOTYPE →</button>` : ''}
       </div>
       ${subHtml}
     `;
+
+    const jumpBtn = document.getElementById('atlas-jump-karyo');
+    if (jumpBtn && karyoPop) {
+      jumpBtn.addEventListener('click', () => window.focusAncestryOnGenome?.(karyoPop));
+    }
   }
 
   const LABEL_OFFSETS = {
@@ -69,7 +90,6 @@ export function initAtlas() {
       </linearGradient>
     </defs><g clip-path="url(#atlas-clip)">`;
 
-    // Graticule
     svg += `<g stroke="var(--rule-soft)" stroke-width="0.65">`;
     MAP_GRATICULE.lats.forEach(([, y]) => { svg += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" />`; });
     MAP_GRATICULE.lons.forEach(([, x]) => { svg += `<line x1="${x}" y1="0" x2="${x}" y2="${H}" />`; });
@@ -87,7 +107,6 @@ export function initAtlas() {
     });
     svg += `</g>`;
 
-    // Real Natural Earth 50m Countries
     svg += `<g stroke-linejoin="round">`;
     MAP_COUNTRIES.forEach(c => {
       const reg = c.region ? regionById[c.region] : null;
@@ -102,21 +121,18 @@ export function initAtlas() {
     });
     svg += `</g>`;
 
-    // Sea labels
-    svg += `<g font-size="9.5" font-family="var(--font-mono)" fill="var(--text-muted)" opacity="0.6" letter-spacing="1.8">`;
+    svg += `<g font-size="9.5" font-family="var(--font-mono)" fill="var(--text-muted)" opacity="0.6" letter-spacing="1.8" pointer-events="none">`;
     svg += `<text x="26" y="248">ATLANTIC OCEAN</text>`;
     svg += `<text x="366" y="422">MEDITERRANEAN SEA</text>`;
     svg += `<text x="652" y="294">BLACK SEA</text>`;
     svg += `</g>`;
 
-    // Isles <-> Levant axis arc
     const eng = MAP_MARKERS['england'], lev = MAP_MARKERS['levant'];
     if (eng && lev) {
       const mx = (eng.x + lev.x) / 2, my = Math.min(eng.y, lev.y) - 65;
       svg += `<path d="M ${eng.x} ${eng.y} Q ${mx} ${my} ${lev.x} ${lev.y}" fill="none" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 4" opacity="0.35" pointer-events="none" />`;
     }
 
-    // Crisp Swiss square/rect tags for markers
     ATLAS_REGIONS.forEach(r => {
       const pt = MAP_MARKERS[r.id];
       if (!pt) return;
@@ -149,6 +165,35 @@ export function initAtlas() {
     });
   }
 
+  function renderInsetMap(container, data, topLabels) {
+    const { w, h, countries, points } = data;
+    let svg = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block;border:1px solid var(--rule-soft);background:var(--surface-alt);">`;
+    svg += `<g stroke-linejoin="round">`;
+    countries.forEach(c => {
+      svg += `<path d="${c.d}" fill="${c.hl ? 'var(--surface)' : 'var(--bg)'}" stroke="${c.hl ? 'var(--rule)' : 'var(--rule-soft)'}" stroke-width="${c.hl ? 1 : 0.65}" />`;
+    });
+    svg += `</g>`;
+
+    points.forEach(p => {
+      const r = 3.2 + (p.score / 5) * 7.5;
+      svg += `<g>`;
+      svg += `<circle cx="${p.x}" cy="${p.y}" r="${(r + 3).toFixed(1)}" fill="${p.color}" opacity="0.18" />`;
+      svg += `<circle cx="${p.x}" cy="${p.y}" r="${r.toFixed(1)}" fill="${p.color}" stroke="var(--surface)" stroke-width="1.3"><title>${p.name} — Strength ${p.score.toFixed(1)} / 5.0</title></circle>`;
+      if (topLabels.includes(p.name)) {
+        const dx = p.x > w * 0.72 ? -8 : 8;
+        const anchor = p.x > w * 0.72 ? 'end' : 'start';
+        svg += `<text x="${(p.x + dx).toFixed(1)}" y="${(p.y + 3).toFixed(1)}" text-anchor="${anchor}" font-size="9.5" font-family="var(--font-mono)" font-weight="600" fill="var(--text)" paint-order="stroke" stroke="var(--surface)" stroke-width="3">${p.name} ${p.score.toFixed(1)}</text>`;
+      }
+      svg += `</g>`;
+    });
+
+    svg += `</svg>`;
+    container.innerHTML = svg;
+  }
+
+  renderInsetMap(levantInsetEl, LEVANT_INSET, ['Beirut', 'Damascus', 'Aleppo', 'Homs', 'Qadisha Valley', 'Cyprus (4.9%)']);
+  renderInsetMap(islesInsetEl, ISLES_INSET, ['Dublin', 'Belfast', 'Cork', 'Galway', 'Cumbria', 'Tyne & Wear', 'London', 'Glasgow', 'Edinburgh']);
+
   // 7 Levantine Genetic Groups Table
   groupsTableEl.innerHTML = `
     <table class="swiss-table">
@@ -175,7 +220,6 @@ export function initAtlas() {
     </table>
   `;
 
-  // Hierarchical Breakdown
   breakdownEl.innerHTML = ANCESTRY_HIERARCHY.map(group => `
     <div class="breakdown-col">
       <div class="breakdown-group-title">

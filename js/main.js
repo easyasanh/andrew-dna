@@ -1,8 +1,8 @@
-import { ANCESTRY_HIERARCHY } from '../data/genome-data.js?v=5';
-import { initKaryotype } from './karyotype.js?v=5';
-import { initAtlas } from './atlas.js?v=5';
-import { initTimeline } from './timeline.js?v=5';
-import { initHistorical } from './historical.js?v=5';
+import { ANCESTRY_HIERARCHY } from '../data/genome-data.js?v=6';
+import { initKaryotype } from './karyotype.js?v=6';
+import { initAtlas } from './atlas.js?v=6';
+import { initTimeline } from './timeline.js?v=6';
+import { initHistorical } from './historical.js?v=6';
 import { initTraits } from './traits.js?v=5';
 import { initPedigree } from './pedigree.js?v=5';
 
@@ -34,21 +34,26 @@ function initTheme() {
     btn.textContent = theme === 'dark' ? 'PAPER' : 'INVERT';
   };
   apply(saved);
-  btn.addEventListener('click', () => {
+  const toggle = () => {
     const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     localStorage.setItem('dna-swiss-theme', next);
     apply(next);
-  });
+  };
+  btn.addEventListener('click', toggle);
+  return toggle;
 }
 
 function initScrollSpy() {
   const links = Array.from(document.querySelectorAll('.nav-link'));
+  const railLinks = Array.from(document.querySelectorAll('[data-rail]'));
   const sections = links.map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
   const observer = new IntersectionObserver(
     entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id));
+          const id = entry.target.id;
+          links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+          railLinks.forEach(r => r.classList.toggle('active', r.dataset.rail === id));
         }
       });
     },
@@ -57,9 +62,36 @@ function initScrollSpy() {
   sections.forEach(s => observer.observe(s));
 }
 
+function initKeyboard(toggleTheme) {
+  const chapters = ['genome', 'atlas', 'timeline', 'historical', 'traits', 'pedigree'];
+  window.addEventListener('keydown', e => {
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+      if (e.key === 'Escape') document.activeElement.blur();
+      return;
+    }
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key >= '1' && e.key <= '6') {
+      document.getElementById(chapters[+e.key - 1])?.scrollIntoView({ behavior: 'smooth' });
+    } else if (e.key === 'i' || e.key === 'I') {
+      toggleTheme();
+    } else if (e.key === '/') {
+      e.preventDefault();
+      const input = document.getElementById('trait-search');
+      if (input) {
+        input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => input.focus(), 250);
+      }
+    } else if (e.key === 'Escape') {
+      window.clearGenomeFilter?.();
+    }
+  });
+}
+
 initHeroBar();
-initTheme();
+const toggleTheme = initTheme();
 initScrollSpy();
+initKeyboard(toggleTheme);
 initKaryotype();
 initAtlas();
 initTimeline();

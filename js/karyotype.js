@@ -1,4 +1,4 @@
-import { CHROMOSOMES, PARENTAL_INHERITANCE, POPULATION_COLORS } from '../data/genome-data.js?v=5';
+import { CHROMOSOMES, PARENTAL_INHERITANCE, POPULATION_COLORS, TRAIT_LOCI } from '../data/genome-data.js?v=6';
 
 export function initKaryotype() {
   const parentalEl = document.getElementById('parental-inheritance');
@@ -7,9 +7,10 @@ export function initKaryotype() {
   const inspectorEl = document.getElementById('segment-inspector');
   const btnLinear = document.getElementById('btn-linear');
   const btnCircos = document.getElementById('btn-circos');
+  const btnLoci = document.getElementById('btn-loci');
   const strandSelect = document.getElementById('strand-select');
 
-  // Render Parental Inheritance Split Header
+  // Parental Inheritance Split Header
   parentalEl.innerHTML = `
     <div class="parental-col">
       <div class="parental-head mono">
@@ -40,12 +41,21 @@ export function initKaryotype() {
   let mode = 'linear';
   let strandFilter = 'all';
   let activePop = null;
+  let showLoci = true;
 
   const presentPops = new Set();
   CHROMOSOMES.forEach(c => {
     c.maternal.forEach(s => presentPops.add(s.pop));
     c.paternal.forEach(s => presentPops.add(s.pop));
   });
+
+  function updateLegendChips() {
+    legendEl.querySelectorAll('.chip').forEach(b => {
+      const isTarget = b.dataset.pop === activePop;
+      b.classList.toggle('active', Boolean(activePop && isTarget));
+      b.classList.toggle('dimmed', Boolean(activePop && !isTarget));
+    });
+  }
 
   legendEl.innerHTML = '';
   Array.from(presentPops).forEach(pop => {
@@ -56,15 +66,16 @@ export function initKaryotype() {
     btn.innerHTML = `<span class="swatch" style="background:${POPULATION_COLORS[pop]}"></span><span>${pop}</span>`;
     btn.addEventListener('click', () => {
       activePop = activePop === pop ? null : pop;
-      legendEl.querySelectorAll('.chip').forEach(b => {
-        const isTarget = b.dataset.pop === activePop;
-        b.classList.toggle('active', Boolean(activePop && isTarget));
-        b.classList.toggle('dimmed', Boolean(activePop && !isTarget));
-      });
+      updateLegendChips();
       render();
     });
     legendEl.appendChild(btn);
   });
+
+  function findAncestryAt(chr, strand, pos) {
+    const seg = chr[strand].find(s => pos >= s.start && pos <= s.end);
+    return seg ? seg.pop : 'Unassigned';
+  }
 
   function inspectSegment(chr, strand, seg) {
     const startMb = (seg.start / 1e6).toFixed(2);
@@ -99,8 +110,33 @@ export function initKaryotype() {
     `;
   }
 
+  function inspectLocus(locus) {
+    const chr = CHROMOSOMES.find(c => c.id === locus.chr);
+    const matPop = chr ? findAncestryAt(chr, 'maternal', locus.pos) : '—';
+    const patPop = chr && chr.paternal.length ? findAncestryAt(chr, 'paternal', locus.pos) : '—';
+    inspectorEl.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
+        <strong class="mono" style="font-size:14px;">${locus.gene}</strong>
+        <span class="badge-tag badge-solid">${locus.band}</span>
+      </div>
+      <div style="font-size:12.5px;font-weight:700;margin-bottom:4px;">${locus.trait}</div>
+      <div style="font-size:12px;color:var(--ink-blue);font-weight:600;margin-bottom:6px;">${locus.result}</div>
+      <p style="font-size:11.5px;color:var(--text-muted);margin:0 0 8px;">${locus.note}</p>
+      <div class="inspector-kv-grid">
+        <div class="kv-box">
+          <div class="kv-k">Maternal Locus</div>
+          <div class="kv-v" style="display:flex;align-items:center;gap:5px;"><span class="swatch" style="width:8px;height:8px;background:${POPULATION_COLORS[matPop] || '#666'}"></span>${matPop}</div>
+        </div>
+        <div class="kv-box">
+          <div class="kv-k">Paternal Locus</div>
+          <div class="kv-v" style="display:flex;align-items:center;gap:5px;"><span class="swatch" style="width:8px;height:8px;background:${POPULATION_COLORS[patPop] || '#666'}"></span>${patPop}</div>
+        </div>
+      </div>
+    `;
+  }
+
   function renderLinear() {
-    const w = 780, h = 400;
+    const w = 780, h = 408;
     const maxBp = 250000000;
     const leftPad = 46, topPad = 32, maxBarH = 315, colStep = 31.5;
 
@@ -112,7 +148,7 @@ export function initKaryotype() {
       svg += `<text x="${leftPad - 10}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-size="10.5" font-family="var(--font-mono)" fill="var(--text-muted)">${mb}</text>`;
     });
     svg += `<text x="${leftPad - 10}" y="${topPad - 12}" text-anchor="end" font-size="10.5" font-family="var(--font-mono)" fill="var(--text-muted)">MB</text>`;
-    svg += `<text x="${leftPad}" y="${topPad - 12}" font-size="11" font-family="var(--font-mono)" fill="var(--text-muted)">LEFT: MATERNAL (ISLES) · RIGHT: PATERNAL (LEVANT / MED / BALKAN)</text>`;
+    svg += `<text x="${leftPad}" y="${topPad - 12}" font-size="10.5" font-family="var(--font-mono)" fill="var(--text-muted)">LEFT: MATERNAL · RIGHT: PATERNAL · ◆ = MAPPED TRAIT GENE LOCUS (CLICK TO INSPECT)</text>`;
 
     CHROMOSOMES.forEach((chr, idx) => {
       const x = leftPad + 8 + idx * colStep;
@@ -141,6 +177,20 @@ export function initKaryotype() {
 
       const cy = yTop + (chr.centromere / chr.length) * barH;
       svg += `<line x1="${x - 1}" y1="${cy.toFixed(1)}" x2="${x + (chr.paternal.length ? 21 : 10)}" y2="${cy.toFixed(1)}" stroke="var(--surface)" stroke-width="1.5" pointer-events="none" />`;
+
+      // Mapped Trait Gene Loci diamonds
+      if (showLoci) {
+        TRAIT_LOCI.forEach((locus, lIdx) => {
+          if (locus.chr !== chr.id) return;
+          const ly = yTop + (locus.pos / chr.length) * barH;
+          const lx = x + 10;
+          svg += `<g class="node-interactive" data-locus="${lIdx}">`;
+          svg += `<line x1="${x - 2}" y1="${ly.toFixed(1)}" x2="${x + 22}" y2="${ly.toFixed(1)}" stroke="var(--text)" stroke-width="1.2" />`;
+          svg += `<polygon points="${lx},${(ly - 4.5).toFixed(1)} ${(lx + 4.5).toFixed(1)},${ly.toFixed(1)} ${lx},${(ly + 4.5).toFixed(1)} ${(lx - 4.5).toFixed(1)},${ly.toFixed(1)}" fill="var(--surface)" stroke="var(--text)" stroke-width="1.6"><title>${locus.gene} (${locus.band}): ${locus.trait} — ${locus.result}</title></polygon>`;
+          svg += `</g>`;
+        });
+      }
+
       svg += `<text x="${(x + 10).toFixed(1)}" y="${topPad + maxBarH + 18}" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--text-muted)">${chr.id}</text>`;
     });
 
@@ -216,6 +266,15 @@ export function initKaryotype() {
       el.addEventListener('mouseenter', handler);
       el.addEventListener('click', handler);
     });
+
+    canvasEl.querySelectorAll('[data-locus]').forEach(el => {
+      const handler = e => {
+        e.stopPropagation();
+        inspectLocus(TRAIT_LOCI[+el.dataset.locus]);
+      };
+      el.addEventListener('mouseenter', handler);
+      el.addEventListener('click', handler);
+    });
   }
 
   btnLinear.addEventListener('click', () => {
@@ -232,11 +291,49 @@ export function initKaryotype() {
     render();
   });
 
+  btnLoci.addEventListener('click', () => {
+    showLoci = !showLoci;
+    btnLoci.textContent = showLoci ? 'TRAIT LOCI: ON' : 'TRAIT LOCI: OFF';
+    btnLoci.classList.toggle('active-btn', showLoci);
+    render();
+  });
+
   strandSelect.addEventListener('change', e => {
     strandFilter = e.target.value;
     render();
   });
 
+  // Cross-chapter helper: jump to Karyotype and highlight a population
+  window.focusAncestryOnGenome = popName => {
+    if (!presentPops.has(popName)) return;
+    activePop = popName;
+    mode = 'linear';
+    btnLinear.classList.add('active');
+    btnCircos.classList.remove('active');
+    updateLegendChips();
+    render();
+    // Inspect largest segment of that population
+    let best = null;
+    CHROMOSOMES.forEach(chr => {
+      ['maternal', 'paternal'].forEach(st => {
+        chr[st].forEach(seg => {
+          if (seg.pop === popName && (!best || (seg.end - seg.start) > (best.seg.end - best.seg.start))) {
+            best = { chr, st, seg };
+          }
+        });
+      });
+    });
+    if (best) inspectSegment(best.chr, best.st, best.seg);
+    document.getElementById('genome')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  window.clearGenomeFilter = () => {
+    activePop = null;
+    updateLegendChips();
+    render();
+  };
+
   render();
-  inspectSegment(CHROMOSOMES[9], 'paternal', CHROMOSOMES[9].paternal[0]);
+  // Seed inspector with ACTN3 power athlete locus so user immediately sees trait-to-chromosome linking
+  inspectLocus(TRAIT_LOCI.find(l => l.gene === 'ACTN3') || TRAIT_LOCI[0]);
 }
