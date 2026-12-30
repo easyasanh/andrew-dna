@@ -542,7 +542,7 @@ export const LEEDS_CLUSTERS = [
   {
     code: 'CLUSTER C1', side: 'Paternal · Fredy Hariz (Hreiz)', confidence: 93, color: '#d92d20',
     origin: 'Al-Barbara (Baalbek, Beqaa) · Arsoun / Salima (Mount Lebanon) · Beirut',
-    ancestors: 'Hreiz / Hariz (حريز) Lebanese Christian line · Y-DNA J-L26',
+    ancestors: 'Toufic Hariz (Sr.) → Fredy Hariz → Toufic Hariz (Hreiz / حريز · Y-DNA J-L26)',
     matches: 'Carine Wiersma (326 cM, 115.6 cM Chr 9) · Ziad Haddad (0.97%, Baalbek) · RG (0.68%, 4 GP Beirut) · Chloe Waked (56 cM)',
     proof: 'Colloquial حريز (Hreiz/Hraiz) registered in Christian Al-Barbara (Baalbek) & Baabda + Very Close NW Lebanon + J-L26 match.'
   },
@@ -626,7 +626,7 @@ export const FAMILY_TREES = {
 
       { id: 'gg_reid', row: 3, x: 485, y: 178, name: 'James William Reid & Louisa Annie Poole', rel: '1901–61 · 1897–72', branch: 'maternal', up: 3, down: 0, named: true, deceased: true, note: 'CONFIRMED: James William Reid (b. Dec 1901 Shoreditch 1c/61, d. Jun 1961 Bethnal Green) × Louisa Annie Poole (b. 14 Aug 1897 Hackney 1b/496, d. Dec 1972 Braintree 4a/1123). Married Mar 1920 Shoreditch (1c/178).' },
       { id: 'gg_mccabe', row: 3, x: 935, y: 178, name: 'McCabe Great-GP', rel: 'Cavan / Monaghan', branch: 'maternal', up: 3, down: 0, named: false, note: 'Parents of Thomas McCabe · Shared ancestor of William Duggan & McGinn cluster' },
-      { id: 'gg_hariz_a', row: 3, x: 1380, y: 178, name: 'Hreiz / Hariz Great-GP', rel: 'Al-Barbara · Baabda', branch: 'paternal', up: 3, down: 0, named: false, note: 'Lebanese Christian حريز (Hreiz/Hariz) line: Al-Barbara (Baalbek), Arsoun/Salima (Baabda) & Beirut' },
+      { id: 'gg_hariz_a', row: 3, x: 1380, y: 178, name: 'Toufic Hariz (Sr.)', rel: 'Hreiz · Paternal Great-GF', branch: 'paternal', up: 3, down: 0, named: true, deceased: true, note: 'CONFIRMED: Father of Fredy Hariz (grandfather & namesake of Toufic Hariz) · Lebanese Christian Hreiz/Hariz (حريز) line · Shared ancestor of Carine Wiersma (326 cM)' },
       { id: 'gg_pgm_a', row: 3, x: 1620, y: 178, name: 'Daimsis Great-GP', rel: 'Lesbos · Mersin · Syria', branch: 'paternal', up: 3, down: 0, named: false, note: 'Greek Orthodox (Lesbos / Mersin, Cilicia) & Syrian Antiochian Orthodox → Beirut (~1921–22)' },
       { id: 'h2gu_hariz', row: 3, x: 1855, y: 178, name: 'Beirut / Beqaa Branch', rel: '2nd Great-Uncle', branch: 'paternal', up: 4, down: 1, named: false, note: 'Connects RG, Ziad Haddad & Chloe Waked (56 cM)' },
 
