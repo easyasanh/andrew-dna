@@ -1,4 +1,4 @@
-import { ARCHIVAL_RECORDS, CONFESSIONAL_BREAKDOWN, FAMILY_TREES, LEEDS_CLUSTERS } from '../data/genome-data.js?v=16';
+import { ARCHIVAL_RECORDS, CONFESSIONAL_BREAKDOWN, FAMILY_TREES, LEEDS_CLUSTERS } from '../data/genome-data.js?v=17';
 
 export function initPedigree() {
   const viewportEl = document.getElementById('pedigree-viewport');
@@ -90,11 +90,35 @@ export function initPedigree() {
   function renderInspector(node) {
     const color = branchColor(node.branch);
     const stepsText = node.id === 'you' ? 'ANCHOR (0 STEPS)' : `${node.up} UP · ${node.down} DOWN`;
-    const relatedRecords = ARCHIVAL_RECORDS.filter(r => r.nodeId === node.id);
+    const relatedRecords = ARCHIVAL_RECORDS.filter(r => r.nodeId === node.id || (r.alsoNodes && r.alsoNodes.includes(node.id)));
+    const topRecordLinks = [];
+    const seenUrls = new Set();
+    if (node.url) {
+      seenUrls.add(node.url);
+      topRecordLinks.push(`<a class="profile-link" href="${node.url}" target="_blank" rel="noopener noreferrer">23ANDME PROFILE ↗</a>`);
+    }
+    relatedRecords.forEach(r => {
+      if (r.url && !seenUrls.has(r.url) && topRecordLinks.length < 4) {
+        seenUrls.add(r.url);
+        topRecordLinks.push(`<a class="profile-link" href="${r.url}" target="_blank" rel="noopener noreferrer">${r.urlLabel || 'VIEW RECORD ↗'}</a>`);
+      }
+      if (r.altUrl && !seenUrls.has(r.altUrl) && topRecordLinks.length < 4) {
+        seenUrls.add(r.altUrl);
+        topRecordLinks.push(`<a class="profile-link" href="${r.altUrl}" target="_blank" rel="noopener noreferrer">${r.altLabel || 'ALT SOURCE ↗'}</a>`);
+      }
+    });
+
     const recHtml = relatedRecords.length
       ? `<div class="dossier-records">
-          <div class="kicker mono" style="margin:0 0 6px;">LINKED CIVIL REGISTRATION RECORDS (${relatedRecords.length})</div>
-          ${relatedRecords.map(r => `<div class="dossier-rec-row"><span class="badge-tag ${r.conf >= 95 ? 'badge-solid' : ''}">${r.conf}%</span> <strong>${r.event}</strong> · <span class="mono">${r.date}</span> · ${r.names} · ${r.district} <span class="mono muted">(${r.ref})</span></div>`).join('')}
+          <div class="kicker mono" style="margin:0 0 6px;">LINKED CIVIL &amp; ARCHIVAL RECORDS (${relatedRecords.length})</div>
+          ${relatedRecords.map(r => `
+            <div class="dossier-rec-row">
+              <span class="badge-tag ${r.conf >= 95 ? 'badge-solid' : ''}">${r.conf}%</span>
+              <strong>${r.event}</strong> · <span class="mono">${r.date}</span> · ${r.names} · ${r.district} <span class="mono muted">(${r.ref})</span>
+              ${r.url ? `<a class="profile-link rec-link" href="${r.url}" target="_blank" rel="noopener noreferrer">${r.urlLabel || 'OPEN ↗'}</a>` : ''}
+              ${r.altUrl ? `<a class="profile-link rec-link" href="${r.altUrl}" target="_blank" rel="noopener noreferrer">${r.altLabel || 'ORDER / ALT ↗'}</a>` : ''}
+            </div>
+          `).join('')}
         </div>`
       : '';
 
@@ -109,7 +133,7 @@ export function initPedigree() {
             <span class="badge-tag">${node.branch}</span>
           </div>
           <div class="pedigree-inspector-meta">
-            ${node.url ? `<a class="profile-link" href="${node.url}" target="_blank" rel="noopener noreferrer">23ANDME PROFILE ↗</a>` : ''}
+            ${topRecordLinks.join('')}
           </div>
         </div>
         <div style="font-size:12.5px;line-height:1.5;color:var(--text);">${node.note}</div>
@@ -267,7 +291,7 @@ export function initPedigree() {
     `).join('');
   }
 
-  // Render TABLE 06C: Clickable Primary Civil Registration Ledger
+  // Render TABLE 06D: Clickable Primary Civil Registration Ledger with Direct External Links
   const ledgerEl = document.getElementById('archival-ledger');
   if (ledgerEl) {
     ledgerEl.innerHTML = `
@@ -281,11 +305,12 @@ export function initPedigree() {
             <th>District</th>
             <th>Ref</th>
             <th>Conf.</th>
+            <th>Source Links</th>
           </tr>
         </thead>
         <tbody>
           ${ARCHIVAL_RECORDS.map(r => `
-            <tr data-jump-node="${r.nodeId}" style="cursor:pointer;" title="Click to highlight ${r.names} on the pedigree above">
+            <tr data-jump-node="${r.nodeId}" style="cursor:pointer;" title="Click row to highlight on pedigree; click link buttons to open original source">
               <td class="mono muted">${r.source}</td>
               <td>${r.event}</td>
               <td class="mono">${r.date}</td>
@@ -293,11 +318,19 @@ export function initPedigree() {
               <td>${r.district}</td>
               <td class="mono muted">${r.ref}</td>
               <td><span class="badge-tag ${r.conf >= 95 ? 'badge-solid' : (r.conf >= 80 ? 'badge-green' : '')}">${r.conf}%</span></td>
+              <td style="white-space:nowrap;">
+                ${r.url ? `<a class="profile-link rec-link js-ext-rec" href="${r.url}" target="_blank" rel="noopener noreferrer">${r.urlLabel || 'VIEW ↗'}</a>` : ''}
+                ${r.altUrl ? `<a class="profile-link rec-link js-ext-rec" href="${r.altUrl}" target="_blank" rel="noopener noreferrer">${r.altLabel || 'ALT ↗'}</a>` : ''}
+              </td>
             </tr>
           `).join('')}
         </tbody>
       </table>
     `;
+
+    ledgerEl.querySelectorAll('.js-ext-rec').forEach(link => {
+      link.addEventListener('click', e => e.stopPropagation());
+    });
 
     ledgerEl.querySelectorAll('[data-jump-node]').forEach(row => {
       row.addEventListener('click', () => {
