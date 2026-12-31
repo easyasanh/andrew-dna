@@ -1,4 +1,4 @@
-import { HISTORICAL_MATCHES } from '../data/genome-data.js?v=20';
+import { HISTORICAL_MATCHES } from '../data/genome-data.js?v=21';
 import { ANCIENT_MAP } from '../data/inset-maps.js?v=6';
 
 export function initHistorical() {
