@@ -2,17 +2,18 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
+  <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, nocache" />
   <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
   <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet" />
   <title>SPECIMEN AH-23 — Andrew Hariz Genomic Archive</title>
-  <meta name="description" content="Swiss archival visualization of Andrew Hariz's 23andMe genome, sub-regional ancestry, timeline, historical matches, traits, and 5-generation DNA pedigree." />
+  <meta name="description" content="Swiss archival visualization of Andrew Hariz's 23andMe genome, sub-regional ancestry, timeline, historical matches, traits, and family history and research register." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=22" />
+  <link rel="stylesheet" href="styles.css?v=28" />
 </head>
 <body>
   <!-- Masthead -->
@@ -29,7 +30,11 @@
         <a href="#historical" class="nav-link">04 HISTORICAL</a>
         <a href="#traits" class="nav-link">05 TRAITS</a>
         <a href="#pedigree" class="nav-link">06 PEDIGREE</a>
+        <a href="#research" class="nav-link">07 RESEARCH</a>
       </nav>
+      <select class="select-input mono" id="chapter-menu" aria-label="Jump to chapter">
+        <option value="top">INDEX</option><option value="genome">01 Genome</option><option value="atlas">02 Atlas</option><option value="timeline">03 Timeline</option><option value="historical">04 Historical</option><option value="traits">05 Traits</option><option value="pedigree">06 Pedigree</option><option value="research">07 Research</option>
+      </select>
       <button id="theme-toggle" class="icon-btn mono" type="button" aria-label="Toggle inverted theme">
         INVERT
       </button>
@@ -44,6 +49,7 @@
     <a href="#historical" data-rail="historical">04</a>
     <a href="#traits" data-rail="traits">05</a>
     <a href="#pedigree" data-rail="pedigree">06</a>
+    <a href="#research" data-rail="research">07</a>
   </aside>
 
   <main id="top">
@@ -51,10 +57,10 @@
     <section class="hero container">
       <div class="hero-grid">
         <div class="hero-main">
-          <div class="kicker mono">23ANDME GENOMIC ARCHIVE · UPDATED 2025-09-18 · 100.0% ASSIGNED</div>
+          <div class="kicker mono">23ANDME REPORT · 18 SEP 2025<br>FAMILY ARCHIVE · <span id="reviewed"></span></div>
           <h1 class="hero-title">TWO STRANDS,<br />TWO WORLDS.</h1>
           <p class="hero-lead">
-            Diploid genomic record across 23 chromosome pairs, 7 Levantine genetic groups, 45 sub-national regions, 21 historical DNA matches (1527 BCE–1504 CE), 45 biological traits, and 5 generations of reconstructed pedigree.
+            Diploid genomic record across 23 chromosome pairs, 7 Levantine genetic groups, 45 sub-national regions, 21 historical DNA matches (1527 BCE–1504 CE), 45 biological traits, and a family archive reaching into the 18th century.
           </p>
         </div>
 
@@ -106,7 +112,7 @@
           <div class="kicker mono">FIG. 01 · DIPLOID CHROMOSOME PAINTING &amp; PARENTAL PHASING</div>
           <h2 class="chapter-title">23-Pair Chromosomal Mosaic</h2>
           <p class="chapter-desc">
-            Every autosome pairs a maternal British &amp; Irish chromatid (51.4% total, confirmed by 100% English chrX) with a paternal Eastern Mediterranean &amp; Levantine chromatid (48.6% total).
+            The maternal side accounts for 51.4% of the chromosome painting. A further 0.3% English on the paternal side brings the overall British and Irish estimate to 51.7%.
           </p>
         </div>
         <div class="controls-row">
@@ -375,51 +381,34 @@
       <div class="container">
         <div class="chapter-header">
           <div>
-            <div class="kicker mono">PLATE 06 · 11-GENERATION DNA &amp; ARCHIVAL CONSTELLATION (1702–2025)</div>
+            <div class="kicker mono">PLATE 06 · FAMILY ARCHIVE</div>
             <h2 class="chapter-title">Living Pedigree &amp; Ancestor Archive</h2>
-            <p class="chapter-desc">
-              Maternal (McCabe / Reid / Poole / Black — traced to 1702) and paternal (Hreiz / Arbid / Fakhry / Ballan / Daimsis / Kyriakos) lineages across 68 clickable nodes and 9 archival portraits. Tap <strong>MULTI</strong> or <kbd>Shift</kbd>+click to highlight multiple branches together.
-            </p>
+            <p class="chapter-desc">Explore <span id="profile-total"></span> profiles and family groups. Select a name to follow its path, then open the linked records below. Dashed lines mark proposed links or group associations.</p>
           </div>
-          <div class="controls-row">
-            <div class="segmented" role="group" aria-label="Tree version">
-              <button id="tree-v2025" class="seg-btn active" type="button">2025 MASTER (68)</button>
-              <button id="tree-v2023" class="seg-btn" type="button">2023 SNAPSHOT (32)</button>
-            </div>
-            <div class="segmented" role="group" aria-label="Multi-select controls">
-              <button id="tree-multi-toggle" class="seg-btn" type="button" title="Select multiple nodes or branches simultaneously">MULTI</button>
-              <button id="tree-clear-sel" class="seg-btn" type="button" title="Clear selection back to Andrew Hariz">CLEAR</button>
-            </div>
-            <div class="segmented" role="group" aria-label="Zoom controls">
-              <button id="tree-zoom-out" class="seg-btn" type="button">−</button>
-              <button id="tree-zoom-fit" class="seg-btn" type="button">FIT</button>
-              <button id="tree-zoom-in" class="seg-btn" type="button">+</button>
-              <button id="tree-fullscreen" class="seg-btn" type="button" style="color:var(--ink-blue);font-weight:700;">⛶ FULLSCREEN</button>
-            </div>
-          </div>
+          <div class="archive-tools"><a href="#ledger">Record index ↓</a><a href="#network">DNA matches ↓</a><a href="#journeys">Migration map ↓</a></div>
         </div>
       </div>
-
       <div class="pedigree-wide-wrap">
-        <div class="frame-box">
-          <div class="cell-bar mono">
-            <div class="pedigree-legend-inline">
-              <span><span class="swatch" style="background: var(--ink-green)"></span> MATERNAL (MCCABE / REID)</span>
-              <span><span class="swatch" style="background: var(--ink-red)"></span> PATERNAL (HARIZ / DAIMSIS)</span>
-              <span><span class="swatch" style="background: var(--ink-blue)"></span> ACTIVE DNA PATH</span>
-            </div>
-            <span id="pedigree-zoom-readout">100% · DRAG TO PAN</span>
+        <div class="frame-box" id="family-frame">
+          <div class="tree-tools archive-tools">
+            <div class="finder"><input id="person-find" type="search" placeholder="Name, place or year" autocomplete="off" aria-label="Find a profile" aria-controls="found"><div id="found" hidden></div></div>
+            <select id="tree-branch" aria-label="Family branch"><option value="all">Both sides</option><option value="maternal">Maternal</option><option value="paternal">Paternal</option></select>
+            <select id="tree-mode" aria-label="Generations"><option value="close">Close family</option><option value="line">Ancestors</option><option value="all">Full archive</option><option value="old">2023 snapshot</option></select>
+            <button id="tree-multi-toggle" aria-pressed="false">Multi</button><button id="tree-clear-sel">Reset</button>
+            <div class="archive-tools zoom-tools"><button id="tree-zoom-out" aria-label="Zoom out">−</button><button id="tree-zoom-fit">Fit</button><button id="tree-zoom-in" aria-label="Zoom in">+</button><button id="tree-fullscreen">Fullscreen</button></div>
           </div>
-          <div id="pedigree-viewport" class="pedigree-viewport">
-            <div id="pedigree-canvas"></div>
-          </div>
+          <div class="cell-bar mono"><div class="pedigree-legend-inline"><span style="color:var(--ink-green)">● MATERNAL</span><span style="color:var(--ink-red)">● PATERNAL</span><span style="color:var(--ink-blue)">● PATH</span></div><span id="pedigree-zoom-readout"></span></div>
+          <div id="pedigree-viewport" class="pedigree-viewport" tabindex="0" aria-label="Family tree. Drag or press arrow keys to pan."><div id="pedigree-canvas"></div></div>
           <div id="pedigree-inspector" class="pedigree-inspector-bar"></div>
         </div>
-
+        <div class="frame-box family-block"><div class="cell-bar mono">FIG. 06A · RELATIONSHIP CALCULATOR</div>
+          <div class="archive-tools"><label>From <select id="rel-a"></select></label><label>To <select id="rel-b"></select></label><button id="swap">Swap</button><button id="show-path">Show path</button></div>
+          <div id="kinship" aria-live="polite"></div>
+        </div>
         <!-- Leeds Method & Archival Confidence Diagram -->
         <div class="frame-box" style="margin-top: 16px;">
           <div class="cell-bar mono">
-            <span>FIG. 06B · LEEDS METHOD CLUSTERS &amp; ARCHIVAL CONFIDENCE SYNTHESIS</span>
+            <span>FIG. 06B · LEEDS CLUSTERS &amp; FAMILY LINES</span>
             <span>DNA RELATIVES + GRO ENGLAND + IRISHGENEALOGY + LEBANON / MERSIN ARCHIVES</span>
           </div>
           <div id="leeds-diagram" class="leeds-grid"></div>
@@ -431,6 +420,7 @@
             <span>FIG. 06C · CONFESSIONAL, REGIONAL &amp; SURNAME TAXONOMY</span>
             <span>MARONITE · MELKITE GREEK CATHOLIC · GREEK ORTHODOX · IRISH RC · ANGLICAN</span>
           </div>
+          <p class="pad muted">These are historical community associations drawn from surnames, parishes and regional records. DNA cannot establish an individual’s faith.</p>
           <div id="confessional-taxonomy" class="leeds-grid"></div>
         </div>
 
@@ -438,7 +428,7 @@
         <div class="frame-box" style="margin-top: 16px;">
           <div class="cell-bar mono">
             <span>FIG. 06D · ARCHIVAL ANCESTOR PORTRAIT SPECIMENS (1804–2014)</span>
-            <span>9 DISTINCT PORTRAITS · CLICK TO TRACE ON PEDIGREE</span>
+            <span><span id="portrait-total"></span> PORTRAITS · CLICK TO TRACE ON PEDIGREE</span>
           </div>
           <div id="portrait-gallery" class="portrait-grid"></div>
         </div>
@@ -446,22 +436,30 @@
         <!-- Confirmed Archival Civil Registration Ledger -->
         <div class="frame-box" style="margin-top: 16px;">
           <div class="cell-bar mono">
-            <span>TABLE 06E · PRIMARY CIVIL &amp; ARCHIVAL LEDGER (GRO · IRISHGENEALOGY · LEBANESE NOFOUS · MYHERITAGE · HCGM · OPC)</span>
-            <span>35 ARCHIVAL RECORDS · DIRECT SOURCE LINKS</span>
+            <span>TABLE 06E · CIVIL INDEXES, RECORDS &amp; FAMILY NOTES (GRO · IRISHGENEALOGY · LEBANESE NOFOUS · MYHERITAGE · HCGM · OPC)</span>
+            <span><span id="record-total"></span> · SOURCES AND SEARCHES</span>
           </div>
+          <div id="ledger" class="archive-tools"><input type="search" id="ledger-search" placeholder="Search records or references" aria-label="Search records"><select id="ledger-kind" aria-label="Source type"><option value="">All sources</option></select><select id="ledger-sort" aria-label="Sort records"><option value="date">Earliest first</option><option value="recent">Latest first</option><option value="name">Name A–Z</option><option value="conf">Confidence</option></select></div>
           <div id="archival-ledger" class="swiss-table-wrap"></div>
         </div>
       </div>
+    </section>
+    <section class="chapter container" id="research">
+      <div class="chapter-header"><div><div class="kicker mono">PLATE 07 · RESEARCH REGISTER</div><h2 class="chapter-title">Open Questions &amp; Evidence</h2>
+      <p class="chapter-desc">The percentages are assessments in the family archive. They apply to the cited claim. A match or a shared surname alone cannot identify a parent.</p></div></div>
+      <div id="register" class="frame-box"></div>
+      <div id="journeys" class="frame-box family-block"></div>
+      <div id="network" class="frame-box family-block"></div>
     </section>
   </main>
 
   <footer class="site-footer container">
     <div class="footer-inner mono">
       <span>SPECIMEN AH-23 · ANDREW HARIZ · andrew.hariz.co.uk</span>
-      <span>KEYS: [1–6] CHAPTERS · [I] INVERT · [/] SEARCH TRAITS · [CMD+P] PRINT MONOGRAPH</span>
+      <span>KEYS: [1–7] CHAPTERS · [I] INVERT · [/] SEARCH TRAITS · [CMD+P] PRINT MONOGRAPH</span>
     </div>
   </footer>
 
-  <script type="module" src="js/main.js?v=27"></script>
+  <script type="module" src="js/main.js?v=28"></script>
 </body>
 </html>

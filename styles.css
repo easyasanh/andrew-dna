@@ -1039,3 +1039,159 @@ body.has-fullscreen-overlay {
   .frame-box, .hero-grid, .specimen-strip { break-inside: avoid; border-color: #000 !important; }
   .pedigree-viewport { height: 420px !important; }
 }
+
+/* Family archive */
+#chapter-menu {display:none}
+:where(section,details,#ledger,#family-frame,.family-block){scroll-margin-top:66px}
+.frame-box,.viz-main,.inspector-col,.deep-grid>*,.synthesis-grid>*,.parental-grid>*,.study>*,.hero-main,.metric-cell,.dossier,.leeds-card {min-width:0}
+.family-block {margin-top:20px}
+.archive-tools, .profile-title {display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.archive-tools {padding:12px 14px;font:500 12px var(--font-mono)}
+.archive-tools .archive-tools,.chapter-header .archive-tools{padding:0}
+.archive-tools :is(select,button,input:not([type=range],[type=checkbox])),#chapter-menu {max-width:100%;min-width:0;color:var(--text);font:inherit;background:var(--surface);border:1px solid var(--rule);padding:8px 10px;min-height:36px;border-radius:0}
+.archive-tools button,.archive-tools select,.study-list button,summary{cursor:pointer}
+.archive-tools button:is(:hover,[aria-pressed=true]),.study-list button[aria-pressed=true],#found button:hover{color:var(--invert-fg);background:var(--invert-bg)}
+.archive-tools label{display:flex;align-items:center;gap:6px;min-width:0}
+.archive-tools :is(#rel-a,#rel-b){width:280px}
+.archive-tools a,.text-link,.dossier a:not(.profile-link),#research a:not(.profile-link){color:var(--ink-blue)}
+.text-link{background:none;font:inherit;cursor:pointer;padding:0;border:0;text-align:left;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--rule-soft)}
+.text-link:hover {text-decoration-color:currentColor}
+.tree-tools{position:relative;background:var(--surface);border-bottom:1px solid var(--rule)}
+.finder{position:relative;flex:1 1 210px}
+#found{position:absolute;top:100%;left:0;z-index:4;background:var(--surface);border:1px solid var(--rule);width:min(440px,80vw);overflow:auto;max-height:38vh}
+#found button,.study-list button{display:block;text-align:left;width:100%;border:none;border-bottom:1px solid var(--rule-soft);padding:10px;color:var(--text);background:var(--surface);font:600 13px var(--font-sans)}
+#found small,.study-list small{display:block;font:11px var(--font-mono);margin-top:3px}
+#person-find{width:100%}
+#family-frame.is-map-fullscreen{overflow:hidden}
+#family-frame.is-map-fullscreen .pedigree-viewport{min-height:0;flex:1 1 auto}
+#family-frame.is-map-fullscreen .tree-tools{flex-shrink:0}
+#family-frame.is-map-fullscreen .pedigree-inspector-bar{max-height:31dvh;flex:0 1 auto}
+#tree-fullscreen{color:var(--ink-blue)}
+#tree-fullscreen:hover {color:var(--invert-fg)}
+.is-map-fullscreen #tree-fullscreen{color:var(--invert-fg);background:var(--invert-bg)}
+.pedigree-viewport{height:clamp(370px,50vh,510px);background-image:radial-gradient(var(--rule-soft) .65px,transparent .85px);background-size:16px 16px}
+[data-node]:focus-visible rect:first-child{stroke-width:4;stroke:var(--ink-blue)}
+.dossier{width:100%;overflow-wrap:anywhere}
+.dossier .actions{float:right;padding:0 0 8px 10px}
+.dossier p,.leeds-card p,.case-grid p,#research p,#kinship p{margin:5px 0}
+.dossier .kicker {margin:6px 0 2px}
+.profile-title{margin-bottom:6px}
+.profile-title h3,#research h3{font-size:19px;line-height:1.25;margin:0 0 4px}
+.dossier-rec-row{padding:8px 0;border-top:1px solid var(--rule-soft);clear:both}
+.review{padding:8px 12px;border-left:3px solid var(--ink-ochre);background:var(--surface);margin:7px 0}
+#kinship,.pad{padding:16px}
+#kinship{padding-top:0}
+#archival-ledger tr[data-jump-node]{cursor:pointer}
+#archival-ledger tr[data-jump-node]:hover{background:var(--surface-alt)}
+#archival-ledger .swiss-table{min-width:950px}
+#archival-ledger .swiss-table td:nth-child(3){width:34%}
+#ledger-search{flex:1 1 225px}
+.portrait-card{border-top:none;border-left:none;text-align:left;font:inherit;color:var(--text)}
+#research{font-size:13px}
+#research details{border-top:1px solid var(--rule-soft)}
+#research summary{display:flex;align-items:center;gap:14px;padding:14px 18px;list-style:none;font-size:15px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+#research summary .badge-tag{margin-left:auto}
+#research summary:after{content:'+';color:var(--ink-blue);font:18px var(--font-mono)}
+#research details[open] summary:after{content:'−'}
+#research details[open] summary{background:var(--surface-alt)}
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:16px 20px}
+.case-grid section{border-top:2px solid var(--ink-green);padding-top:8px}
+.case-grid section:nth-child(2){border-color:var(--ink-ochre)}
+.case-grid section:last-child{border-color:var(--ink-blue)}
+.case-tail{padding:0 20px 16px}
+.case-tail>div{margin-top:10px;font-size:12px;color:var(--text-muted)}
+#year{accent-color:var(--ink-blue);flex:1 1 140px}
+.study{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(285px,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.study>div+div{border-left:1px solid var(--rule)}
+.study-list{overflow:auto;max-height:245px;border-top:1px solid var(--rule)}
+.study-list button:hover:not([aria-pressed=true]){background:var(--surface-alt)}
+.range-row,.bar-row{display:flex;align-items:center;gap:14px;justify-content:space-between;border-top:1px solid var(--rule-soft);padding:7px 0}
+.range-row .mono,.bar-row .mono{font-size:11px;white-space:nowrap}
+.bar-row>:first-child{width:230px}
+.bar-row .mono{width:100px;text-align:right}
+.track{position:relative;height:9px;flex:1;background:var(--surface-alt)}
+.track>div{height:100%}
+.track i{position:absolute;top:-4px;bottom:-4px;border-left:3px solid var(--ink-red)}
+#paper-profile{display:none}
+@media(max-width:1100px){
+.site-nav{display:none}
+#chapter-menu{display:block;font:11px var(--font-mono);margin-left:auto}
+}
+@media(max-width:800px){
+.study,.case-grid{grid-template-columns:minmax(0,1fr)}
+.study>div+div{border-left:none;border-top:1px solid var(--rule)}
+.case-grid{gap:8px}
+#web-map{overflow-x:auto}
+#web-map svg{min-width:565px}
+#research summary{gap:7px;padding:12px;font-size:13px}
+#research summary .badge-tag{white-space:normal;font-size:9px;max-width:100px}
+.dossier .actions{float:none;padding:0 0 10px}
+.archive-tools label{max-width:100%}
+.bar-row>:first-child{width:34%}
+.bar-row .mono{width:82px}
+.bar-row{gap:7px;font-size:11px}
+}
+@media(max-width:640px){
+.brand-code{display:none}
+.header-inner{gap:5px}
+.brand-name{font-size:11px}
+#chapter-menu{max-width:115px;padding:6px}
+.container,.pedigree-wide-wrap{padding-left:12px;padding-right:12px}
+.hero{padding-top:20px}
+.hero-main,.metric-cell{padding:16px 12px}
+.hero-title{font-size:clamp(1.8rem,9.5vw,2.4rem)}
+.metric-val{font-size:22px}
+.viz-main,.deep-cell,.parental-col{padding:10px}
+.viz-split,.synthesis-grid,.deep-grid,.parental-grid,.hero-grid,.inset-maps-grid,.atlas-grid,.breakdown-grid{grid-template-columns:minmax(0,1fr)}
+.controls-row,.segmented,.select-input,.chapter-header>*{max-width:100%}
+.seg-btn{padding:8px}
+#family-frame .cell-bar{font-size:9px;gap:4px;padding:5px 8px}
+.pedigree-legend-inline{gap:9px}
+.finder{flex-basis:100%}
+.archive-tools{padding:8px;gap:5px;font-size:11px}
+.archive-tools :is(select,button){padding:6px;min-height:34px}
+.archive-tools .zoom-tools{width:100%}
+.zoom-tools button{flex:auto}
+.archive-tools input[type=search]{font-size:16px}
+#tree-branch,#tree-mode{flex:1;padding:5px;max-width:calc(50% - 4px)}
+#tree-multi-toggle,#tree-clear-sel{flex:1}
+#tree-branch,#tree-mode {flex-basis:38%}
+.pedigree-viewport{height:350px}
+.dossier .actions button{font-size:10px}
+#ledger-sort,#ledger-kind{flex:1}
+#ledger-search{flex-basis:100%}
+.portrait-grid{grid-template-columns:1fr}
+#journey-map text{font-size:25px!important}
+}
+@media(max-height:520px){
+#family-frame.is-map-fullscreen .pedigree-inspector-bar,#family-frame.is-map-fullscreen .cell-bar{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print {
+body:has(#paper-profile)>:not(#paper-profile){display:none!important}
+#paper-profile{display:block;color:#111;background:white}
+#paper-profile .profile-link{display:inline!important;color:#111;border:none}
+#paper-profile a.profile-link[href]:not([href*="23andme"]):after{content:" (" attr(href) ")";overflow-wrap:anywhere}
+#paper-profile .dossier-rec-row{break-inside:avoid}
+#paper-profile .text-link,#paper-profile .kicker{color:#111}
+.archive-tools,#chapter-menu{display:none}
+}
+
+#register{scroll-margin-top:66px}
+#tree-multi-toggle,#tree-clear-sel{min-width:max-content;flex:0 0 auto}
+@media(max-width:640px){
+.tree-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto}
+.tree-tools .finder,.tree-tools .zoom-tools{grid-column:1/-1}
+.tree-tools #tree-branch,.tree-tools #tree-mode{width:100%;max-width:100%;padding:3px}
+#tree-multi-toggle,#tree-clear-sel{padding:4px 6px}
+.tree-tools{gap:4px}
+.dossier .actions button{padding:5px}
+#web-map svg{min-width:475px}
+#family-frame .pedigree-viewport{height:365px}
+#family-frame.is-map-fullscreen .pedigree-viewport{height:auto}
+}
+@media(max-width:369px){
+.tree-tools {grid-template-columns:repeat(2,minmax(0,1fr))}
+.tree-tools #tree-multi-toggle,.tree-tools #tree-clear-sel{min-height:28px}
+}

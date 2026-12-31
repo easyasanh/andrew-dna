@@ -1,519 +1,564 @@
-import { ARCHIVAL_PORTRAITS, ARCHIVAL_RECORDS, CONFESSIONAL_BREAKDOWN, FAMILY_TREES, LEEDS_CLUSTERS } from '../data/genome-data.js?v=27';
+import {
+  people,
+  parents,
+  records,
+  portraits,
+  clusters,
+  traditions,
+  matches,
+  snapshot,
+  reviewed,
+} from '../data/archive.js?v=28';
+import { questions } from '../data/research.js?v=28';
+import { ids, name, forPerson, relationship, trace, conflicts, edges } from './family.js?v=28';
+import { initResearch } from './research.js?v=28';
+
+const $ = (id) => document.getElementById(id);
+const simplify = (s) =>
+  s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+const match = (s, q) =>
+  simplify(q)
+    .trim()
+    .split(/\s+/)
+    .every((w) => simplify(s).includes(w));
+const jump = (id) => `<button class="text-link" data-go="${id}">${name(id)}</button>`;
+const goList = (keys) => keys.map(jump).join(' · ');
+const sourceLink = (url, label) =>
+  url ? `<a class="profile-link rec-link" target="_blank" rel="noreferrer" href="${url}">${label}</a>` : '';
+const sources = (r) => sourceLink(r.url, r.urlLabel) + sourceLink(r.altUrl, r.altLabel);
+const confidence = (r) => (r.conf == null ? 'Under review' : r.conf + '%');
+const ink = (b) => 'var(--ink-' + (b === 'maternal' ? 'green' : b === 'paternal' ? 'red' : 'blue') + ')';
+const options = ids
+  .slice()
+  .sort((a, b) => name(a).localeCompare(name(b)))
+  .map((id) => `<option value="${id}">${name(id)} · ${people[id].rel}</option>`)
+  .join('');
+const old = Object.fromEntries(snapshot.nodes.map((n) => [n.id, n]));
+const oldEdges = snapshot.edges.map(([a, b]) => [a, b, 'historical']);
+const ancestors = new Set(['you']);
+for (const id of ancestors) for (const parent of parents[id] || []) ancestors.add(parent);
 
 export function initPedigree() {
-  const viewportEl = document.getElementById('pedigree-viewport');
-  const canvasEl = document.getElementById('pedigree-canvas');
-  const inspectorEl = document.getElementById('pedigree-inspector');
-  const zoomReadout = document.getElementById('pedigree-zoom-readout');
-  const btn2025 = document.getElementById('tree-v2025');
-  const btn2023 = document.getElementById('tree-v2023');
-  const btnZoomIn = document.getElementById('tree-zoom-in');
-  const btnZoomOut = document.getElementById('tree-zoom-out');
-  const btnZoomFit = document.getElementById('tree-zoom-fit');
-  const btnMulti = document.getElementById('tree-multi-toggle');
-  const btnClearSel = document.getElementById('tree-clear-sel');
+  const view = $('pedigree-viewport'),
+    canvas = $('pedigree-canvas'),
+    inspector = $('pedigree-inspector'),
+    frame = $('family-frame');
+  const branch = $('tree-branch'),
+    mode = $('tree-mode'),
+    search = $('person-find'),
+    found = $('found');
+  let active = 'you',
+    selected = new Set(['you']),
+    multi = false,
+    expanded = new Set(),
+    focusPath = null;
+  let points = {},
+    scale = 1,
+    x = 0,
+    y = 0,
+    width,
+    height;
+  const historical = () => mode.value === 'old';
+  const data = () => (historical() ? old : people);
+  const graph = () => (historical() ? oldEdges : edges);
+  const permitted = (id) =>
+    branch.value === 'all' || ['self', branch.value].includes(data()[id].branch) || id === 'you';
+  const nearby = (id) =>
+    graph()
+      .filter(([a, b]) => a === id || b === id)
+      .map(([a, b]) => (a === id ? b : a))
+      .filter(permitted);
+  $('profile-total').textContent = ids.length;
+  $('portrait-total').textContent = portraits.length;
+  $('reviewed').textContent = new Date(reviewed + 'T00:00Z')
+    .toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+    .toUpperCase();
 
-  let version = '2025';
-  let selectedIds = new Set(['you']);
-  let activeId = 'you';
-  let multiMode = false;
-  let scale = 1, tx = 0, ty = 0;
-  let dragging = false;
-  let dragStart = { x: 0, y: 0, tx: 0, ty: 0 };
-
-  function branchColor(branch) {
-    if (branch === 'maternal') return 'var(--ink-green)';
-    if (branch === 'paternal') return 'var(--ink-red)';
-    return 'var(--ink-blue)';
+  function transform() {
+    $('pedigree-world').setAttribute('transform', `translate(${x} ${y}) scale(${scale})`);
+    $('pedigree-zoom-readout').textContent =
+      `${Object.keys(points).length} SHOWN · ${Math.round(scale * 100)}%`;
   }
-
-  function computePathToSelf(tree, targetId) {
-    if (targetId === 'you') return { nodes: new Set(['you']), edges: new Set() };
-    const adj = {};
-    tree.nodes.forEach(n => { adj[n.id] = []; });
-    tree.edges.forEach(([a, b], idx) => {
-      if (adj[a]) adj[a].push({ to: b, idx });
-      if (adj[b]) adj[b].push({ to: a, idx });
-    });
-
-    const queue = [targetId];
-    const prev = { [targetId]: null };
-    while (queue.length) {
-      const cur = queue.shift();
-      if (cur === 'you') break;
-      for (const next of adj[cur] || []) {
-        if (!(next.to in prev)) {
-          prev[next.to] = { from: cur, edgeIdx: next.idx };
-          queue.push(next.to);
-        }
+  const fitScale = () => Math.min((view.clientWidth - 20) / width, (view.clientHeight - 20) / height, 1.18);
+  function fit() {
+    scale = fitScale();
+    x = (view.clientWidth - width * scale) / 2;
+    y = (view.clientHeight - height * scale) / 2;
+    transform();
+  }
+  function center(id, reset = false) {
+    const p = points[id] || points.you;
+    scale = reset
+      ? Math.min(1.08, view.clientWidth / 251, view.clientHeight / 340)
+      : Math.max(scale, Math.min(1.02, view.clientWidth / 251));
+    x = view.clientWidth / 2 - p.x * scale;
+    y = view.clientHeight * (id === 'you' ? 0.84 : 0.5) - p.y * scale;
+    transform();
+  }
+  function zoom(factor, cx = view.clientWidth / 2, cy = view.clientHeight / 2) {
+    const next = Math.max(Math.min(scale, fitScale()), Math.min(2.8, scale * factor));
+    x = cx - ((cx - x) * next) / scale;
+    y = cy - ((cy - y) * next) / scale;
+    scale = next;
+    transform();
+  }
+  function draw(position = 'center') {
+    const d = data(),
+      g = graph();
+    const paths =
+      focusPath ||
+      [...selected].flatMap((id) => {
+        if (historical()) return [trace(id, 'you', g)];
+        const result = relationship(id, 'you');
+        return result.alternatives || [result.path];
+      });
+    const highlighted = new Set(paths.flat());
+    const showing = new Set(
+      focusPath?.flat() ||
+        Object.keys(d).filter(
+          (id) =>
+            permitted(id) &&
+            (mode.value === 'close'
+              ? ['you', 'mom', 'dad', 'mgf', 'mgm', 'pgf', 'pgm', 'melissa'].includes(id)
+              : mode.value === 'line'
+                ? ancestors.has(id)
+                : true),
+        ),
+    );
+    if (!focusPath) {
+      for (const id of highlighted) if (permitted(id)) showing.add(id);
+      for (const id of expanded) {
+        showing.add(id);
+        for (const next of nearby(id)) showing.add(next);
       }
     }
-
-    const pathNodes = new Set(), pathEdges = new Set();
-    if ('you' in prev) {
-      let cur = 'you';
-      while (cur) {
-        pathNodes.add(cur);
-        const step = prev[cur];
-        if (step) { pathEdges.add(step.edgeIdx); cur = step.from; }
-        else cur = null;
-      }
-    } else pathNodes.add(targetId);
-    return { nodes: pathNodes, edges: pathEdges };
-  }
-
-  function applyTransform() {
-    const g = canvasEl.querySelector('#pedigree-world');
-    if (g) g.setAttribute('transform', `translate(${tx.toFixed(1)}, ${ty.toFixed(1)}) scale(${scale.toFixed(3)})`);
-    zoomReadout.textContent = `${Math.round(scale * 100)}% · DRAG TO PAN`;
-  }
-
-  function fitToViewport() {
-    const tree = FAMILY_TREES[version];
-    const rect = viewportEl.getBoundingClientRect();
-    const vw = Math.max(rect.width, 320);
-    const vh = Math.max(rect.height, 360);
-    const pad = 28;
-    scale = Math.min((vw - pad * 2) / tree.width, (vh - pad * 2) / tree.height, 1.15);
-    tx = (vw - tree.width * scale) / 2;
-    ty = (vh - tree.height * scale) / 2;
-    applyTransform();
-  }
-
-  function zoomBy(factor, cx, cy) {
-    const rect = viewportEl.getBoundingClientRect();
-    const px = cx ?? rect.width / 2, py = cy ?? rect.height / 2;
-    const nextScale = Math.max(0.42, Math.min(2.4, scale * factor));
-    const ratio = nextScale / scale;
-    tx = px - (px - tx) * ratio;
-    ty = py - (py - ty) * ratio;
-    scale = nextScale;
-    applyTransform();
-  }
-
-  function computeUnionPaths(tree, ids) {
-    const unionNodes = new Set();
-    const unionEdges = new Set();
-    ids.forEach(id => {
-      const p = computePathToSelf(tree, id);
-      p.nodes.forEach(n => unionNodes.add(n));
-      p.edges.forEach(e => unionEdges.add(e));
-    });
-    return { nodes: unionNodes, edges: unionEdges };
-  }
-
-  function renderInspector(node) {
-    const tree = FAMILY_TREES[version];
-    const byId = Object.fromEntries(tree.nodes.map(n => [n.id, n]));
-    const color = branchColor(node.branch);
-    const stepsText = node.id === 'you' ? 'ANCHOR (0 STEPS)' : `${node.up} UP · ${node.down} DOWN`;
-    const relatedRecords = ARCHIVAL_RECORDS.filter(r => r.nodeId === node.id || (r.alsoNodes && r.alsoNodes.includes(node.id)));
-    const topRecordLinks = [];
-    const seenUrls = new Set();
-    if (node.url) {
-      seenUrls.add(node.url);
-      topRecordLinks.push(`<a class="profile-link" href="${node.url}" target="_blank" rel="noopener noreferrer">23ANDME PROFILE ↗</a>`);
+    const rows = new Map();
+    for (const id of showing) {
+      const row = d[id].row;
+      if (!rows.has(row)) rows.set(row, []);
+      rows.get(row).push(id);
     }
-    relatedRecords.forEach(r => {
-      if (r.url && !seenUrls.has(r.url) && topRecordLinks.length < 4) {
-        seenUrls.add(r.url);
-        topRecordLinks.push(`<a class="profile-link" href="${r.url}" target="_blank" rel="noopener noreferrer">${r.urlLabel || 'VIEW RECORD ↗'}</a>`);
-      }
-      if (r.altUrl && !seenUrls.has(r.altUrl) && topRecordLinks.length < 4) {
-        seenUrls.add(r.altUrl);
-        topRecordLinks.push(`<a class="profile-link" href="${r.altUrl}" target="_blank" rel="noopener noreferrer">${r.altLabel || 'ALT SOURCE ↗'}</a>`);
-      }
+    const order = [...rows.keys()].sort((a, b) => b - a);
+    width = Math.max(...Array.from(rows.values(), (r) => r.length)) * 240 + 20;
+    height = rows.size * 116 + 10;
+    points = {};
+    let labels = '',
+      lines = '',
+      nodes = '';
+    order.forEach((r, i) => {
+      const list = rows.get(r);
+      const side = (id) => ({ maternal: 0, self: 1, paternal: 2 })[d[id].branch] ?? 1;
+      list.sort(
+        (a, b) =>
+          side(a) - side(b) ||
+          (['mgm', 'mgf', 'mom', 'pgf', 'pgm', 'dad'].includes(b) ? 1 : 0) -
+            (['mgm', 'mgf', 'mom', 'pgf', 'pgm', 'dad'].includes(a) ? 1 : 0),
+      );
+      const cy = i * 116 + 64;
+      labels += `<text x="12" y="${cy - 39}" font-size="10" fill="var(--text-muted)" font-family="var(--font-mono)">GEN ${r > 0 ? '+' : ''}${r}</text>`;
+      list.forEach((id, k) => (points[id] = { x: width / 2 + (k - (list.length - 1) / 2) * 240, y: cy }));
     });
-
-    const recHtml = relatedRecords.length
-      ? `<div class="dossier-records">
-          <div class="kicker mono" style="margin:0 0 6px;">LINKED CIVIL &amp; ARCHIVAL RECORDS (${relatedRecords.length})</div>
-          ${relatedRecords.map(r => `
-            <div class="dossier-rec-row">
-              <span class="badge-tag ${r.conf >= 95 ? 'badge-solid' : ''}">${r.conf}%</span>
-              <strong>${r.event}</strong> · <span class="mono">${r.date}</span> · ${r.names} · ${r.district} <span class="mono muted">(${r.ref})</span>
-              ${r.url ? `<a class="profile-link rec-link" href="${r.url}" target="_blank" rel="noopener noreferrer">${r.urlLabel || 'OPEN ↗'}</a>` : ''}
-              ${r.altUrl ? `<a class="profile-link rec-link" href="${r.altUrl}" target="_blank" rel="noopener noreferrer">${r.altLabel || 'ORDER / ALT ↗'}</a>` : ''}
-            </div>
-          `).join('')}
-        </div>`
-      : '';
-
-    const multiIds = [...selectedIds].filter(id => id !== 'you' && byId[id]);
-    const multiHeaderHtml = multiIds.length >= 2
-      ? `<div class="multi-sel-bar">
-          <div class="kicker mono" style="margin:0;">MULTI-SELECT (${multiIds.length} BRANCHES HIGHLIGHTED)</div>
-          <div class="multi-sel-chips">
-            ${multiIds.map(id => {
-              const n = byId[id];
-              return `<button type="button" class="badge-tag multi-chip ${id === node.id ? 'badge-solid' : ''}" data-remove-sel="${id}" title="Click to remove ${n.name}">${n.name} ×</button>`;
-            }).join('')}
-          </div>
-        </div>`
-      : '';
-
-    inspectorEl.innerHTML = `
-      <div style="width:100%;display:flex;flex-direction:column;gap:10px;">
-        ${multiHeaderHtml}
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
-          <div class="pedigree-inspector-main">
-            ${node.photo ? `<img class="dossier-portrait" src="${node.photo}" alt="${node.name}" />` : ''}
-            <span class="swatch" style="background:${color}"></span>
-            <strong style="font-size:15px;">${node.name}</strong>
-            <span class="badge-tag">${node.rel}</span>
-            <span class="badge-tag">${stepsText}</span>
-            <span class="badge-tag">${node.branch}</span>
-          </div>
-          <div class="pedigree-inspector-meta">
-            ${topRecordLinks.join('')}
-          </div>
-        </div>
-        <div style="font-size:12.5px;line-height:1.5;color:var(--text);">${node.note}</div>
-        ${recHtml}
-      </div>
-    `;
-
-    inspectorEl.querySelectorAll('[data-remove-sel]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const id = btn.dataset.removeSel;
-        selectedIds.delete(id);
-        if (selectedIds.size === 0) selectedIds.add('you');
-        const nextActive = selectedIds.has(activeId) ? activeId : [...selectedIds][selectedIds.size - 1];
-        activeId = nextActive;
-        renderInspector(byId[activeId] || byId.you);
-        render(false);
-      });
-    });
+    for (const [a, b, kind] of g) {
+      const p = points[a],
+        q = points[b];
+      if (!p || !q) continue;
+      const on = paths.some(
+        (path) => path.includes(a) && path.includes(b) && Math.abs(path.indexOf(a) - path.indexOf(b)) === 1,
+      );
+      const mid = (p.y + q.y) / 2;
+      const route =
+        p.y === q.y
+          ? `M${p.x} ${p.y} Q${(p.x + q.x) / 2} ${p.y - 103} ${q.x} ${q.y}`
+          : `M${p.x} ${p.y} C${p.x} ${mid} ${q.x} ${mid} ${q.x} ${q.y}`;
+      lines += `<path d="${route}" fill="none" stroke="${on ? ink('self') : ink(d[b].branch)}" opacity="${on ? 1 : 0.48}" stroke-width="${on ? 2.8 : 1.4}" stroke-dasharray="${kind === 'parent' || kind === 'marriage' ? 'none' : '6 4'}"><title>${d[a].name} · ${kind} · ${d[b].name}</title></path>`;
+    }
+    for (const [id, p] of Object.entries(points)) {
+      const n = d[id],
+        sel = selected.has(id),
+        color = highlighted.has(id) ? ink('self') : ink(n.branch);
+      const extra = nearby(id).filter((j) => !points[j]).length;
+      const label = n.name.length > 28 ? 11.4 : 13.3;
+      nodes += `<g transform="translate(${p.x - 110} ${p.y - 30})" class="node-interactive" tabindex="0" role="button" aria-label="${n.name.replaceAll('"', '&quot;')}" data-node="${id}">
+ <rect width="220" height="60" fill="${sel ? 'var(--invert-bg)' : 'var(--surface)'}" stroke="${color}" stroke-width="${sel ? 2.6 : 1.4}"/>
+ <rect width="4" height="60" fill="${color}"/>
+ <text x="12" y="24" font-size="${label}" font-weight="700" fill="${sel ? 'var(--invert-fg)' : 'var(--text)'}">${n.name}</text>
+ <text x="12" y="44" font-family="var(--font-mono)" font-size="10.2" fill="${sel ? 'var(--invert-fg)' : 'var(--text-muted)'}">${n.rel.length > 31 ? n.rel.slice(0, 30) + '…' : n.rel}</text>
+ ${extra ? `<g data-expand="${id}"><rect x="184" y="-10" width="36" height="21" fill="var(--surface)" stroke="${color}"/><text x="202" y="5" font-size="11" text-anchor="middle" fill="${color}">+${extra}</text></g>` : ''}</g>`;
+    }
+    canvas.innerHTML = `<svg width="100%" height="100%" style="display:block"><g id="pedigree-world">${labels}${lines}${nodes}</g></svg>`;
+    if (position === 'fit' || (position === 'initial' && view.clientWidth >= width * 0.84)) fit();
+    else center(active, position === 'initial');
+    dossier();
   }
+  function dossier() {
+    const n = data()[active],
+      past = historical(),
+      rs = past ? [] : forPerson(active),
+      portrait = !past && portraits.find((p) => p.nodeId === active);
+    const children = Object.keys(parents).filter((id) => parents[id].includes(active));
+    const related = questions.flatMap((q, i) =>
+      q.people.includes(active) ? [`<a href="#case-${i}" data-case="${i}">${q.title}</a>`] : [],
+    );
+    const alert = conflicts[active]
+      ?.map(
+        (c) =>
+          `<div class="review">${c.field} · ${c.items.map(([v, s]) => (people[v]?.name || v) + ' (' + s + ')').join(' / ')}</div>`,
+      )
+      .join('');
+    const assoc = past
+      ? []
+      : graph()
+          .filter(([a, b, k]) => k !== 'parent' && (a === active || b === active))
+          .map(([a, b, k]) => `${jump(a === active ? b : a)} (${k})`);
+    const m = matches.find((m) => m.id === active);
+    const expandLabel = expanded.has(active)
+      ? 'Collapse family'
+      : nearby(active).some((id) => !points[id])
+        ? 'Expand family'
+        : '';
+    const parentLabel = parents[active]?.map(jump).join(' · ');
 
-  function render(shouldFit = false) {
-    const tree = FAMILY_TREES[version];
-    const byId = Object.fromEntries(tree.nodes.map(n => [n.id, n]));
-    const activeSel = [...selectedIds].filter(id => byId[id]);
-    const hasHighlight = activeSel.some(id => id !== 'you');
-    const path = hasHighlight ? computeUnionPaths(tree, activeSel) : { nodes: new Set(['you']), edges: new Set() };
-
-    const hasGen5 = tree.nodes.some(n => n.row === 5);
-    const hasGenNeg1 = tree.nodes.some(n => n.row === -1);
-    const rowBands = hasGen5
-      ? [
-          { y: 62, label: 'GEN +5 (TO +8) · 3RD–7TH GREAT-GRANDPARENTS (1702–1920)' },
-          { y: 176, label: 'GEN +4 · 2ND GREAT-GRANDPARENTS' },
-          { y: 292, label: 'GEN +3 · GREAT-GRANDPARENTS & 2ND GREAT-AUNTS/UNCLES' },
-          { y: 410, label: 'GEN +2 · GRANDPARENTS & GREAT-AUNTS/UNCLES' },
-          { y: 528, label: 'GEN +1 · PARENTS, UNCLES & 1R COUSINS' },
-          { y: 648, label: 'GEN 0 · YOUR GENERATION' },
-          ...(hasGenNeg1 ? [{ y: 752, label: 'GEN −1 · DESCENDANTS' }] : [])
-        ]
-      : [
-          { y: 65, label: 'GEN +4 · 2ND GREAT-GRANDPARENTS' },
-          { y: 178, label: 'GEN +3 · GREAT-GRANDPARENTS & 2ND GREAT-UNCLES' },
-          { y: 298, label: 'GEN +2 · GRANDPARENTS & GREAT-UNCLES' },
-          { y: 418, label: 'GEN +1 · PARENTS & COUSINS (1R)' },
-          { y: 535, label: 'GEN 0 · YOUR GENERATION' }
-        ];
-
-    let svg = `<svg width="100%" height="100%" style="display:block;"><g id="pedigree-world">`;
-
-    rowBands.forEach(b => {
-      svg += `<line x1="16" y1="${b.y}" x2="${tree.width - 16}" y2="${b.y}" stroke="var(--rule-soft)" stroke-width="1" stroke-dasharray="2 4" />`;
-      svg += `<text x="20" y="${b.y - 26}" font-size="10" font-family="var(--font-mono)" fill="var(--text-muted)">${b.label}</text>`;
-    });
-    svg += `<text x="${tree.width - 20}" y="${tree.height - 12}" text-anchor="end" font-size="10.5" font-family="var(--font-mono)" fill="var(--text-muted)">${tree.label.toUpperCase()} · ${tree.computed}</text>`;
-
-    tree.edges.forEach(([aId, bId], idx) => {
-      const a = byId[aId], b = byId[bId];
-      if (!a || !b) return;
-      const inPath = path.edges.has(idx);
-      const color = inPath ? 'var(--ink-blue)' : branchColor(b.branch);
-      const opacity = hasHighlight ? (inPath ? 1 : 0.18) : 0.65;
-      const midY = (a.y + b.y) / 2;
-      svg += `<path d="M ${a.x} ${a.y} C ${a.x} ${midY}, ${b.x} ${midY}, ${b.x} ${b.y}" fill="none" stroke="${color}" stroke-width="${inPath ? 3 : 1.6}" opacity="${opacity}" />`;
-    });
-
-    tree.nodes.forEach(n => {
-      const inPath = path.nodes.has(n.id);
-      const isSelected = selectedIds.has(n.id) && (hasHighlight || n.id === 'you');
-      const color = isSelected || (hasHighlight && inPath) ? 'var(--ink-blue)' : branchColor(n.branch);
-      const opacity = hasHighlight && !inPath ? 0.25 : 1;
-      const boxW = Math.max(126, n.name.length * 7.6 + 26, n.named ? n.rel.length * 6.5 + 24 : 0);
-      const boxH = n.named ? 42 : 32;
-
-      svg += `<g class="node-interactive" data-node="${n.id}" opacity="${opacity}">`;
-      svg += `<rect x="${(n.x - boxW / 2).toFixed(1)}" y="${(n.y - boxH / 2).toFixed(1)}" width="${boxW.toFixed(1)}" height="${boxH}" fill="${isSelected ? 'var(--invert-bg)' : 'var(--surface)'}" stroke="${color}" stroke-width="${isSelected ? 2.5 : (n.named ? 1.8 : 1)}" ${n.named ? '' : 'stroke-dasharray="3 3"'} />`;
-      if (n.named) {
-        svg += `<text x="${n.x}" y="${n.y - 2}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${isSelected ? 'var(--invert-fg)' : 'var(--text)'}">${n.name}</text>`;
-        svg += `<text x="${n.x}" y="${n.y + 13}" text-anchor="middle" font-size="9.5" font-family="var(--font-mono)" fill="${isSelected ? 'var(--invert-fg)' : 'var(--text-muted)'}">${n.rel}</text>`;
-      } else {
-        svg += `<text x="${n.x}" y="${n.y + 4}" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--text-muted)">${n.name}</text>`;
-      }
-      svg += `</g>`;
-    });
-
-    svg += `</g></svg>`;
-    canvasEl.innerHTML = svg;
-
-    canvasEl.querySelectorAll('[data-node]').forEach(el => {
-      el.addEventListener('click', e => {
-        e.stopPropagation();
-        const node = byId[el.dataset.node];
-        const isMulti = multiMode || e.shiftKey || e.metaKey || e.ctrlKey;
-        if (isMulti) {
-          if (node.id === 'you') {
-            selectedIds = new Set(['you']);
-            activeId = 'you';
-          } else {
-            selectedIds.delete('you');
-            if (selectedIds.has(node.id)) selectedIds.delete(node.id);
-            else selectedIds.add(node.id);
-            if (selectedIds.size === 0) {
-              selectedIds.add('you');
-              activeId = 'you';
-            } else {
-              activeId = selectedIds.has(node.id) ? node.id : [...selectedIds][selectedIds.size - 1];
-            }
-          }
-        } else {
-          selectedIds = new Set([node.id]);
-          activeId = node.id;
-        }
-        renderInspector(byId[activeId] || node);
-        render(false);
-      });
-    });
-
-    if (shouldFit) fitToViewport();
-    else applyTransform();
+    inspector.innerHTML = `<div class="dossier">
+<div class="archive-tools actions">${[...selected].length > 1 ? [...selected].map((id) => `<button data-remove="${id}">${data()[id].name} ×</button>`).join('') : ''}
+${expandLabel ? `<button data-expand="${active}">${expandLabel}</button>` : ''}
+${past ? '' : `<button id="compare">Compare relationship</button>`}<button id="print-person">Print dossier</button></div>
+<div class="profile-title">${portrait ? `<img class="dossier-portrait" src="${portrait.src}" alt="${n.name}">` : ''}<div><div class="kicker mono">${past ? '2023 SNAPSHOT · HISTORICAL ESTIMATE' : 'FAMILY DOSSIER · ' + n.branch.toUpperCase()}</div><h3>${n.name}</h3>${n.rel}</div></div>
+<p>${n.note || ''}</p>${sourceLink(n.url, '23ANDME PROFILE ↗')}
+${
+  past
+    ? ''
+    : `${alert || ''}
+${m ? `<p>DNA match · ${m.cm ? m.cm + ' cM' : m.pct + '%'} · ${clusters[m.cluster].code}</p>` : ''}
+${parents[active] ? `<p>Parents on file · ${parentLabel}</p>` : ''}
+${children.length ? `<p>Children on file · ${goList(children)}</p>` : ''}
+${assoc.length ? `<p>Other connections · ${assoc.join(' · ')}</p>` : ''}
+${related.length ? `<p>Research · ${related.join(' · ')}</p>` : ''}
+${portrait ? `<p>${portrait.caption}</p>` : ''}
+${rs.length ? `<div class="kicker mono">LINKED RECORDS · ${rs.length}</div>${rs.map((r) => `<div class="dossier-rec-row"><b>${r.event}</b> · ${r.date} · ${r.kind} · ${confidence(r)}<br>${r.names} · ${r.district} · ${r.source} (${r.ref}) ${sources(r)}</div>`).join('')}` : '<p class="muted">No individual record attached. See related profiles for family context.</p>'}`
+}
+</div>`;
+    inspector.scrollTop = 0;
+    $('print-person').onclick = () => {
+      $('paper-profile')?.remove();
+      const copy = inspector.firstElementChild.cloneNode(true);
+      copy.removeAttribute('id');
+      copy.id = 'paper-profile';
+      copy.querySelector('.actions').remove();
+      document.body.append(copy);
+      const done = () => copy.remove();
+      window.addEventListener('afterprint', done, { once: true });
+      window.print();
+    };
+    if (!past)
+      $('compare').onclick = () => {
+        exit();
+        $('rel-a').value = 'you';
+        $('rel-b').value = active;
+        calc();
+        $('kinship').scrollIntoView({ block: 'center' });
+      };
   }
-
-  viewportEl.addEventListener('pointerdown', e => {
-    if (e.target.closest('[data-node]')) return;
-    dragging = true;
-    dragStart = { x: e.clientX, y: e.clientY, tx, ty };
-    viewportEl.setPointerCapture(e.pointerId);
+  function select(id, add = false) {
+    if (focusPath) expanded.clear();
+    focusPath = null;
+    if (!add || id === 'you') selected = new Set([id]);
+    else {
+      selected.delete('you');
+      if (selected.has(id)) selected.delete(id);
+      else selected.add(id);
+    }
+    if (!selected.size) selected.add('you');
+    active = selected.has(id) ? id : [...selected].at(-1);
+    draw();
+  }
+  function reset() {
+    active = 'you';
+    selected = new Set(['you']);
+    expanded.clear();
+    focusPath = null;
+    search.value = '';
+    found.hidden = true;
+    multi = false;
+    $('tree-multi-toggle').setAttribute('aria-pressed', 'false');
+    draw('initial');
+  }
+  function open(id) {
+    if (historical()) {
+      mode.value = 'close';
+      reset();
+    }
+    if (!permitted(id)) {
+      branch.value = 'all';
+      reset();
+    }
+    select(id, multi);
+    frame.scrollIntoView({ block: 'start' });
+  }
+  function exit() {
+    frame.classList.remove('is-map-fullscreen');
+    document.body.classList.remove('has-fullscreen-overlay');
+    $('tree-fullscreen').textContent = 'Fullscreen';
+    center(active);
+  }
+  document.addEventListener('click', (e) => {
+    const button = e.target.closest('[data-go],[data-expand],[data-remove],[data-case]');
+    if (!e.target.closest('.finder')) found.hidden = true;
+    if (!button) return;
+    const { go, expand, remove, case: caseId } = button.dataset;
+    if (go) open(go);
+    if (remove) select(remove, true);
+    if (expand && !button.closest('#pedigree-canvas')) {
+      focusPath = null;
+      expanded.has(expand) ? expanded.delete(expand) : expanded.add(expand);
+      active = expand;
+      selected = new Set([active]);
+      draw();
+    }
+    if (caseId) {
+      exit();
+      $('case-' + caseId).open = true;
+    }
   });
-  viewportEl.addEventListener('pointermove', e => {
-    if (!dragging) return;
-    tx = dragStart.tx + (e.clientX - dragStart.x);
-    ty = dragStart.ty + (e.clientY - dragStart.y);
-    applyTransform();
+  $('tree-clear-sel').onclick = () => {
+    branch.value = 'all';
+    mode.value = 'close';
+    reset();
+  };
+  branch.onchange = mode.onchange = reset;
+  $('tree-multi-toggle').onclick = (e) => {
+    multi = !multi;
+    e.target.setAttribute('aria-pressed', multi);
+  };
+  $('tree-zoom-out').onclick = () => zoom(1 / 1.25);
+  $('tree-zoom-in').onclick = () => zoom(1.25);
+  $('tree-zoom-fit').onclick = fit;
+  $('tree-fullscreen').onclick = (e) => {
+    if (frame.classList.contains('is-map-fullscreen')) return exit();
+    frame.classList.add('is-map-fullscreen');
+    document.body.classList.add('has-fullscreen-overlay');
+    e.target.textContent = 'Exit fullscreen';
+    center(active);
+  };
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      found.hidden = true;
+      if (frame.classList.contains('is-map-fullscreen')) exit();
+    }
   });
-  viewportEl.addEventListener('pointerup', () => { dragging = false; });
-  viewportEl.addEventListener('pointercancel', () => { dragging = false; });
-
-  // 2-finger pinch-to-zoom + Fullscreen on Pedigree for mobile phones
-  let pedPinchDist = null;
-  viewportEl.addEventListener('touchstart', e => {
-    if (e.touches.length === 2) {
+  let prevWidth = view.clientWidth;
+  new ResizeObserver(() => {
+    if (view.clientWidth !== prevWidth) {
+      prevWidth = view.clientWidth;
+      center(active, true);
+    }
+  }).observe(view);
+  const pointers = new Map();
+  let moved = false,
+    start;
+  view.onpointerdown = (e) => {
+    if (!pointers.size) {
+      moved = false;
+      start = e.target.closest('[data-node]');
+    } else moved = true;
+    pointers.set(e.pointerId, [e.clientX, e.clientY]);
+    view.setPointerCapture(e.pointerId);
+  };
+  view.onpointermove = (e) => {
+    const prev = pointers.get(e.pointerId);
+    if (!prev) return;
+    const dx = e.clientX - prev[0],
+      dy = e.clientY - prev[1];
+    if (!moved && Math.hypot(dx, dy) < 5) return;
+    moved = true;
+    if (pointers.size === 2) {
+      const [bx, by] = [...pointers].find(([k]) => k !== e.pointerId)[1],
+        r = view.getBoundingClientRect();
+      zoom(
+        Math.hypot(e.clientX - bx, e.clientY - by) / Math.max(1, Math.hypot(prev[0] - bx, prev[1] - by)),
+        bx - r.left,
+        by - r.top,
+      );
+    } else {
+      x += dx;
+      y += dy;
+      transform();
+    }
+    pointers.set(e.pointerId, [e.clientX, e.clientY]);
+  };
+  view.onpointerup = (e) => {
+    pointers.delete(e.pointerId);
+    if (!moved && start) {
+      const badge = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-expand]');
+      if (badge) {
+        const id = badge.dataset.expand;
+        focusPath = null;
+        expanded.add(id);
+        selected = new Set([id]);
+        active = id;
+        draw();
+      } else select(start.dataset.node, multi || e.shiftKey || e.ctrlKey || e.metaKey);
+    }
+  };
+  view.onpointercancel = (e) => {
+    pointers.delete(e.pointerId);
+    moved = true;
+  };
+  view.onkeydown = (e) => {
+    const id = e.target.closest('[data-node]')?.dataset.node;
+    if (id && ['Enter', ' '].includes(e.key)) {
       e.preventDefault();
-      dragging = false;
-      const [a, b] = e.touches;
-      pedPinchDist = Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY);
+      select(id, multi || e.shiftKey);
+      canvas.querySelector('[data-node="' + id + '"]').focus({ preventScroll: true });
     }
-  }, { passive: false });
-  viewportEl.addEventListener('touchmove', e => {
-    if (e.touches.length === 2 && pedPinchDist) {
+    if (e.key.startsWith('Arrow')) {
       e.preventDefault();
-      const [a, b] = e.touches;
-      const d = Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY);
-      const rect = viewportEl.getBoundingClientRect();
-      zoomBy(d / pedPinchDist, ((a.clientX + b.clientX) / 2) - rect.left, ((a.clientY + b.clientY) / 2) - rect.top);
-      pedPinchDist = d;
+      x += e.key === 'ArrowRight' ? -60 : e.key === 'ArrowLeft' ? 60 : 0;
+      y += e.key === 'ArrowDown' ? -60 : e.key === 'ArrowUp' ? 60 : 0;
+      transform();
     }
-  }, { passive: false });
-  viewportEl.addEventListener('touchend', () => { pedPinchDist = null; });
-
-  const pedFrame = viewportEl.closest('.frame-box');
-  const pedFsBtn = document.getElementById('tree-fullscreen');
-  let pedFs = false;
-  pedFsBtn?.addEventListener('click', () => {
-    pedFs = !pedFs;
-    pedFrame?.classList.toggle('is-map-fullscreen', pedFs);
-    document.body.classList.toggle('has-fullscreen-overlay', pedFs);
-    pedFsBtn.textContent = pedFs ? '✕ EXIT' : '⛶ FULLSCREEN';
-    setTimeout(() => fitToViewport(), 50);
-  });
-  window.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && pedFs) {
-      pedFs = false;
-      pedFrame?.classList.remove('is-map-fullscreen');
-      document.body.classList.remove('has-fullscreen-overlay');
-      if (pedFsBtn) pedFsBtn.textContent = '⛶ FULLSCREEN';
-      setTimeout(() => fitToViewport(), 50);
+  };
+  view.addEventListener(
+    'wheel',
+    (e) => {
+      if (e.ctrlKey || e.metaKey) {
+        e.preventDefault();
+        const r = view.getBoundingClientRect();
+        zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - r.left, e.clientY - r.top);
+      }
+    },
+    { passive: false },
+  );
+  const haystack = Object.fromEntries(
+    ids.map((id) => [
+      id,
+      [
+        name(id),
+        people[id].rel,
+        people[id].note,
+        ...(conflicts[id] || []).flatMap((c) => c.items.map(([v]) => v)),
+        ...forPerson(id).map((r) => r.district + ' ' + r.date),
+      ].join(' '),
+    ]),
+  );
+  search.oninput = () => {
+    const q = search.value.trim();
+    found.hidden = !q;
+    const hits = ids
+      .filter((id) => match(haystack[id], q))
+      .sort((a, b) => Number(match(name(b), q)) - Number(match(name(a), q)));
+    found.innerHTML =
+      hits
+        .map((id) => `<button data-pick="${id}">${name(id)}<small>${people[id].rel}</small></button>`)
+        .join('') || '<p>No matching profile</p>';
+  };
+  found.onclick = (e) => {
+    const id = e.target.closest('[data-pick]')?.dataset.pick;
+    if (id) {
+      search.value = '';
+      found.hidden = true;
+      open(id);
     }
-  });
-  viewportEl.addEventListener('wheel', e => {
-    if (e.ctrlKey || e.metaKey) {
-      e.preventDefault();
-      const rect = viewportEl.getBoundingClientRect();
-      zoomBy(e.deltaY < 0 ? 1.12 : 0.89, e.clientX - rect.left, e.clientY - rect.top);
-    }
-  }, { passive: false });
-
-  btnMulti?.addEventListener('click', () => {
-    multiMode = !multiMode;
-    btnMulti.classList.toggle('active', multiMode);
-  });
-  btnClearSel?.addEventListener('click', () => {
-    selectedIds = new Set(['you']);
-    activeId = 'you';
-    const youNode = FAMILY_TREES[version].nodes.find(n => n.id === 'you') || FAMILY_TREES[version].nodes[0];
-    render(false);
-    renderInspector(youNode);
-  });
-  btnZoomIn.addEventListener('click', () => zoomBy(1.22));
-  btnZoomOut.addEventListener('click', () => zoomBy(0.82));
-  btnZoomFit.addEventListener('click', () => fitToViewport());
-  btn2025.addEventListener('click', () => {
-    version = '2025'; btn2025.classList.add('active'); btn2023.classList.remove('active');
-    selectedIds = new Set(['you']); activeId = 'you'; render(true);
-    renderInspector(FAMILY_TREES[version].nodes.find(n => n.id === 'you') || FAMILY_TREES[version].nodes[0]);
-  });
-  btn2023.addEventListener('click', () => {
-    version = '2023'; btn2023.classList.add('active'); btn2025.classList.remove('active');
-    selectedIds = new Set(['you']); activeId = 'you'; render(true);
-    renderInspector(FAMILY_TREES[version].nodes.find(n => n.id === 'you') || FAMILY_TREES[version].nodes[0]);
-  });
-  window.addEventListener('resize', () => fitToViewport());
-
-  render(true);
-  renderInspector(FAMILY_TREES[version].nodes.find(n => n.id === 'you') || FAMILY_TREES[version].nodes[0]);
-
-  // Render FIG. 06B: Leeds Method Clusters & Archival Confidence Diagram
-  const leedsEl = document.getElementById('leeds-diagram');
-  if (leedsEl) {
-    leedsEl.innerHTML = LEEDS_CLUSTERS.map(c => `
-      <article class="leeds-card">
-        <div class="leeds-head">
-          <div>
-            <span class="badge-tag badge-solid" style="background:${c.color};border-color:${c.color};color:#fff;">${c.code}</span>
-            <strong style="margin-left:6px;font-size:13.5px;">${c.side}</strong>
-          </div>
-          <span class="mono" style="font-size:13px;font-weight:700;color:${c.color}">${c.confidence}%</span>
-        </div>
-        <div class="leeds-conf-track"><div class="leeds-conf-fill" style="width:${c.confidence}%;background:${c.color}"></div></div>
-        <div class="leeds-meta mono">${c.origin}</div>
-        <div class="leeds-row"><span class="muted">Ancestors:</span> <strong>${c.ancestors}</strong></div>
-        <div class="leeds-row"><span class="muted">DNA Proof:</span> ${c.matches}</div>
-        <div class="leeds-proof">${c.proof}</div>
-      </article>
-    `).join('');
+  };
+  search.onkeydown = (e) => {
+    if (!found.hidden && e.key === 'Enter') found.querySelector('button')?.click();
+    if (e.key === 'ArrowDown') found.querySelector('button')?.focus();
+  };
+  const a = $('rel-a'),
+    b = $('rel-b');
+  a.innerHTML = b.innerHTML = options;
+  a.value = 'you';
+  b.value = 'william';
+  function calc() {
+    const result = relationship(a.value, b.value);
+    $('kinship').innerHTML =
+      `<strong>${name(a.value)} → ${name(b.value)}</strong> · ${result.label}<p>${(result.alternatives || [result.path]).map((p) => p.map(jump).join(' → ')).join('<br>')}</p>`;
   }
+  a.onchange = b.onchange = calc;
+  $('swap').onclick = () => {
+    const first = a.value;
+    a.value = b.value;
+    b.value = first;
+    calc();
+  };
+  $('show-path').onclick = () => {
+    branch.value = 'all';
+    mode.value = 'close';
+    reset();
+    const result = relationship(a.value, b.value);
+    focusPath = result.alternatives || [result.path];
+    active = b.value;
+    selected = new Set([a.value, b.value]);
+    draw('fit');
+    frame.scrollIntoView({ block: 'start' });
+  };
+  reset();
+  calc();
+  initIndex();
+  initResearch({ jump, sources, goList });
+}
 
-  // Render FIG. 06C: Confessional, Regional & Surname Taxonomy
-  const confEl = document.getElementById('confessional-taxonomy');
-  if (confEl) {
-    confEl.innerHTML = CONFESSIONAL_BREAKDOWN.map(r => `
-      <article class="leeds-card">
-        <div class="leeds-head">
-          <div>
-            <span class="badge-tag badge-solid" style="background:${r.color};border-color:${r.color};color:#fff;">${r.code}</span>
-            <strong style="margin-left:6px;font-size:13.5px;">${r.tradition}</strong>
-          </div>
-          <span class="mono" style="font-size:13px;font-weight:700;color:${r.color}">${r.confidence}%</span>
-        </div>
-        <div class="leeds-conf-track"><div class="leeds-conf-fill" style="width:${r.confidence}%;background:${r.color}"></div></div>
-        <div class="leeds-meta mono">${r.communion}</div>
-        <div class="leeds-row"><span class="muted">Regions:</span> <strong>${r.regions}</strong></div>
-        <div class="leeds-row"><span class="muted">Family Surnames:</span> <strong>${r.familySurnames}</strong></div>
-        <div class="leeds-row"><span class="muted">Matched Surnames:</span> ${r.matchSurnames}</div>
-        <div class="leeds-proof">${r.dnaSignal}</div>
-      </article>
-    `).join('');
+function initIndex() {
+  $('leeds-diagram').innerHTML = clusters
+    .map(
+      (c, i) =>
+        `<article class="leeds-card" style="border-top:3px solid ${c.color}"><div class="kicker mono">${c.code} · ${c.confidence}% ARCHIVE ASSESSMENT</div><strong>${c.side}</strong><p>${c.origin}</p><p>${goList(c.members)}</p><p>${c.proof}</p><button class="text-link" data-cluster="${i}">Explore matches →</button></article>`,
+    )
+    .join('');
+  $('confessional-taxonomy').innerHTML = traditions
+    .map(
+      (c) =>
+        `<article class="leeds-card"><div class="kicker mono">${c.code} · ${c.confidence}% ARCHIVE ASSESSMENT</div><b>${c.tradition}</b><p>${c.communion}</p><p>${c.regions}</p><p>${c.familySurnames}</p><p class="muted">Associated surnames · ${c.matchSurnames}</p><div class="leeds-proof">${c.dnaSignal}</div></article>`,
+    )
+    .join('');
+  $('portrait-gallery').innerHTML = portraits
+    .map(
+      (p) =>
+        `<button class="portrait-card" data-go="${p.nodeId}"><img src="${p.src}" loading="lazy" alt="${name(p.nodeId)}"><div class="portrait-meta"><div class="portrait-name">${name(p.nodeId)}</div><div class="portrait-dates">${p.dates} · ${p.role}</div><div class="portrait-caption">${p.caption}</div></div></button>`,
+    )
+    .join('');
+  const filter = $('ledger-kind'),
+    sort = $('ledger-sort'),
+    q = $('ledger-search');
+  for (const k of new Set(records.map((r) => r.kind))) filter.add(new Option(k, k));
+  function renderLedger() {
+    const year = (r) => Number(r.date.match(/[12][0-9]{3}/)?.[0]) || 0;
+    const rows = records.filter(
+      (r) =>
+        (!filter.value || filter.value === r.kind) &&
+        match(
+          [
+            r.source,
+            r.names,
+            r.event,
+            r.date,
+            r.district,
+            r.ref,
+            name(r.nodeId),
+            ...(r.alsoNodes || []).map(name),
+          ].join(' '),
+          q.value,
+        ),
+    );
+    rows.sort((a, b) =>
+      sort.value === 'name'
+        ? name(a.nodeId).localeCompare(name(b.nodeId))
+        : sort.value === 'conf'
+          ? b.conf - a.conf
+          : !year(a) || !year(b)
+            ? Number(!!year(b)) - Number(!!year(a))
+            : (year(a) - year(b)) * (sort.value === 'recent' ? -1 : 1),
+    );
+    $('record-total').textContent = rows.length + ' / ' + records.length + ' RECORDS';
+    $('archival-ledger').innerHTML = rows.length
+      ? `<table class="swiss-table"><thead><tr><th>Date</th><th>Profile & event</th><th>Evidence</th><th>Location & reference</th><th>Assessment</th><th>Sources</th></tr></thead><tbody>${rows.map((r) => `<tr data-jump-node="${r.nodeId}"><td class="mono">${r.date}</td><td>${jump(r.nodeId)}<br>${r.event}</td><td>${r.names}</td><td>${r.district}<br>${r.source} · ${r.ref}</td><td>${r.kind}<br>${confidence(r)}</td><td>${sources(r)}</td></tr>`).join('')}</tbody></table>`
+      : '<p class="pad">No records match these filters.</p>';
   }
-
-  // Render FIG. 06D: Archival Ancestor Portrait Gallery
-  const portraitEl = document.getElementById('portrait-gallery');
-  if (portraitEl) {
-    portraitEl.innerHTML = ARCHIVAL_PORTRAITS.map(p => `
-      <article class="portrait-card" data-jump-portrait="${p.nodeId}" title="Click to highlight ${p.name} on the pedigree tree">
-        <img src="${p.src}" alt="${p.name}" loading="lazy" />
-        <div class="portrait-meta">
-          <div class="portrait-name">${p.name}</div>
-          <div class="portrait-dates">${p.dates} · ${p.role}</div>
-          <div class="portrait-caption">${p.caption}</div>
-        </div>
-      </article>
-    `).join('');
-
-    portraitEl.querySelectorAll('[data-jump-portrait]').forEach(card => {
-      card.addEventListener('click', () => {
-        const targetId = card.dataset.jumpPortrait;
-        if (version !== '2025') {
-          version = '2025';
-          btn2025.classList.add('active');
-          btn2023.classList.remove('active');
-        }
-        const node = FAMILY_TREES['2025'].nodes.find(n => n.id === targetId);
-        if (node) {
-          selectedIds = new Set([node.id]);
-          activeId = node.id;
-          renderInspector(node);
-          render(false);
-          document.getElementById('pedigree-viewport')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-      });
-    });
-  }
-
-  // Render TABLE 06D: Clickable Primary Civil Registration Ledger with Direct External Links
-  const ledgerEl = document.getElementById('archival-ledger');
-  if (ledgerEl) {
-    ledgerEl.innerHTML = `
-      <table class="swiss-table">
-        <thead>
-          <tr>
-            <th>Archive</th>
-            <th>Event</th>
-            <th>Date</th>
-            <th>Names</th>
-            <th>District</th>
-            <th>Ref</th>
-            <th>Conf.</th>
-            <th>Source Links</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${ARCHIVAL_RECORDS.map(r => `
-            <tr data-jump-node="${r.nodeId}" style="cursor:pointer;" title="Click row to highlight on pedigree; click link buttons to open original source">
-              <td class="mono muted">${r.source}</td>
-              <td>${r.event}</td>
-              <td class="mono">${r.date}</td>
-              <td><strong>${r.names}</strong></td>
-              <td>${r.district}</td>
-              <td class="mono muted">${r.ref}</td>
-              <td><span class="badge-tag ${r.conf >= 95 ? 'badge-solid' : (r.conf >= 80 ? 'badge-green' : '')}">${r.conf}%</span></td>
-              <td style="white-space:nowrap;">
-                ${r.url ? `<a class="profile-link rec-link js-ext-rec" href="${r.url}" target="_blank" rel="noopener noreferrer">${r.urlLabel || 'VIEW ↗'}</a>` : ''}
-                ${r.altUrl ? `<a class="profile-link rec-link js-ext-rec" href="${r.altUrl}" target="_blank" rel="noopener noreferrer">${r.altLabel || 'ALT ↗'}</a>` : ''}
-              </td>
-            </tr>
-          `).join('')}
-        </tbody>
-      </table>
-    `;
-
-    ledgerEl.querySelectorAll('.js-ext-rec').forEach(link => {
-      link.addEventListener('click', e => e.stopPropagation());
-    });
-
-    ledgerEl.querySelectorAll('[data-jump-node]').forEach(row => {
-      row.addEventListener('click', () => {
-        const targetId = row.dataset.jumpNode;
-        if (version !== '2025') {
-          version = '2025';
-          btn2025.classList.add('active');
-          btn2023.classList.remove('active');
-        }
-        const node = FAMILY_TREES['2025'].nodes.find(n => n.id === targetId);
-        if (node) {
-          selectedIds = new Set([node.id]);
-          activeId = node.id;
-          renderInspector(node);
-          render(false);
-          document.getElementById('pedigree-viewport')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-      });
-    });
-  }
+  $('archival-ledger').onclick = (e) => {
+    if (!e.target.closest('a,button')) e.target.closest('[data-jump-node]')?.querySelector('button').click();
+  };
+  q.oninput = filter.onchange = sort.onchange = renderLedger;
+  renderLedger();
 }

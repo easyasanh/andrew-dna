@@ -1,6 +1,6 @@
-import { ANCESTRY_HIERARCHY, ATLAS_REGIONS, LEVANTINE_GENETIC_GROUPS, SUBREGIONS } from '../data/genome-data.js?v=27';
-import { MAP_COUNTRIES, MAP_GRATICULE, MAP_MARKERS, MAP_SIZE } from '../data/map-paths.js?v=3';
-import { ISLES_INSET, LEVANT_INSET } from '../data/inset-maps.js?v=6';
+import { ANCESTRY_HIERARCHY, ATLAS_REGIONS, LEVANTINE_GENETIC_GROUPS, SUBREGIONS } from '../data/genome-data.js?v=28';
+import { MAP_COUNTRIES, MAP_GRATICULE, MAP_MARKERS, MAP_SIZE } from '../data/map-paths.js?v=28';
+import { ISLES_INSET, LEVANT_INSET } from '../data/inset-maps.js?v=28';
 
 export function initAtlas() {
   const mapWrap = document.getElementById('atlas-map-wrap');

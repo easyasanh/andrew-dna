@@ -1,20 +1,15 @@
-# Andrew Hariz — Personal DNA & Ancestry Atlas (`andrew.hariz.co.uk`)
+# Andrew Hariz personal archive
 
-A static, zero-build-step GitHub Pages site visualizing Andrew Hariz's 23andMe data across four interactive chapters:
+This static site runs on GitHub Pages. Serve the repository root locally with `python3 -m http.server --bind 127.0.0.1`. Run `node tests.mjs` with Node 22.7 or newer to check profile links, relationships, record references, imagery and indexing directives.
 
-1. **Two Strands, Two Worlds** — Linear karyotype & circular (Circos) chromosome painting across all 23 pairs (`chr1`–`chr22` + `chrX`).
-2. **Isles-to-Levant Migration Atlas** — Geographic ancestry flow map, maternal (`H`) & paternal (`J-L26`) haplogroups, Neanderthal percentile curve, and full hierarchical breakdown.
-3. **Genetic Character Sheet** — Visual highlights (8:39 AM circadian dial, elite power athlete profile, diet/metabolism matrix) plus a searchable catalog of all 45 Wellness & Trait reports.
-4. **Living Pedigree** — Interactive 4-generation DNA family tree (2025 & 2023 snapshots) with Privacy Mode enabled by default.
+The archive contains identifiable family information. Keep the search exclusion directives and omit canonical links. Do not link it from the main domain. Anyone with the address can retrieve published assets. Restrict access at the host before deploying material that needs authentication.
 
-## Deploying to GitHub Pages (`andrew.hariz.co.uk`)
+## Maintaining the family archive
 
-1. Push this directory to a new GitHub repository (for example, `andrew-dna` or `andrew-hariz-dna`).
-2. In the GitHub repository settings, go to **Pages** → **Build and deployment** → **Deploy from a branch** → select `main` and `/ (root)`.
-3. The included `CNAME` file already sets the custom domain to `andrew.hariz.co.uk`.
-4. In your DNS provider for `hariz.co.uk`, add a `CNAME` record:
-   - **Host / Name:** `andrew`
-   - **Value / Target:** `<your-github-username>.github.io`
-5. Enable **Enforce HTTPS** in GitHub Pages settings once DNS propagates.
+- Edit the shared profile IDs, parents, associations, source records, portraits, DNA matches and clusters in `data/archive.js`. The 2023 snapshot is historical.
+- Only use the parent index for accepted parent-child edges. Use the separate links list for proposals, marriages and group associations. The relationship calculator follows accepted parents to find common ancestors. It reports an unknown relationship when the only path includes an association.
+- Add competing dates, candidate parents, research questions and map connections in `data/research.js`. Keep competing values under the same profile and field so they appear in the review list. Distinguish register entries, finding aids, recollections and family notes. Leave unavailable confidence values null.
+- Keep the original report date separate from the family review date. When publishing, update cache versions in the HTML and module imports together.
+- The genotype summary, chromosome painting, regional estimates, historical matches and trait results are in `data/genome-data.js`. Shared chromosome labels alone cannot establish segment overlap.
 
-> **Privacy:** Living relatives' names have been anonymized in `data/genome-data.js` so no third-party living relatives' personal names are stored in git history.
+The location map uses public-domain [Natural Earth land polygons](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/). Cousin ranges are a selection from Blaine T. Bettinger’s [Shared cM Project v4](https://dnapainter.com/tools/sharedcmv4) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

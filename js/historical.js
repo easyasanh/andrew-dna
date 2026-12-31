@@ -1,5 +1,5 @@
-import { HISTORICAL_MATCHES } from '../data/genome-data.js?v=27';
-import { ANCIENT_MAP } from '../data/inset-maps.js?v=6';
+import { HISTORICAL_MATCHES } from '../data/genome-data.js?v=28';
+import { ANCIENT_MAP } from '../data/inset-maps.js?v=28';
 
 export function initHistorical() {
   const mapWrap = document.getElementById('historical-map-svg');
