@@ -1,4 +1,4 @@
-import { ANCESTRY_HIERARCHY, ATLAS_REGIONS, LEVANTINE_GENETIC_GROUPS, SUBREGIONS } from '../data/genome-data.js?v=19';
+import { ANCESTRY_HIERARCHY, ATLAS_REGIONS, LEVANTINE_GENETIC_GROUPS, SUBREGIONS } from '../data/genome-data.js?v=20';
 import { MAP_COUNTRIES, MAP_GRATICULE, MAP_MARKERS, MAP_SIZE } from '../data/map-paths.js?v=3';
 import { ISLES_INSET, LEVANT_INSET } from '../data/inset-maps.js?v=6';
 
