@@ -1,4 +1,4 @@
-import { ARCHIVAL_PORTRAITS, ARCHIVAL_RECORDS, CONFESSIONAL_BREAKDOWN, FAMILY_TREES, LEEDS_CLUSTERS } from '../data/genome-data.js?v=25';
+import { ARCHIVAL_PORTRAITS, ARCHIVAL_RECORDS, CONFESSIONAL_BREAKDOWN, FAMILY_TREES, LEEDS_CLUSTERS } from '../data/genome-data.js?v=26';
 
 export function initPedigree() {
   const viewportEl = document.getElementById('pedigree-viewport');
