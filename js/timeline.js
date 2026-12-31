@@ -1,4 +1,4 @@
-import { ANCESTRY_TIMELINE, CHROMOSOMES, PARENTAL_INHERITANCE, SUMMARY_META } from '../data/genome-data.js?v=26';
+import { ANCESTRY_TIMELINE, CHROMOSOMES, PARENTAL_INHERITANCE, SUMMARY_META } from '../data/genome-data.js?v=27';
 
 export function initTimeline() {
   const chartEl = document.getElementById('ancestry-timeline-chart');
