@@ -1,4 +1,4 @@
-import { CHROMOSOMES, PARENTAL_INHERITANCE, POPULATION_COLORS, TRAIT_LOCI } from '../data/genome-data.js?v=21';
+import { CHROMOSOMES, PARENTAL_INHERITANCE, POPULATION_COLORS, TRAIT_LOCI } from '../data/genome-data.js?v=22';
 
 export function initKaryotype() {
   const parentalEl = document.getElementById('parental-inheritance');

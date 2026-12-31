@@ -990,6 +990,29 @@ body.has-fullscreen-overlay {
   .margin-rail { display: none; }
 }
 
+.multi-sel-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.multi-sel-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.multi-chip {
+  cursor: pointer;
+  background: var(--surface);
+  font-family: var(--font-mono);
+}
+.multi-chip:hover {
+  border-color: var(--ink-blue);
+  color: var(--ink-blue);
+}
+
 @media (max-width: 1024px) {
   .hero-grid, .viz-split, .atlas-grid, .breakdown-grid, .deep-grid, .parental-grid, .inset-maps-grid, .synthesis-grid { grid-template-columns: 1fr; }
   .hero-main { border-right: none; border-bottom: 1px solid var(--rule); }

@@ -1,4 +1,4 @@
-import { ARCHIVAL_PORTRAITS, ARCHIVAL_RECORDS, CONFESSIONAL_BREAKDOWN, FAMILY_TREES, LEEDS_CLUSTERS } from '../data/genome-data.js?v=21';
+import { ARCHIVAL_PORTRAITS, ARCHIVAL_RECORDS, CONFESSIONAL_BREAKDOWN, FAMILY_TREES, LEEDS_CLUSTERS } from '../data/genome-data.js?v=22';
 
 export function initPedigree() {
   const viewportEl = document.getElementById('pedigree-viewport');
@@ -10,9 +10,13 @@ export function initPedigree() {
   const btnZoomIn = document.getElementById('tree-zoom-in');
   const btnZoomOut = document.getElementById('tree-zoom-out');
   const btnZoomFit = document.getElementById('tree-zoom-fit');
+  const btnMulti = document.getElementById('tree-multi-toggle');
+  const btnClearSel = document.getElementById('tree-clear-sel');
 
   let version = '2025';
-  let selectedId = 'you';
+  let selectedIds = new Set(['you']);
+  let activeId = 'you';
+  let multiMode = false;
   let scale = 1, tx = 0, ty = 0;
   let dragging = false;
   let dragStart = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -87,7 +91,20 @@ export function initPedigree() {
     applyTransform();
   }
 
+  function computeUnionPaths(tree, ids) {
+    const unionNodes = new Set();
+    const unionEdges = new Set();
+    ids.forEach(id => {
+      const p = computePathToSelf(tree, id);
+      p.nodes.forEach(n => unionNodes.add(n));
+      p.edges.forEach(e => unionEdges.add(e));
+    });
+    return { nodes: unionNodes, edges: unionEdges };
+  }
+
   function renderInspector(node) {
+    const tree = FAMILY_TREES[version];
+    const byId = Object.fromEntries(tree.nodes.map(n => [n.id, n]));
     const color = branchColor(node.branch);
     const stepsText = node.id === 'you' ? 'ANCHOR (0 STEPS)' : `${node.up} UP · ${node.down} DOWN`;
     const relatedRecords = ARCHIVAL_RECORDS.filter(r => r.nodeId === node.id || (r.alsoNodes && r.alsoNodes.includes(node.id)));
@@ -122,8 +139,22 @@ export function initPedigree() {
         </div>`
       : '';
 
+    const multiIds = [...selectedIds].filter(id => id !== 'you' && byId[id]);
+    const multiHeaderHtml = multiIds.length >= 2
+      ? `<div class="multi-sel-bar">
+          <div class="kicker mono" style="margin:0;">MULTI-SELECT (${multiIds.length} BRANCHES HIGHLIGHTED)</div>
+          <div class="multi-sel-chips">
+            ${multiIds.map(id => {
+              const n = byId[id];
+              return `<button type="button" class="badge-tag multi-chip ${id === node.id ? 'badge-solid' : ''}" data-remove-sel="${id}" title="Click to remove ${n.name}">${n.name} ×</button>`;
+            }).join('')}
+          </div>
+        </div>`
+      : '';
+
     inspectorEl.innerHTML = `
       <div style="width:100%;display:flex;flex-direction:column;gap:10px;">
+        ${multiHeaderHtml}
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
           <div class="pedigree-inspector-main">
             ${node.photo ? `<img class="dossier-portrait" src="${node.photo}" alt="${node.name}" />` : ''}
@@ -141,23 +172,38 @@ export function initPedigree() {
         ${recHtml}
       </div>
     `;
+
+    inspectorEl.querySelectorAll('[data-remove-sel]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.removeSel;
+        selectedIds.delete(id);
+        if (selectedIds.size === 0) selectedIds.add('you');
+        const nextActive = selectedIds.has(activeId) ? activeId : [...selectedIds][selectedIds.size - 1];
+        activeId = nextActive;
+        renderInspector(byId[activeId] || byId.you);
+        render(false);
+      });
+    });
   }
 
   function render(shouldFit = false) {
     const tree = FAMILY_TREES[version];
     const byId = Object.fromEntries(tree.nodes.map(n => [n.id, n]));
-    const path = computePathToSelf(tree, selectedId);
-    const hasHighlight = selectedId !== 'you';
+    const activeSel = [...selectedIds].filter(id => byId[id]);
+    const hasHighlight = activeSel.some(id => id !== 'you');
+    const path = hasHighlight ? computeUnionPaths(tree, activeSel) : { nodes: new Set(['you']), edges: new Set() };
 
     const hasGen5 = tree.nodes.some(n => n.row === 5);
+    const hasGenNeg1 = tree.nodes.some(n => n.row === -1);
     const rowBands = hasGen5
       ? [
-          { y: 62, label: 'GEN +5 (TO +8) · 3RD–6TH GREAT-GRANDPARENTS (1756–1920)' },
+          { y: 62, label: 'GEN +5 (TO +8) · 3RD–7TH GREAT-GRANDPARENTS (1702–1920)' },
           { y: 176, label: 'GEN +4 · 2ND GREAT-GRANDPARENTS' },
           { y: 292, label: 'GEN +3 · GREAT-GRANDPARENTS & 2ND GREAT-AUNTS/UNCLES' },
           { y: 410, label: 'GEN +2 · GRANDPARENTS & GREAT-AUNTS/UNCLES' },
           { y: 528, label: 'GEN +1 · PARENTS, UNCLES & 1R COUSINS' },
-          { y: 648, label: 'GEN 0 · YOUR GENERATION' }
+          { y: 648, label: 'GEN 0 · YOUR GENERATION' },
+          ...(hasGenNeg1 ? [{ y: 752, label: 'GEN −1 · DESCENDANTS' }] : [])
         ]
       : [
           { y: 65, label: 'GEN +4 · 2ND GREAT-GRANDPARENTS' },
@@ -187,9 +233,9 @@ export function initPedigree() {
 
     tree.nodes.forEach(n => {
       const inPath = path.nodes.has(n.id);
-      const isSelected = n.id === selectedId;
+      const isSelected = selectedIds.has(n.id) && (hasHighlight || n.id === 'you');
       const color = isSelected || (hasHighlight && inPath) ? 'var(--ink-blue)' : branchColor(n.branch);
-      const opacity = hasHighlight && !inPath ? 0.3 : 1;
+      const opacity = hasHighlight && !inPath ? 0.25 : 1;
       const boxW = Math.max(126, n.name.length * 7.6 + 26, n.named ? n.rel.length * 6.5 + 24 : 0);
       const boxH = n.named ? 42 : 32;
 
@@ -211,8 +257,27 @@ export function initPedigree() {
       el.addEventListener('click', e => {
         e.stopPropagation();
         const node = byId[el.dataset.node];
-        selectedId = node.id;
-        renderInspector(node);
+        const isMulti = multiMode || e.shiftKey || e.metaKey || e.ctrlKey;
+        if (isMulti) {
+          if (node.id === 'you') {
+            selectedIds = new Set(['you']);
+            activeId = 'you';
+          } else {
+            selectedIds.delete('you');
+            if (selectedIds.has(node.id)) selectedIds.delete(node.id);
+            else selectedIds.add(node.id);
+            if (selectedIds.size === 0) {
+              selectedIds.add('you');
+              activeId = 'you';
+            } else {
+              activeId = selectedIds.has(node.id) ? node.id : [...selectedIds][selectedIds.size - 1];
+            }
+          }
+        } else {
+          selectedIds = new Set([node.id]);
+          activeId = node.id;
+        }
+        renderInspector(byId[activeId] || node);
         render(false);
       });
     });
@@ -285,21 +350,34 @@ export function initPedigree() {
     }
   }, { passive: false });
 
+  btnMulti?.addEventListener('click', () => {
+    multiMode = !multiMode;
+    btnMulti.classList.toggle('active', multiMode);
+  });
+  btnClearSel?.addEventListener('click', () => {
+    selectedIds = new Set(['you']);
+    activeId = 'you';
+    const youNode = FAMILY_TREES[version].nodes.find(n => n.id === 'you') || FAMILY_TREES[version].nodes[0];
+    render(false);
+    renderInspector(youNode);
+  });
   btnZoomIn.addEventListener('click', () => zoomBy(1.22));
   btnZoomOut.addEventListener('click', () => zoomBy(0.82));
   btnZoomFit.addEventListener('click', () => fitToViewport());
   btn2025.addEventListener('click', () => {
     version = '2025'; btn2025.classList.add('active'); btn2023.classList.remove('active');
-    selectedId = 'you'; render(true); renderInspector(FAMILY_TREES[version].nodes[0]);
+    selectedIds = new Set(['you']); activeId = 'you'; render(true);
+    renderInspector(FAMILY_TREES[version].nodes.find(n => n.id === 'you') || FAMILY_TREES[version].nodes[0]);
   });
   btn2023.addEventListener('click', () => {
     version = '2023'; btn2023.classList.add('active'); btn2025.classList.remove('active');
-    selectedId = 'you'; render(true); renderInspector(FAMILY_TREES[version].nodes[0]);
+    selectedIds = new Set(['you']); activeId = 'you'; render(true);
+    renderInspector(FAMILY_TREES[version].nodes.find(n => n.id === 'you') || FAMILY_TREES[version].nodes[0]);
   });
   window.addEventListener('resize', () => fitToViewport());
 
   render(true);
-  renderInspector(FAMILY_TREES[version].nodes[0]);
+  renderInspector(FAMILY_TREES[version].nodes.find(n => n.id === 'you') || FAMILY_TREES[version].nodes[0]);
 
   // Render FIG. 06B: Leeds Method Clusters & Archival Confidence Diagram
   const leedsEl = document.getElementById('leeds-diagram');
@@ -368,7 +446,8 @@ export function initPedigree() {
         }
         const node = FAMILY_TREES['2025'].nodes.find(n => n.id === targetId);
         if (node) {
-          selectedId = node.id;
+          selectedIds = new Set([node.id]);
+          activeId = node.id;
           renderInspector(node);
           render(false);
           document.getElementById('pedigree-viewport')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -428,7 +507,8 @@ export function initPedigree() {
         }
         const node = FAMILY_TREES['2025'].nodes.find(n => n.id === targetId);
         if (node) {
-          selectedId = node.id;
+          selectedIds = new Set([node.id]);
+          activeId = node.id;
           renderInspector(node);
           render(false);
           document.getElementById('pedigree-viewport')?.scrollIntoView({ behavior: 'smooth', block: 'center' });

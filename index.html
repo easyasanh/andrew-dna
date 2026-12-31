@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=22" />
 </head>
 <body>
   <!-- Masthead -->
@@ -376,13 +376,17 @@
             <div class="kicker mono">PLATE 06 · 11-GENERATION DNA &amp; ARCHIVAL CONSTELLATION (1702–2025)</div>
             <h2 class="chapter-title">Living Pedigree &amp; Ancestor Archive</h2>
             <p class="chapter-desc">
-              Maternal (McCabe / Reid / Poole / Black — traced to 1702) and paternal (Hreiz / Arbid / Fakhry / Ballan / Daimsis / Kyriakos) lineages across 65 clickable nodes and 10 archival portraits.
+              Maternal (McCabe / Reid / Poole / Black — traced to 1702) and paternal (Hreiz / Arbid / Fakhry / Ballan / Daimsis / Kyriakos) lineages across 68 clickable nodes and 9 archival portraits. Tap <strong>MULTI</strong> or <kbd>Shift</kbd>+click to highlight multiple branches together.
             </p>
           </div>
           <div class="controls-row">
             <div class="segmented" role="group" aria-label="Tree version">
-              <button id="tree-v2025" class="seg-btn active" type="button">2025 MASTER (65)</button>
+              <button id="tree-v2025" class="seg-btn active" type="button">2025 MASTER (68)</button>
               <button id="tree-v2023" class="seg-btn" type="button">2023 SNAPSHOT (32)</button>
+            </div>
+            <div class="segmented" role="group" aria-label="Multi-select controls">
+              <button id="tree-multi-toggle" class="seg-btn" type="button" title="Select multiple nodes or branches simultaneously">MULTI</button>
+              <button id="tree-clear-sel" class="seg-btn" type="button" title="Clear selection back to Andrew Hariz">CLEAR</button>
             </div>
             <div class="segmented" role="group" aria-label="Zoom controls">
               <button id="tree-zoom-out" class="seg-btn" type="button">−</button>
@@ -432,7 +436,7 @@
         <div class="frame-box" style="margin-top: 16px;">
           <div class="cell-bar mono">
             <span>FIG. 06D · ARCHIVAL ANCESTOR PORTRAIT SPECIMENS (1804–2014)</span>
-            <span>10 HISTORICAL PORTRAITS · CLICK TO TRACE ON PEDIGREE</span>
+            <span>9 DISTINCT PORTRAITS · CLICK TO TRACE ON PEDIGREE</span>
           </div>
           <div id="portrait-gallery" class="portrait-grid"></div>
         </div>
@@ -456,6 +460,6 @@
     </div>
   </footer>
 
-  <script type="module" src="js/main.js?v=21"></script>
+  <script type="module" src="js/main.js?v=22"></script>
 </body>
 </html>

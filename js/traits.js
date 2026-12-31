@@ -1,4 +1,4 @@
-import { TRAITS_DATA } from '../data/genome-data.js?v=21';
+import { TRAITS_DATA } from '../data/genome-data.js?v=22';
 
 export function initTraits() {
   const clockEl = document.getElementById('circadian-clock');

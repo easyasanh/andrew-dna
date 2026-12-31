@@ -656,7 +656,6 @@ export const ARCHIVAL_PORTRAITS = [
   { nodeId: 'g3_poole_bull', name: 'Ann Lydia Bull (Poole)', dates: '1848–1893', role: '3rd Great-Grandmother · Finsbury / Islington', caption: 'Machinist; married Ebenezer Poole 26 Mar 1869 at St Mark Myddelton Sq, Islington.', src: 'assets/ancestors/ann-lydia-bull.jpg' },
   { nodeId: 'g2_margaret_black', name: 'Margaret Black (Reid)', dates: '1866–1931', role: '2nd Great-Grandmother · Girvan, Ayrshire', caption: 'Born Girvan, Ayrshire, Scotland (source of maternal Scottish DNA); married Frederick Reid.', src: 'assets/ancestors/margaret-black-reid.jpg' },
   { nodeId: 'g2_william_poole', name: 'William Richard Poole', dates: '1871–1926', role: '2nd Great-Grandfather · Kingsland / Hackney', caption: 'Wine Cellarman & Distillers Porter; married Frances Mary Johnson 24 Oct 1891 in Hackney.', src: 'assets/ancestors/william-richard-poole.jpg' },
-  { nodeId: 'g2_frances_johnson', name: 'Frances Mary Johnson (Poole)', dates: '1872–1941', role: '2nd Great-Grandmother · St Luke · mtDNA H', caption: 'Direct maternal-line carrier of Haplogroup H; mother of Louisa Annie Poole & 16 siblings.', src: 'assets/ancestors/frances-mary-johnson.jpg' },
   { nodeId: 'gg_henry_poole', name: 'Henry Michael Poole', dates: '1906–1967', role: '2nd Great-Uncle · Hackney → Liverpool', caption: 'Younger brother of Louisa Annie Poole; enhanced archival portrait from McCabe Family Tree.', src: 'assets/ancestors/henry-michael-poole.jpg' },
   { nodeId: 'gu_ada_reid', name: 'Ada Dorothy Reid', dates: '1919–2014', role: '1st Cousin 2R · Bethnal Green → Hampshire', caption: 'Daughter of Charles William Reid & Ada Ellis (niece of RAF Sgt. James William Wallace Reid).', src: 'assets/ancestors/ada-dorothy-reid.jpg' },
   { nodeId: 'edmund_mccabe', name: 'Kathleen Anna McCabe', dates: '1919–2007', role: 'Half-1st Cousin 1R · Lynn / Norfolk, MA', caption: 'Daughter of Castleblayney-born Police Officer Peter McCabe (1888–1978, half-brother of Thomas McCabe).', src: 'assets/ancestors/kathleen-anna-mccabe.jpg' },
@@ -699,18 +698,23 @@ export const ARCHIVAL_RECORDS = [
 
 export const FAMILY_TREES = {
   '2025': {
-    label: '2025 Master Tree (v3.1 · 65 Nodes · 1702–2025 Verified)',
+    label: '2025 Master Tree (v3.2 · 68 Nodes · 1702–2025)',
     computed: '2025-04-24',
     width: 3020,
-    height: 725,
+    height: 820,
     nodes: [
+      // GEN -1 (y: 752 — descendants below Gen 0)
+      { id: 'patrick_son', row: -1, x: 1885, y: 752, name: 'Patrick\'s Son', rel: 'Son of Patrick Hariz', branch: 'paternal', up: 2, down: 2, named: false, note: 'Son of Patrick Hariz (باتريك حريز). Not listed in public Lebanese voter-roll excerpts on 3ayli.com; name pending family confirmation.' },
+
       // GEN 0 (y: 648)
       { id: 'david', row: 0, x: 130, y: 648, name: 'David Hoskins', rel: '346 cM · X-DNA', branch: 'maternal', up: 2, down: 2, named: true, url: 'https://you.23andme.com/profile/e3bfa5329eb8b1b8/', note: '4.65% / 346 cM (19 segs) + 56.6 cM X-DNA · mtDNA H · Lists Reid, Poole, Essex' },
       { id: 'kirsty', row: 0, x: 335, y: 648, name: 'Kirsty S', rel: '303 cM · 2nd Cousin', branch: 'maternal', up: 3, down: 3, named: true, url: 'https://you.23andme.com/profile/97ca829736ccf4fc/', note: '4.07% / 303 cM (13 segs) + 65.3 cM X-DNA · mtDNA H · Daughter of Julie S · Lists Reid, Poole, Lincolnshire, Essex' },
       { id: 'jchap', row: 0, x: 560, y: 648, name: 'J Chapman', rel: '2.71% · 2nd Cousin', branch: 'maternal', up: 3, down: 3, named: true, url: 'https://you.23andme.com/profile/95cb2bb1ffa07d83/', note: '2.71% (11 segs) · Reid/Poole cluster · Shares 4.34% with Julie S & 4.56% with David Hoskins' },
       { id: 'you', row: 0, x: 1120, y: 648, name: 'Andrew Hariz', rel: 'Self', branch: 'self', up: 0, down: 0, named: true, url: 'https://you.23andme.com/profile/85ddbf5a2ba625ae/', note: 'Anchor profile · 57.7% European · 42.3% WANA · Haplogroups H (traced to 1780 Sarah Martin) / J-L26 (Iskandar Hreiz)' },
       { id: 'melissa', row: 0, x: 1330, y: 648, name: 'Melissa Hariz', rel: 'Full Sister', branch: 'self', up: 1, down: 1, named: true, note: 'Full sister · Child of Caroline McCabe & Toufic Hariz · Shares maternal Haplogroup H and all Isles & Levant/Aegean lineages' },
-      { id: 'cynthia_daniel', row: 0, x: 1690, y: 648, name: 'Cynthia & Daniel Hariz', rel: 'Baalbek Nofous · Khawam', branch: 'paternal', up: 2, down: 1, named: true, note: 'Registered in Al-Barraniyeh (Christian Quarter), Baalbek as سينتيا حريز & دانيال حريز (Father: Fredy Hariz, Mother: Claude Khawam / كلود خوام — Melkite Greek Catholic)' },
+      { id: 'cynthia_daniel', row: 0, x: 1690, y: 648, name: 'Cynthia & Daniel Hariz', rel: 'Baalbek Nofous · Khawam', branch: 'paternal', up: 2, down: 1, named: true, note: 'Registered in Al-Barraniyeh (Christian Quarter), Baalbek as سينتيا حريز (b. 21 Aug 1981, age ~45) & دانيال حريز (Father: Fredy Hariz, Mother: Claude Khawam / كلود خوام — Melkite Greek Catholic).' },
+      { id: 'esmeralda_barakhsh', row: 0, x: 2045, y: 648, name: 'Esmeralda Barakhsh', rel: 'اسمرلدا برخش · Joun, Chouf', branch: 'paternal', up: 3, down: 2, named: true, note: 'Documented in Joun, Chouf (3ayli.com) as اسمرلدا برخش — daughter of Michel Barakhsh (ميشال برخش) & Beauty Hariz (بيوتي حريز, 94% sister of Fredy Hariz). First cousin once removed / cousin line.' },
+      { id: 'antoine_j_hreiz', row: 0, x: 2335, y: 648, name: 'Antoine Joseph Hreiz', rel: 'أنطوان جوزيف حريز · Zahlé', branch: 'paternal', up: 4, down: 2, named: true, note: 'Documented in Mar Mikhael, Zahlé (3ayli.com) as أنطوان حريز — son of Joseph Hreiz & Antoinette Iskandar Hreiz (أنطوانيت اسكندر حريز), bridging Zahlé & Baalbek.' },
       { id: 'anthony_daimsis', row: 0, x: 2635, y: 648, name: 'Prof. Anthony R. Daimsis (?)', rel: 'Ottawa · Daimsis Kin', branch: 'paternal', up: 3, down: 2, named: true, note: 'University of Ottawa Law Professor (educated Ottawa/Montreal; lectured at USEK Beirut 2019) · Carries grandfather Antoine/Antonios Daimsis\'s name within the Montreal/Ottawa Daimsis branch (90%)' },
       { id: 'yara', row: 0, x: 2860, y: 648, name: 'Yara Succar', rel: '52 cM · 3rd Cousin', branch: 'paternal', up: 4, down: 4, named: true, url: 'https://you.23andme.com/profile/166663b1ae994d05/', note: '0.70% / 52 cM (4 segs) · 100% WANA · Bsharri/Qadisha Maronite cluster (1C Charbel Habchy; Kayrouz / Silvia Haddad Abed — linked via Wadi3a Fakhry)' },
 
@@ -763,7 +767,7 @@ export const FAMILY_TREES = {
       { id: 'g2_frederick_reid', row: 4, x: 235, y: 176, name: 'Frederick Reid', rel: '1857–1926 · Spitalfields', branch: 'maternal', up: 4, down: 0, named: true, deceased: true, note: 'CONFIRMED (100%): Maternal 2nd Great-Grandfather · Born ~1857 Spitalfields, London (Fish Cooper / Herring Curer) – died 22 Apr 1926 · Son of James Reid (1829) & Ellen Smith (1831); brother of Alice (1862), Arthur (1867) & James (1870)' },
       { id: 'g2_margaret_black', row: 4, x: 470, y: 176, name: 'Margaret Black', rel: '1866–1931 · Ayrshire · Photo', branch: 'maternal', up: 4, down: 0, named: true, deceased: true, photo: 'assets/ancestors/margaret-black-reid.jpg', note: 'CONFIRMED (100%): Maternal 2nd Great-Grandmother · Born 29 Jan 1866 Girvan, Ayrshire, Scotland – died 12 Oct 1931 (daughter of John O. Black & Jane McCormick; sister of Alexander Black b. 1882) — source of maternal Scottish chromosomes (chr6 & chr17).' },
       { id: 'g2_william_poole', row: 4, x: 740, y: 176, name: 'William Richard Poole', rel: '1871–1926 · Hackney · Photo', branch: 'maternal', up: 4, down: 0, named: true, deceased: true, photo: 'assets/ancestors/william-richard-poole.jpg', note: 'CONFIRMED (100%): Maternal 2nd Great-Grandfather · Born 14 Jul 1871 Kingsland, London (Wine Cellarman / Porter at distillers) · Married Frances Mary Johnson 24 Oct 1891 Hackney (1b/971) · Died 1926 Shoreditch' },
-      { id: 'g2_frances_johnson', row: 4, x: 1010, y: 176, name: 'Frances Mary Johnson', rel: '1872–1941 · mtDNA H · Photo', branch: 'maternal', up: 4, down: 0, named: true, deceased: true, photo: 'assets/ancestors/frances-mary-johnson.jpg', note: 'CONFIRMED (100%): Maternal 2nd Great-Grandmother · Born 18 Nov 1872 St Luke, London – died 1941 Surrey SE · Direct maternal-line mtDNA H carrier; daughter of Frederick Johnson (1851–1930) & Frances Mary Slater (b. 1853)' },
+      { id: 'g2_frances_johnson', row: 4, x: 1010, y: 176, name: 'Frances Mary Johnson', rel: '1872–1941 · mtDNA H', branch: 'maternal', up: 4, down: 0, named: true, deceased: true, note: 'CONFIRMED (100%): Maternal 2nd Great-Grandmother · Born 18 Nov 1872 St Luke, London – died 1941 Surrey SE · Direct maternal-line mtDNA H carrier; daughter of Frederick Johnson (1851–1930) & Frances Mary Slater (b. 1853). Separate portrait not yet available (MyHeritage shares a group photo with William Richard Poole).' },
       { id: 'g2_patrick_mccabe', row: 4, x: 1355, y: 176, name: 'Patrick McCabe', rel: '1823–1906 · Co. Monaghan', branch: 'maternal', up: 4, down: 0, named: true, deceased: true, note: 'CONFIRMED (100% via MyHeritage): Maternal 2nd Great-Grandfather · Born 1823 in County Monaghan, Ireland – died 1906 (age ~83; partner MacDonald) · Father of Thomas McCabe (Sr.)' },
       { id: 'g2_iskandar', row: 4, x: 1625, y: 176, name: 'Iskandar Hreiz', rel: 'إسكندر حريز · Zahlé/Baalbek', branch: 'paternal', up: 4, down: 0, named: true, deceased: true, note: 'CONFIRMED (100%): Paternal 2nd Great-Grandfather · Father of Toufic Iskandar Hreiz & Antoinette Iskandar Hreiz · Registered in Mar Mikhael, Zahlé & Baalbek Melkite/Christian Hreiz clan (Y-DNA J-L26)' },
       { id: 'g2_ballan', row: 4, x: 1845, y: 176, name: 'Jameele Ballan', rel: 'جميلة بلان · Homs, Syria', branch: 'paternal', up: 4, down: 0, named: true, deceased: true, note: 'CONFIRMED (100%): From Homs, Syria (Greek Orthodox / Melkite Ballan clan, corresponding to the Homs 23andMe region) · Recorded in Mar Mikhael, Zahlé Nofous as wife of Iskandar Hreiz & mother of Antoinette (95% 2nd Great-GM; 5% Iskandar\'s mother)' },
@@ -787,7 +791,10 @@ export const FAMILY_TREES = {
       ['mom', 'mgm'], ['mom', 'mgf'],
       ['dad', 'pgf'], ['dad', 'pgm'],
       ['patrick', 'pgf'], ['patrick', 'pgm'],
+      ['patrick_son', 'patrick'],
       ['cynthia_daniel', 'pgf'],
+      ['esmeralda_barakhsh', 'gu_beauty'],
+      ['antoine_j_hreiz', 'gg_antoinette'],
       ['mgm', 'gg_james_reid'], ['mgm', 'gg_louisa_poole'],
       ['gu_julie', 'gg_james_reid'], ['gu_julie', 'gg_louisa_poole'], ['gu_julie', 'julie'], ['julie', 'kirsty'],
       ['gu_chap', 'gg_james_reid'], ['gu_chap', 'gg_louisa_poole'], ['gu_chap', 'c1r_chap'], ['c1r_chap', 'jchap'],
