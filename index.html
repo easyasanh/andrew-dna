@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=34" />
+  <link rel="stylesheet" href="styles.css?v=35" />
 </head>
 <body>
   <!-- Masthead -->
@@ -31,9 +31,10 @@
         <a href="#traits" class="nav-link">05 TRAITS</a>
         <a href="#pedigree" class="nav-link">06 PEDIGREE</a>
         <a href="#research" class="nav-link">07 RESEARCH</a>
+        <a href="#highlights" class="nav-link">08 HIGHLIGHTS</a>
       </nav>
       <select class="select-input mono" id="chapter-menu" aria-label="Jump to chapter">
-        <option value="top">INDEX</option><option value="genome">01 Genome</option><option value="atlas">02 Atlas</option><option value="timeline">03 Timeline</option><option value="historical">04 Historical</option><option value="traits">05 Traits</option><option value="pedigree">06 Pedigree</option><option value="research">07 Research</option>
+        <option value="top">INDEX</option><option value="genome">01 Genome</option><option value="atlas">02 Atlas</option><option value="timeline">03 Timeline</option><option value="historical">04 Historical</option><option value="traits">05 Traits</option><option value="pedigree">06 Pedigree</option><option value="research">07 Research</option><option value="highlights">08 Highlights</option>
       </select>
       <button id="theme-toggle" class="icon-btn mono" type="button" aria-label="Toggle inverted theme">
         INVERT
@@ -50,6 +51,7 @@
     <a href="#traits" data-rail="traits">05</a>
     <a href="#pedigree" data-rail="pedigree">06</a>
     <a href="#research" data-rail="research">07</a>
+    <a href="#highlights" data-rail="highlights">08</a>
   </aside>
 
   <main id="top">
@@ -452,15 +454,28 @@
       <div id="journeys" class="frame-box family-block"></div>
       <div id="network" class="frame-box family-block"></div>
     </section>
+
+    <!-- ===================== 08. HIGHLIGHTS & NOTABLE STORIES ===================== -->
+    <section class="chapter container" id="highlights">
+      <div class="chapter-header">
+        <div>
+          <div class="kicker mono">PLATE 08 · NOTABLE PEOPLE, INCIDENTS &amp; DISCOVERIES</div>
+          <h2 class="chapter-title">Archive Highlights</h2>
+          <p class="chapter-desc">Selected jobs, historical incidents, coincidences, portraits, and genomic quirks linked to the people and primary sources behind them.</p>
+        </div>
+        <div class="segmented" id="highlights-filter" role="group" aria-label="Filter highlights"></div>
+      </div>
+      <div id="highlights-grid" class="highlights-grid"></div>
+    </section>
   </main>
 
   <footer class="site-footer container">
     <div class="footer-inner mono">
       <span>SPECIMEN AH-23 · ANDREW HARIZ · andrew.hariz.co.uk</span>
-      <span>KEYS: [1–7] CHAPTERS · [I] INVERT · [/] SEARCH TRAITS · [CMD+P] PRINT MONOGRAPH</span>
+      <span>KEYS: [1–8] CHAPTERS · [I] INVERT · [/] SEARCH TRAITS · [CMD+P] PRINT MONOGRAPH</span>
     </div>
   </footer>
 
-  <script type="module" src="js/main.js?v=34"></script>
+  <script type="module" src="js/main.js?v=35"></script>
 </body>
 </html>

@@ -5,6 +5,7 @@ import { initTimeline } from './timeline.js?v=28';
 import { initHistorical } from './historical.js?v=28';
 import { initTraits } from './traits.js?v=28';
 import { initPedigree } from './pedigree.js?v=34';
+import { initHighlights } from './highlights.js?v=35';
 
 function initHeroBar() {
   const bar = document.getElementById('hero-ancestry-bar');
@@ -70,7 +71,7 @@ function initScrollSpy() {
 }
 
 function initKeyboard(toggleTheme) {
-  const chapters = ['genome', 'atlas', 'timeline', 'historical', 'traits', 'pedigree', 'research'];
+  const chapters = ['genome', 'atlas', 'timeline', 'historical', 'traits', 'pedigree', 'research', 'highlights'];
   window.addEventListener('keydown', (e) => {
     if (document.body.classList.contains('has-fullscreen-overlay')) return;
     const tag = document.activeElement?.tagName;
@@ -79,7 +80,7 @@ function initKeyboard(toggleTheme) {
       return;
     }
     if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key >= '1' && e.key <= '7') {
+    if (e.key >= '1' && e.key <= '8') {
       document.getElementById(chapters[+e.key - 1])?.scrollIntoView({ behavior: 'auto' });
     } else if (e.key === 'i' || e.key === 'I') {
       toggleTheme();
@@ -110,3 +111,4 @@ initTimeline();
 initHistorical();
 initTraits();
 initPedigree();
+initHighlights();
