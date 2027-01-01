@@ -1595,7 +1595,7 @@ export const records = [
     event: 'William Laing and his father Walter',
     date: 'c. 1680–18th century',
     names:
-      'Beattie identifies William of Meikledale as Walter Laing’s son (married a Johnstone of Annandale; siblings Gilbert of St. Petersburg, Violet m. David Scott of Blackhall, Murzy m. John Laing of Westerkirk, and Margaret m. Elliot of Borthwickbrae). Beattie places William’s death in 1776, though Roxburgh Sasines prove his brother Gilbert succeeded as heir by 27 Apr 1775. Beattie also traces Walter to “old Bailiff Laing of Hawick” — comparable to Bailie James Laing of Hawick (1680–1685) in Annals of Hawick.',
+      'Beattie identifies William of Meikledale as Walter Laing’s son (married a Johnstone of Annandale; siblings Gilbert of St. Petersburg, Violet m. David Scott of Blackhall, Murzy m. John Laing of Westerkirk, and Margaret m. Elliot of Borthwickbrae). Beattie places William’s death in 1776, though Roxburgh Sasines prove his brother Gilbert succeeded as heir by 27 Apr 1775. Beattie also traces Walter to “old Bailiff Laing of Hawick” — comparable to Bailie James Laing of Hawick (from 1670 into the 1680s) in Annals of Hawick.',
     district: 'Scottish Borders',
     ref: 'The Chronicles of Muckledale, p. 121. Robson, pp. 135–137',
     kind: 'Historical sources',
@@ -1614,7 +1614,7 @@ export const records = [
     event: 'Old Melrose sasines: William & Gilbert Laing',
     date: '26 Apr 1754 – 6 Jun 1777',
     names:
-      'Robert Fisher conveyed Old Melrose (6 Apr 1754) to William Laing of Meikledale, Chamberlain to the Duke of Buccleuch (sasine 26 Apr 1754). On 27 Apr 1775 brother Gilbert Laing (St. Petersburg merchant, distinct from Orkney Gilbert Laing Meason, 1769–1832) obtained sasine on a precept of Clare Constat as heir of William. Ravenswood Deeds record transfer from Gilbert Laing, deceased, to Walter Elliott on 6 Jun 1777.',
+      'Robert Fisher conveyed Old Melrose (6 Apr 1754) to William Laing of Meikledale, Chamberlain to the Duke of Buccleuch (sasine 26 Apr 1754). On 27 Apr 1775 brother Gilbert Laing (St. Petersburg merchant, distinct from Orkney Gilbert Laing Meason, 1769–1832) obtained sasine on a precept of Clare Constat as heir of William. Gilbert leased Old Melrose to Andrew Sibbald on 17 Feb 1776 (NRS GD1/249/14), and Ravenswood Deeds transfer Old Melrose from Gilbert Laing, deceased, to Walter Elliott on 6 Jun 1777.',
     district: 'Old Melrose, Roxburghshire',
     ref: 'Roxburgh Sasines XXII:72–75 · Ravenswood Deeds 1777',
     kind: 'Historical sources',
