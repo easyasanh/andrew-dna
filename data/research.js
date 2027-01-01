@@ -142,13 +142,13 @@ export const questions = [
   ],
   [
     'Johnston and Laing in the Scottish Borders',
-    'Candidate line to 1696',
+    'Primary sasines verified (1754–1777) · candidate line to c. 1680',
     'Legal and parish records',
     'isobel john_j laing johnston',
-    'laing-contract laing-walter laing-1696 johnston',
-    'The 1767 marriage contract inventory identifies Isobel Laing’s father as William of Meikledale. Beattie names William’s father Walter. The 1696 parliamentary record names John Laing of Westerkirk.',
-    'The descent depends on matching Laing Johnston’s baptism to this couple and resolving Walter’s birth and father. The identification of John of Westerkirk as Walter’s father is provisional.',
-    'Locate the Traquair marriage, Laing Johnston’s baptism and the 1767 contract. Compare Walter’s proposed Westerkirk baptism and estate papers with Hawick records.',
+    'laing-contract laing-sasines laing-walter laing-1696 johnston',
+    'The 26 Nov 1767 postnuptial contract inventory (NRS GD237/10/13/13) names John Johnston, tenant in Old Melrose, and Isobel Laing, natural daughter of Mr. William Laing of Meikledale. Melrose Regality Records (NLS) and Roxburgh Sasines (XXII:72–75) record William’s 26 Apr 1754 sasine of Old Melrose and brother Gilbert Laing’s 27 Apr 1775 sasine as heir (distinct from Orkney Gilbert Laing Meason, 1769–1832), proving William died before 27 Apr 1775 rather than 1776. Beattie names William’s father Walter (factor at Newark; m. Johnstone of Annandale) and traces him to “old Bailiff Laing of Hawick” (compare Bailie James Laing of Hawick, 1680–1685). The 1696 parliamentary act names John Laing of Westerkirk.',
+    'Linking Isobel Laing of the 1767 contract to Laing Johnston’s 1773 Stow baptism requires the original parish entry. The candidate parent of Walter remains open between Bailie James Laing of Hawick and John Laing of Westerkirk.',
+    'Locate the Traquair marriage, Laing Johnston’s 1773 Stow baptism, and the full 1767 contract. Compare Walter’s estate papers with Hawick council records (1680–1685) and Westerkirk parish registers.',
   ],
 ].map(([title, status, type, people, sources, evidence, limit, next]) => ({
   title,
@@ -177,6 +177,8 @@ export const observations = [
     id,
     'Family hypothesis',
   ]),
+  ['isobel', 'Father’s death (William Laing)', 'By 27 Apr 1775', 'Roxburgh Sasines XXII:72–75 (NLS)'],
+  ['isobel', 'Father’s death (William Laing)', 'Summer/harvest 1776', 'Thomas Beattie, Chronicles of Muckledale'],
 ];
 
 // Approximate town centres. Dates mark evidence at the destination, not departure.

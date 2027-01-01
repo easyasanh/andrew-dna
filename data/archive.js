@@ -596,7 +596,13 @@ export const people = {
   laing: { name: 'Laing Johnston', rel: '1773–1858', row: 7, branch: 'maternal', note: '' },
   howell: { name: 'Ann Howell', rel: 'm. 1800 · London', row: 7, branch: 'maternal', note: '' },
   john_j: { name: 'John Johnston', rel: '1739 · Traquair', row: 8, branch: 'maternal', note: '' },
-  isobel: { name: 'Isobel Laing', rel: 'Peeblesshire', row: 8, branch: 'maternal', note: '' },
+  isobel: {
+    name: 'Isobel Laing',
+    rel: 'm. 1767 · Old Melrose / Peeblesshire',
+    row: 8,
+    branch: 'maternal',
+    note: 'Named as natural daughter of Mr. William Laing of Meikledale in the 26 Nov 1767 postnuptial contract with John Johnston, tenant in Old Melrose (NRS GD237/10/13/13). Comparison with Traquair parish entries and Laing Johnston’s 1773 baptism remains open.',
+  },
   gs: { name: 'George Slater', rel: '1826–1898', row: 6, branch: 'maternal', note: '' },
   taylor: { name: 'Sarah Taylor', rel: 'b. 1824', row: 6, branch: 'maternal', note: '' },
   es: { name: 'Edward John Slater', rel: '1801–1885', row: 7, branch: 'maternal', note: '' },
@@ -1589,7 +1595,7 @@ export const records = [
     event: 'William Laing and his father Walter',
     date: 'c. 1680–18th century',
     names:
-      'Beattie identifies William of Meikledale as Walter Laing’s son. Robson estimates Walter’s birth around 1680. A local history proposes a 1694 Westerkirk baptism, so the age and identity need comparison.',
+      'Beattie identifies William of Meikledale as Walter Laing’s son (married a Johnstone of Annandale; siblings Gilbert of St. Petersburg, Violet m. David Scott of Blackhall, Murzy m. John Laing of Westerkirk, and Margaret m. Elliot of Borthwickbrae). Beattie places William’s death in 1776, though Roxburgh Sasines prove his brother Gilbert succeeded as heir by 27 Apr 1775. Beattie also traces Walter to “old Bailiff Laing of Hawick” — comparable to Bailie James Laing of Hawick (1680–1685) in Annals of Hawick.',
     district: 'Scottish Borders',
     ref: 'The Chronicles of Muckledale, p. 121. Robson, pp. 135–137',
     kind: 'Historical sources',
@@ -1599,6 +1605,24 @@ export const records = [
     altUrl:
       'https://era.ed.ac.uk/server/api/core/bitstreams/d21dae1c-8601-4e2a-a53b-5a2b54445c6a/content#page=160',
     altLabel: 'ROBSON STUDY ↗',
+  },
+  {
+    nodeId: 'isobel',
+    alsoNodes: ['john_j', 'laing'],
+    id: 'laing-sasines',
+    source: 'Melrose Regality Records (NLS) & Roxburgh Sasines',
+    event: 'Old Melrose sasines: William & Gilbert Laing',
+    date: '26 Apr 1754 – 6 Jun 1777',
+    names:
+      'Robert Fisher conveyed Old Melrose (6 Apr 1754) to William Laing of Meikledale, Chamberlain to the Duke of Buccleuch (sasine 26 Apr 1754). On 27 Apr 1775 brother Gilbert Laing (St. Petersburg merchant, distinct from Orkney Gilbert Laing Meason, 1769–1832) obtained sasine on a precept of Clare Constat as heir of William. Ravenswood Deeds record transfer from Gilbert Laing, deceased, to Walter Elliott on 6 Jun 1777.',
+    district: 'Old Melrose, Roxburghshire',
+    ref: 'Roxburgh Sasines XXII:72–75 · Ravenswood Deeds 1777',
+    kind: 'Historical sources',
+    conf: 95,
+    url: 'https://deriv.nls.uk/dcn23/1271/7985/127179851.23.pdf#page=25',
+    urlLabel: 'NLS REGALITY PDF ↗',
+    altUrl: 'https://clanlittlesociety.org/clanhistory.php',
+    altLabel: 'MEIKLEDALE HISTORY ↗',
   },
 ];
 
