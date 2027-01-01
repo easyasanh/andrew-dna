@@ -1614,15 +1614,15 @@ export const records = [
     event: 'Old Melrose sasines: William & Gilbert Laing',
     date: '26 Apr 1754 – 6 Jun 1777',
     names:
-      'Robert Fisher conveyed Old Melrose (6 Apr 1754) to William Laing of Meikledale, Chamberlain to the Duke of Buccleuch (sasine 26 Apr 1754). On 27 Apr 1775 brother Gilbert Laing (St. Petersburg merchant, distinct from Orkney Gilbert Laing Meason, 1769–1832) obtained sasine on a precept of Clare Constat as heir of William. Gilbert leased Old Melrose to Andrew Sibbald on 17 Feb 1776 (NRS GD1/249/14), and Ravenswood Deeds transfer Old Melrose from Gilbert Laing, deceased, to Walter Elliott on 6 Jun 1777.',
+      'Robert Fisher conveyed Old Melrose (6 Apr 1754) to William Laing of Meikledale, Chamberlain to the Duke of Buccleuch (sasine 26 Apr 1754). On 27 Apr 1775 brother Gilbert Laing (St. Petersburg merchant married to Elizabeth Gardner; distinct from Orkney Gilbert Laing Meason, 1769–1832) obtained sasine as heir of William. Gilbert leased Old Melrose to Andrew Sibbald on 17 Feb 1776 (NRS GD1/249/14), carried diplomatic correspondence for the British envoy in Russia, suffered a stroke, and died in March 1777 — sparking a will dispute between Elizabeth Gardner, his uncle John Laing, and brother-in-law John Eliot. Ravenswood Deeds transfer Old Melrose from Gilbert Laing, deceased, to Walter Elliott on 6 Jun 1777.',
     district: 'Old Melrose, Roxburghshire',
     ref: 'Roxburgh Sasines XXII:72–75 · Ravenswood Deeds 1777',
     kind: 'Historical sources',
     conf: 95,
     url: 'https://deriv.nls.uk/dcn23/1271/7985/127179851.23.pdf#page=25',
     urlLabel: 'NLS REGALITY PDF ↗',
-    altUrl: 'https://clanlittlesociety.org/clanhistory.php',
-    altLabel: 'MEIKLEDALE HISTORY ↗',
+    altUrl: 'https://www.euppublishing.com/doi/10.3366/shr.2026.0780',
+    altLabel: 'SCOTTISH HISTORICAL REVIEW ↗',
   },
 ];
 

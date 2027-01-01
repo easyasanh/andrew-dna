@@ -19,11 +19,11 @@ export const highlights = [
     category: 'Occupation',
     conf: '95% · Primary sasines',
     summary:
-      'Mr. William Laing of Meikledale served as Chamberlain to the Duke of Buccleuch and acquired Old Melrose (sasine 26 Apr 1754). His brother Gilbert, trading in St. Petersburg, wrote on 27 Apr 1772 about rebuilding at Old Melrose, inherited it by 27 Apr 1775 (correcting Beattie’s 1776 death date for William), and leased it to Andrew Sibbald in Feb 1776 before dying by 6 Jun 1777. Archival deeds confirm this Gilbert is distinct from Orkney’s Gilbert Laing Meason (1769–1832).',
+      'Mr. William Laing of Meikledale served as Chamberlain to the Duke of Buccleuch and acquired Old Melrose (sasine 26 Apr 1754). His brother Gilbert — trading in St. Petersburg and married to fellow Scot Elizabeth Gardner — carried official correspondence for the British envoy, wrote on 27 Apr 1772 about rebuilding Old Melrose, inherited it by 27 Apr 1775 (correcting Beattie’s 1776 death date for William), and leased it to Andrew Sibbald in Feb 1776. Gilbert suffered a stroke and died in March 1777, leaving his estate to Elizabeth and sparking a legal dispute with his uncle John Laing and brother-in-law John Eliot. Primary records confirm he is distinct from Orkney’s Gilbert Laing Meason (1769–1832).',
     link: 'https://deriv.nls.uk/dcn23/1271/7985/127179851.23.pdf#page=25',
     linkLabel: 'NLS REGALITY RECORDS ↗',
-    altLink: 'https://eprints.oxfordarchaeology.com/2204/1/Old%20Melrose%20DBA.pdf#page=47',
-    altLabel: 'OLD MELROSE INVENTORY ↗',
+    altLink: 'https://www.euppublishing.com/doi/10.3366/shr.2026.0780',
+    altLabel: 'SCOTTISH HISTORICAL REVIEW ↗',
   },
   {
     id: 'hawick-bailie-armstrong',
