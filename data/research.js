@@ -179,6 +179,8 @@ export const observations = [
   ]),
   ['isobel', 'Father’s death (William Laing)', 'By 27 Apr 1775', 'Roxburgh Sasines XXII:72–75 (NLS)'],
   ['isobel', 'Father’s death (William Laing)', 'Summer/harvest 1776', 'Thomas Beattie, Chronicles of Muckledale'],
+  ['gg_victoria', 'Surname', 'Kyriakos (فيكتوريا كيرياكوس)', 'Baalbek civil roll (3ayli.com)'],
+  ['gg_victoria', 'Surname', 'Kiriakides (Κυριακίδης)', 'Sabbagha Family Tree (Ancestry 116751508)'],
 ];
 
 // Approximate town centres. Dates mark evidence at the destination, not departure.

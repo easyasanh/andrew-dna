@@ -350,11 +350,11 @@ export const people = {
     note: 'Antoine or Antonios Daimsis and Victoria Kyriakos are recorded as Mosca’s parents. The proposed earlier generation depends on naming tradition.',
   },
   gg_victoria: {
-    name: 'Victoria Kyriakos',
+    name: 'Victoria Kyriakos (Kiriakides)',
     row: 3,
     branch: 'paternal',
-    rel: 'فيكتوريا كيرياكوس · Baalbek',
-    note: 'Victoria Kyriakos, Βικτωρία Κυριάκου, is named on Mosca’s Baalbek entry. Her parents have not been identified.',
+    rel: '1910–1970 · فيكتوريا كيرياكوس · Baalbek',
+    note: 'Named on Mosca’s Baalbek civil roll as فيكتوريا كيرياكوس (Victoria Kyriakos / Βικτωρία Κυριάκου) and on the Sabbagha Family Tree (Ancestry 116751508) as Victoria Kiriakides (1910–1970). Both derive from the same Greek surname root: Κυριάκος/Κυριάκου vs patronymic Κυριακίδης (“of / son of Kyriakos”). Her parents have not been identified.',
   },
   g2_frederick_reid: {
     name: 'Frederick Reid',
@@ -1285,7 +1285,7 @@ export const records = [
     source: 'Lebanese Nofous (3ayli)',
     event: 'Daimsis × Kyriakos Roll',
     date: 'Baalbek Roll',
-    names: 'Mosca Daimsis (Father: Antoine Daimsis × Mother: Victoria Kyriakos)',
+    names: 'Mosca Daimsis (Father: Antoine Daimsis × Mother: Victoria Kyriakos [Kiriakides])',
     district: 'Al-Barraniyeh (Christian Qtr), Baalbek',
     ref: 'دمسيس / كيرياكوس',
     conf: 100,
