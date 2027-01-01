@@ -1,4 +1,4 @@
-import { people, records } from './archive.js?v=29';
+import { people, records } from './archive.js?v=32';
 
 const catalogue = Object.fromEntries(records.map((record) => [record.id, record]));
 const archive = (id) => {
@@ -126,7 +126,7 @@ export const ukPeople = [
   pin('gg_toufic_sr', 'Baalbek', 'Undated', 'Hariz / Hreiz', 'Civil roll locality',
     'The family archive identifies Toufic as a child of Iskandar Hreiz and Jameele Ballan. His household appears on the Baalbek roll.', [archive('hreiz'), archive('zahle')]),
   pin('gg_lucille', 'Baalbek', 'Undated', 'Hariz / Hreiz', 'Civil roll locality',
-    'Lucille appears in the Baalbek household with Toufic. The archive names Fouad Arbid and Wadi3a Fakhry as her parents.', [archive('hreiz'), archive('fakhry')]),
+    'Lucille appears in the Baalbek household with Toufic. The archive names Fouad Arbid and Wadi’a Fakhry as her parents.', [archive('hreiz'), archive('fakhry')]),
   pin('g2_fouad', 'Baalbek', 'Undated', 'Hariz / Hreiz', 'Family record locality',
     'The archive associates the Arbid family with Baalbek and names Fouad as Lucille’s father.', [archive('fakhry')]),
 ];

@@ -172,7 +172,7 @@ export const people = {
     row: 1,
     branch: 'paternal',
     rel: '99 cM · Mexico',
-    note: 'The Beirut and Bsharri match group includes Yara Succar. A specific path to Wadi3a Fakhry is unconfirmed.',
+    note: 'The Beirut and Bsharri match group includes Yara Succar. A specific path to Wadi’a Fakhry is unconfirmed.',
   },
   gu_ada_reid: {
     name: 'Ada Dorothy Reid',
@@ -245,11 +245,11 @@ export const people = {
     note: 'The Joun roll records Beauty and Michel Barakhsh. The Baalbek surname evidence supports a proposed sibling link to Fredy. A civil extract naming both parents would clarify it.',
   },
   gu_elie: {
-    name: "Elie Na'ash (Naccache)",
+    name: 'Elie Naccache',
     row: 2,
     branch: 'paternal',
     rel: 'إيلي نقاش · Possible half-sibling',
-    note: 'Family confirmation identifies Na’ash as a pronunciation of Naccache (نقاش). The Antelias restaurant association is a family lead. The proposed half-sibling relationship and shared parent remain unverified.',
+    note: 'Family research associates Elie with a restaurant in Antelias. The proposed half-sibling relationship and shared parent remain unverified.',
   },
   pgm: {
     name: 'Mosca Daimsis',
@@ -340,7 +340,7 @@ export const people = {
     row: 3,
     branch: 'paternal',
     rel: 'لوسيل فؤاد عربيد · Baalbek',
-    note: 'Also recorded as Lucia, لوسيا عربيد. Daughter of Fouad Arbid and Wadi3a Fakhry. No maternal haplogroup is assigned from an unresolved DNA match.',
+    note: 'Also recorded as Lucia, لوسيا عربيد. Daughter of Fouad Arbid and Wadi’a Fakhry. No maternal haplogroup is assigned from an unresolved DNA match.',
   },
   gg_antoine: {
     name: 'Antoine Daimsis',
@@ -410,10 +410,10 @@ export const people = {
     row: 4,
     branch: 'paternal',
     rel: 'فؤاد عربيد · 2nd Great-GF',
-    note: 'Paternal 2nd Great-Grandfather · Father of Lucille Fouad Arbid, husband of Wadi3a Fakhry · Baalbek / Mount Lebanon Christian Arbid line',
+    note: 'Paternal 2nd Great-Grandfather · Father of Lucille Fouad Arbid, husband of Wadi’a Fakhry · Baalbek / Mount Lebanon Christian Arbid line',
   },
   g2_fakhry: {
-    name: 'Wadi3a Fakhry',
+    name: 'Wadi’a Fakhry',
     row: 4,
     branch: 'paternal',
     rel: 'وديعة فخري · Bsharri/Baalbek',
@@ -1369,7 +1369,7 @@ export const records = [
     source: 'Lub-anan Official Roll',
     event: 'Arbid × Fakhry (2nd GGP)',
     date: 'Voter Roll',
-    names: 'Fouad Arbid × Wadi3a Fakhry (266 Fakhry/El-Fakhry voters in Deir el-Ahmar)',
+    names: 'Fouad Arbid × Wadi’a Fakhry (266 Fakhry/El-Fakhry voters in Deir el-Ahmar)',
     district: 'Deir el-Ahmar / Bsharri / Baalbek',
     ref: 'عربيد / فخري',
     conf: 100,

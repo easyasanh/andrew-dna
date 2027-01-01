@@ -8,16 +8,17 @@ import {
   matches,
   snapshot,
   reviewed,
-} from '../data/archive.js?v=29';
-import { questions } from '../data/research.js?v=30';
-import { ids, name, forPerson, relationship, trace, conflicts, edges } from './family.js?v=29';
-import { initResearch } from './research.js?v=31';
+} from '../data/archive.js?v=32';
+import { questions } from '../data/research.js?v=32';
+import { ids, name, forPerson, relationship, trace, conflicts, edges } from './family.js?v=32';
+import { initResearch } from './research.js?v=32';
 
 const $ = (id) => document.getElementById(id);
 const simplify = (s) =>
   s
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
+    .replace(/['’‘ʻʿ]/g, '')
     .toLowerCase();
 const match = (s, q) =>
   simplify(q)

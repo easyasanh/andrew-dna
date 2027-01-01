@@ -1,5 +1,5 @@
 import { ukLand } from '../data/uk-land.js?v=31';
-import { ukPeople, ukPlaces, ukRoutes } from '../data/uk-family.js?v=31';
+import { ukPeople, ukPlaces, ukRoutes } from '../data/uk-family.js?v=32';
 
 const project = ([lon, lat]) => [(lon + 10) * 39, (61.2 - lat) * 65];
 const views = {
