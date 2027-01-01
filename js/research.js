@@ -1,6 +1,6 @@
-import { people, records, clusters, matches, shared } from '../data/archive.js?v=28';
-import { questions, routes, places } from '../data/research.js?v=28';
-import { name, conflicts } from './family.js?v=28';
+import { people, records, clusters, matches, shared } from '../data/archive.js?v=29';
+import { questions, routes, places } from '../data/research.js?v=29';
+import { name, conflicts } from './family.js?v=29';
 import { land } from '../data/land.js?v=28';
 const $ = (id) => document.getElementById(id);
 const byKey = Object.fromEntries(records.map((r) => [r.id, r]));

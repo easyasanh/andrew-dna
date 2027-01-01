@@ -4,7 +4,7 @@ import { initAtlas } from './atlas.js?v=28';
 import { initTimeline } from './timeline.js?v=28';
 import { initHistorical } from './historical.js?v=28';
 import { initTraits } from './traits.js?v=28';
-import { initPedigree } from './pedigree.js?v=28';
+import { initPedigree } from './pedigree.js?v=29';
 
 function initHeroBar() {
   const bar = document.getElementById('hero-ancestry-bar');
