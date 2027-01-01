@@ -58,6 +58,18 @@ export function mapArrow([x, y], [u, v], unit, fromRadius, toRadius) {
   return { start, tip, path: 'M' + start + 'Q' + control + ' ' + base,
     head: 'M' + tip + 'L' + left + 'L' + right + 'Z' };
 }
+export function mapGesture(points) {
+  const count = points.length;
+  const center = points.reduce(([x, y], [u, v]) => [x + u / count, y + v / count], [0, 0]);
+  const span = count === 2 ? Math.max(1, Math.hypot(points[0][0] - points[1][0], points[0][1] - points[1][1])) : 1;
+  return { center, span };
+}
+
+export function transformMapView([x, y, w, h], [fromX, fromY], [toX, toY], factor) {
+  const scale = Math.max(6 / w, Math.min(860 / w, factor));
+  return [fromX - (toX - x) * scale, fromY - (toY - y) * scale, w * scale, h * scale];
+}
+
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[c]);
@@ -82,10 +94,12 @@ export function initUkFamilyMap() {
     '<div class="uk-map-layout"><div class="uk-map-column"><div class="archive-tools uk-map-nav">' +
       Object.keys(views).map((name) => tag('button', { type: 'button', 'data-map-view': name }, name)).join('') +
       '<button type="button" data-zoom="out" aria-label="Zoom out">−</button>' +
-      '<button type="button" data-zoom="in" aria-label="Zoom in">+</button></div>' +
-    '<svg class="uk-map-svg" tabindex="0" aria-label="Family map. Drag or use arrow keys to pan. Use plus and minus to zoom.">' +
+      '<button type="button" data-zoom="in" aria-label="Zoom in">+</button>' +
+      '<button type="button" id="uk-map-fullscreen" aria-pressed="false">Fullscreen</button></div>' +
+    '<svg class="uk-map-svg" tabindex="0" aria-label="Family map. Use arrow keys to pan and plus or minus to zoom." aria-describedby="uk-map-controls-hint">' +
       ukLand.map((area) => tag('path', { class: area.focus ? 'uk-land uk-home' : 'uk-land', d: area.d, 'fill-rule': 'evenodd' })).join('') +
       '<g class="uk-map-marks"></g></svg>' +
+      '<p class="uk-map-hint" id="uk-map-controls-hint">Drag to pan. Pinch or double-click to zoom. On a touchscreen, drag with three fingers to pan or double-tap to zoom.</p>' +
       '<p class="uk-map-key"><span class="uk-mum-key">● Mum’s branch</span><span class="uk-dad-key">● Dad’s branch</span>' +
       '<span>○ Other record or research lead</span><span>◇ Standalone record</span><span class="uk-siblings-key">→ Successive children</span>' +
       '<span class="uk-descent-key">→ Parent to child</span><span>Dashed line: proposed link</span></p>' +
@@ -102,6 +116,12 @@ export function initUkFamilyMap() {
   const family = host.querySelector('#uk-map-family');
   const mode = host.querySelector('#uk-map-routes');
   const leads = host.querySelector('#uk-map-leads');
+  const fullscreenButton = host.querySelector('#uk-map-fullscreen');
+  const placeholder = document.createComment('Family map position');
+  const overlay = document.createElement('dialog');
+  overlay.className = 'uk-map-fullscreen-dialog';
+  overlay.setAttribute('aria-label', 'Fullscreen family map');
+  document.body.append(overlay);
   const mum = host.querySelector('#uk-map-mum'), dad = host.querySelector('#uk-map-dad');
   const shown = () => ukPeople.filter((p) => (p.side === 'mum' ? mum.checked : dad.checked) &&
     (!family.value || family.value === p.branch) && (leads.checked || !isLead(p)));
@@ -110,7 +130,12 @@ export function initUkFamilyMap() {
     people.some((p) => p.id === a) && people.some((p) => p.id === b) ? [index] : []);
   let active = 'laing';
   let view = [...views['UK & Ireland']];
-  let drag;
+  const pointers = new Map();
+  let press;
+  let didMove = false;
+  let lastTap;
+  let safariScale;
+  let frame;
 
   function draw() {
     svg.setAttribute('viewBox', view.join(' '));
@@ -196,12 +221,75 @@ export function initUkFamilyMap() {
     if (focus) host.querySelector(focus)?.focus({ preventScroll: true });
   }
 
-  function zoom(factor) {
-    const [x, y, w, h] = view;
-    const scale = Math.max(6 / w, Math.min(860 / w, factor));
-    view = [x + w * (1 - scale) / 2, y + h * (1 - scale) / 2, w * scale, h * scale];
-    draw();
+  function moveView(next) {
+    view = next;
+    svg.setAttribute('viewBox', view.join(' '));
+    if (frame === undefined) frame = requestAnimationFrame(() => {
+      frame = undefined;
+      draw();
+    });
   }
+
+  function transformAt(from, to, factor) {
+    const matrix = svg.getScreenCTM()?.inverse();
+    if (!matrix) return;
+    const mapPoint = ([x, y]) => {
+      const point = new DOMPoint(x, y).matrixTransform(matrix);
+      return [point.x, point.y];
+    };
+    moveView(transformMapView(view, mapPoint(from), mapPoint(to), factor));
+  }
+
+  function zoom(factor, point) {
+    if (point) {
+      transformAt(point, point, factor);
+      return;
+    }
+    const center = [view[0] + view[2] / 2, view[1] + view[3] / 2];
+    moveView(transformMapView(view, center, center, factor));
+  }
+
+  function updateFullscreen() {
+    const expanded = document.fullscreenElement === host || overlay.open;
+    const next = String(expanded);
+    if (fullscreenButton.getAttribute('aria-pressed') === next) return;
+    fullscreenButton.setAttribute('aria-pressed', next);
+    fullscreenButton.textContent = expanded ? 'Exit fullscreen' : 'Fullscreen';
+    fullscreenButton.focus({ preventScroll: true });
+  }
+
+  async function toggleFullscreen() {
+    if (document.fullscreenElement === host) {
+      await document.exitFullscreen();
+      return;
+    }
+    if (overlay.open) {
+      overlay.close();
+      return;
+    }
+    if (host.requestFullscreen && document.fullscreenEnabled) {
+      try {
+        await host.requestFullscreen();
+        return;
+      } catch {
+        // Embedded browsers may permit a viewport dialog but decline native fullscreen.
+      }
+    }
+    host.before(placeholder);
+    overlay.append(host);
+    overlay.showModal();
+    document.body.classList.add('has-fullscreen-overlay');
+    updateFullscreen();
+  }
+
+  document.addEventListener('fullscreenchange', updateFullscreen);
+  overlay.addEventListener('close', () => {
+    placeholder.replaceWith(host);
+    document.body.classList.remove('has-fullscreen-overlay');
+    updateFullscreen();
+  });
+  fullscreenButton.addEventListener('click', toggleFullscreen);
+
   function activate(el) {
     const scope = el.closest('svg') ? '.uk-map-svg' : '.uk-map-list';
     active = el.dataset.ukPerson ?? Number(el.dataset.ukRoute);
@@ -230,7 +318,7 @@ export function initUkFamilyMap() {
     const item = event.target.closest('[data-uk-person],[data-uk-route]');
     const preset = event.target.closest('[data-map-view]')?.dataset.mapView;
     const step = event.target.closest('[data-zoom]')?.dataset.zoom;
-    if (item) activate(item);
+    if (item && !item.closest('svg')) activate(item);
     if (preset) {
       view = [...views[preset]];
       draw();
@@ -264,23 +352,76 @@ export function initUkFamilyMap() {
     view[1] += move[1] * view[3] / 8;
     draw();
   });
+  const eventPoint = (event) => [event.clientX, event.clientY];
+  const distance = ([x, y], [u, v]) => Math.hypot(x - u, y - v);
+  const snapshot = () => mapGesture([...pointers.values()]);
+
   svg.addEventListener('pointerdown', (event) => {
-    if (event.button !== 0 || event.target.closest('[data-uk-person],[data-uk-route]')) return;
-    const scale = svg.getScreenCTM()?.a;
-    if (!scale) return;
-    drag = { x: event.clientX, y: event.clientY, scale, pointer: event.pointerId };
+    if (event.button !== 0) return;
+    const point = eventPoint(event);
+    if (pointers.size === 0) {
+      const item = event.target.closest('[data-uk-person],[data-uk-route]');
+      const target = item?.hasAttribute('data-uk-person') ? 'data-uk-person' : 'data-uk-route';
+      press = { point, selector: item ? '[' + target + '="' + item.getAttribute(target) + '"]' : '' };
+      didMove = false;
+    } else {
+      didMove = true;
+      lastTap = undefined;
+    }
+    pointers.set(event.pointerId, point);
     svg.setPointerCapture(event.pointerId);
   });
+
   svg.addEventListener('pointermove', (event) => {
-    if (drag?.pointer !== event.pointerId) return;
-    view[0] -= (event.clientX - drag.x) / drag.scale;
-    view[1] -= (event.clientY - drag.y) / drag.scale;
-    drag.x = event.clientX;
-    drag.y = event.clientY;
-    draw();
+    if (!pointers.has(event.pointerId)) return;
+    const point = eventPoint(event);
+    if (!didMove && distance(press.point, point) < 4) return;
+    const before = snapshot();
+    pointers.set(event.pointerId, point);
+    const after = snapshot();
+    didMove = true;
+    transformAt(before.center, after.center, before.span / after.span);
   });
-  svg.addEventListener('lostpointercapture', () => { drag = undefined; });
-  svg.addEventListener('pointercancel', () => { drag = undefined; });
+
+  function finishPointer(event) {
+    if (!pointers.delete(event.pointerId) || pointers.size) return;
+    if (didMove || event.type !== 'pointerup') {
+      lastTap = undefined;
+      return;
+    }
+    const point = eventPoint(event);
+    if (lastTap?.type === event.pointerType && event.timeStamp - lastTap.time < 350 && distance(lastTap.point, point) < 24) {
+      lastTap = undefined;
+      zoom(0.58, point);
+      return;
+    }
+    lastTap = { point, time: event.timeStamp, type: event.pointerType };
+    const item = press.selector && svg.querySelector(press.selector);
+    if (item) activate(item);
+  }
+
+  svg.addEventListener('pointerup', finishPointer);
+  svg.addEventListener('pointercancel', finishPointer);
+  svg.addEventListener('lostpointercapture', finishPointer);
+
+  svg.addEventListener('wheel', (event) => {
+    if (!event.ctrlKey && !event.metaKey) return;
+    event.preventDefault();
+    if (safariScale !== undefined || pointers.size > 1) return;
+    const delta = event.deltaY * ([1, 16, 120][event.deltaMode] ?? 1);
+    zoom(Math.exp(Math.max(-160, Math.min(160, delta)) * 0.012), eventPoint(event));
+  }, { passive: false });
+
+  svg.addEventListener('gesturestart', (event) => {
+    event.preventDefault();
+    safariScale = event.scale || 1;
+  }, { passive: false });
+  svg.addEventListener('gesturechange', (event) => {
+    event.preventDefault();
+    if (!pointers.size && safariScale && event.scale > 0) zoom(safariScale / event.scale, eventPoint(event));
+    safariScale = event.scale || 1;
+  }, { passive: false });
+  svg.addEventListener('gestureend', () => { safariScale = undefined; });
   new ResizeObserver(draw).observe(svg);
   refresh();
 }

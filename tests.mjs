@@ -4,7 +4,7 @@ import { ids, validate, relationship, conflicts } from './js/family.js';
 import { people, records, portraits, matches, clusters, shared, parents } from './data/archive.js';
 import { places, routes } from './data/research.js';
 import { ukPeople, ukPlaces, ukRoutes } from './data/uk-family.js';
-import { mapArrow, spaceMapPins } from './js/uk-family-map.js';
+import { mapArrow, mapGesture, spaceMapPins, transformMapView } from './js/uk-family-map.js';
 import { CHROMOSOMES, TRAITS_DATA, HISTORICAL_MATCHES } from './data/genome-data.js';
 validate();
 for (const p of portraits) assert.ok(existsSync(p.src), p.src);
@@ -35,6 +35,16 @@ for (const unit of [0.2, 1, 2]) {
   assert.ok(Math.abs(Math.hypot(tip[0] - u, tip[1] - v) - 6 * unit) < 1e-9);
   assert.ok(head.startsWith('M' + tip + 'L'));
 }
+const pinchStart = mapGesture([[30, 50], [70, 50]]);
+const pinchEnd = mapGesture([[10, 50], [90, 50]]);
+assert.deepEqual(transformMapView([0, 0, 100, 100], pinchStart.center, pinchEnd.center, pinchStart.span / pinchEnd.span),
+  [25, 25, 50, 50]);
+const threeStart = mapGesture([[24, 30], [36, 30], [30, 60]]);
+const threeEnd = mapGesture([[54, 45], [66, 45], [60, 75]]);
+assert.deepEqual(transformMapView([0, 0, 100, 100], threeStart.center, threeEnd.center, threeStart.span / threeEnd.span),
+  [-30, -15, 100, 100]);
+assert.deepEqual(transformMapView([0, 0, 100, 80], [20, 30], [20, 30], 0.5), [10, 15, 50, 40]);
+assert.equal(transformMapView([0, 0, 100, 100], [50, 50], [50, 50], 0.001)[2], 6);
 for (const [child, ps] of Object.entries(parents)) {
   assert.equal(new Set(ps).size, ps.length, child);
   assert.ok(ps.length <= 2, child);
