@@ -9,9 +9,9 @@ import {
   snapshot,
   reviewed,
 } from '../data/archive.js?v=29';
-import { questions } from '../data/research.js?v=29';
+import { questions } from '../data/research.js?v=30';
 import { ids, name, forPerson, relationship, trace, conflicts, edges } from './family.js?v=29';
-import { initResearch } from './research.js?v=29';
+import { initResearch } from './research.js?v=30';
 
 const $ = (id) => document.getElementById(id);
 const simplify = (s) =>
