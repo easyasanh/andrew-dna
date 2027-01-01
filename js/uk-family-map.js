@@ -1,5 +1,5 @@
 import { ukLand } from '../data/uk-land.js?v=31';
-import { ukPeople, ukPlaces, ukRoutes } from '../data/uk-family.js?v=32';
+import { ukPeople, ukPlaces, ukRoutes } from '../data/uk-family.js?v=34';
 
 const project = ([lon, lat]) => [(lon + 10) * 39, (61.2 - lat) * 65];
 const views = {
@@ -70,6 +70,14 @@ export function transformMapView([x, y, w, h], [fromX, fromY], [toX, toY], facto
   return [fromX - (toX - x) * scale, fromY - (toY - y) * scale, w * scale, h * scale];
 }
 
+export function mapTimelineYears(people) {
+  return [...new Set(people.map((p) => p.year).filter((year) => year !== null))].sort((a, b) => a - b);
+}
+
+export function mapPeopleThrough(people, year) {
+  return people.filter((p) => year === null || p.year === null || p.year <= year);
+}
+
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[c]);
@@ -88,9 +96,15 @@ export function initUkFamilyMap() {
       '<label><input id="uk-map-dad" type="checkbox" checked> Dad’s branch</label></fieldset>' +
       '<label>Family <select id="uk-map-family"><option value="">All families</option>' +
       branches.map((branch) => '<option>' + esc(branch) + '</option>').join('') + '</select></label>' +
-      '<label>Arrows <select id="uk-map-routes"><option value="siblings">Successive children</option>' +
-      '<option value="descent">Parent to child</option><option value="all" selected>Both</option><option value="none">None</option></select></label>' +
+      '<label><input id="uk-map-show-arrows" type="checkbox" checked> Show arrows</label>' +
+      '<label>Arrow type <select id="uk-map-routes"><option value="siblings">Successive children</option>' +
+      '<option value="descent">Parent to child</option><option value="all" selected>Both</option></select></label>' +
       '<label><input id="uk-map-leads" type="checkbox" checked> Include research leads</label></div>' +
+    '<div class="archive-tools uk-map-timeline" role="group" aria-label="Family map timeline">' +
+      '<button type="button" id="uk-map-play">Play</button>' +
+      '<label for="uk-map-year">Through year</label><input id="uk-map-year" type="range" step="1" aria-describedby="uk-map-timeline-note">' +
+      '<output id="uk-map-year-label" for="uk-map-year" aria-live="off"></output>' +
+      '<p id="uk-map-timeline-note"></p></div>' +
     '<div class="uk-map-layout"><div class="uk-map-column"><div class="archive-tools uk-map-nav">' +
       Object.keys(views).map((name) => tag('button', { type: 'button', 'data-map-view': name }, name)).join('') +
       '<button type="button" data-zoom="out" aria-label="Zoom out">−</button>' +
@@ -115,6 +129,11 @@ export function initUkFamilyMap() {
   const list = host.querySelector('.uk-map-list');
   const family = host.querySelector('#uk-map-family');
   const mode = host.querySelector('#uk-map-routes');
+  const arrows = host.querySelector('#uk-map-show-arrows');
+  const slider = host.querySelector('#uk-map-year');
+  const yearLabel = host.querySelector('#uk-map-year-label');
+  const timelineNote = host.querySelector('#uk-map-timeline-note');
+  const play = host.querySelector('#uk-map-play');
   const leads = host.querySelector('#uk-map-leads');
   const fullscreenButton = host.querySelector('#uk-map-fullscreen');
   const placeholder = document.createComment('Family map position');
@@ -123,11 +142,15 @@ export function initUkFamilyMap() {
   overlay.setAttribute('aria-label', 'Fullscreen family map');
   document.body.append(overlay);
   const mum = host.querySelector('#uk-map-mum'), dad = host.querySelector('#uk-map-dad');
-  const shown = () => ukPeople.filter((p) => (p.side === 'mum' ? mum.checked : dad.checked) &&
+  const selectedPeople = () => ukPeople.filter((p) => (p.side === 'mum' ? mum.checked : dad.checked) &&
     (!family.value || family.value === p.branch) && (leads.checked || !isLead(p)));
-  const routeIds = (people) => ukRoutes.flatMap(([a, b, kind, , proposed], index) =>
+  const shown = () => mapPeopleThrough(selectedPeople(), year);
+  const routeIds = (people) => !arrows.checked ? [] : ukRoutes.flatMap(([a, b, kind, , proposed], index) =>
     (mode.value === 'all' || mode.value === kind) && (leads.checked || !proposed) &&
     people.some((p) => p.id === a) && people.some((p) => p.id === b) ? [index] : []);
+  let year = null;
+  let years = [];
+  let timer;
   let active = 'laing';
   let view = [...views['UK & Ireland']];
   const pointers = new Map();
@@ -187,6 +210,7 @@ export function initUkFamilyMap() {
   }
 
   function refresh(focus) {
+    updateTimeline();
     const people = shown(), routes = routeIds(people);
     if (!people.some((p) => p.id === active) && !routes.includes(active)) active = people[0]?.id;
     if (byId[active]) {
@@ -214,12 +238,63 @@ export function initUkFamilyMap() {
       return tag('button', { type: 'button', 'data-uk-route': index, 'aria-pressed': active === index },
         esc(byId[a].place + ' → ' + byId[b].place) + '<small>' +
         esc(byId[a].name + ' → ' + byId[b].name) + '</small>');
-    }).join('') + people.map((p) => tag('button', { type: 'button', 'data-uk-person': p.id, 'aria-pressed': active === p.id },
+    }).join('') + [...people].sort((a, b) => (a.year ?? Infinity) - (b.year ?? Infinity))
+      .map((p) => tag('button', { type: 'button', 'data-uk-person': p.id, 'aria-pressed': active === p.id },
       esc(p.name) + '<small>' + esc(p.place + ' · ' + p.date) + '</small>')).join('');
     list.scrollTop = scrollTop;
     draw();
     if (focus) host.querySelector(focus)?.focus({ preventScroll: true });
   }
+
+  function updateTimeline() {
+    const selected = selectedPeople();
+    years = mapTimelineYears(selected);
+    const first = years[0], last = years.at(-1);
+    slider.min = first ?? 0;
+    slider.max = last ?? 0;
+    if (years.length === 0) year = null;
+    if (year !== null) year = Math.min(last, Math.max(first, year));
+    slider.value = year ?? last ?? 0;
+    slider.disabled = play.disabled = years.length < 2;
+    mode.disabled = !arrows.checked;
+    yearLabel.textContent = years.length ? slider.value : '—';
+    play.textContent = timer === undefined ? 'Play' : 'Pause';
+    const undated = selected.filter((p) => p.year === null).length;
+    if (!selected.length) timelineNote.textContent = 'Select a branch or family to use the timeline.';
+    else if (!years.length) timelineNote.textContent = 'This selection has no dated records. Undated dots stay visible.';
+    else timelineNote.textContent = undated
+      ? first + '–' + last + ' · Undated dots stay visible.'
+      : first === last ? 'Only one record year in this selection.' : first + '–' + last;
+  }
+
+  function pause() {
+    clearInterval(timer);
+    timer = undefined;
+    panel.setAttribute('aria-live', 'polite');
+  }
+
+  function advance() {
+    year = years.find((value) => value > year) ?? years.at(-1);
+    if (year === years.at(-1)) pause();
+    refresh();
+  }
+
+  play.addEventListener('click', () => {
+    if (timer !== undefined) {
+      pause();
+    } else if (years.length > 1) {
+      if (year === null || year >= years.at(-1)) year = years[0];
+      panel.setAttribute('aria-live', 'off');
+      timer = setInterval(advance, 650);
+    }
+    refresh();
+  });
+
+  slider.addEventListener('input', () => {
+    pause();
+    year = Number(slider.value);
+    refresh();
+  });
 
   function moveView(next) {
     view = next;
@@ -326,8 +401,12 @@ export function initUkFamilyMap() {
     if (step) zoom(step === 'in' ? 0.72 : 1.4);
   });
   host.addEventListener('change', (event) => {
+    if ([mum, dad, family, leads].includes(event.target)) {
+      pause();
+      if (year === years.at(-1)) year = null;
+    }
     if (event.target === mum || event.target === dad) {
-      if (!shown().length) family.value = '';
+      if (!selectedPeople().length) family.value = '';
       if (dad.checked && !mum.checked) view = [...views['Lebanon & Syria']];
       if (mum.checked && !dad.checked) view = [...views['UK & Ireland']];
     }

@@ -11,7 +11,7 @@ import {
 } from '../data/archive.js?v=32';
 import { questions } from '../data/research.js?v=32';
 import { ids, name, forPerson, relationship, trace, conflicts, edges } from './family.js?v=32';
-import { initResearch } from './research.js?v=33';
+import { initResearch } from './research.js?v=34';
 
 const $ = (id) => document.getElementById(id);
 const simplify = (s) =>

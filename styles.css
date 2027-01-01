@@ -1305,3 +1305,15 @@ body:has(#paper-profile)>:not(#paper-profile){display:none!important}
   #uk-family-map:is(:fullscreen, .uk-map-fullscreen-dialog > *) .uk-map-hint,
   #uk-family-map:is(:fullscreen, .uk-map-fullscreen-dialog > *) .uk-map-key { display: none; }
 }
+
+.uk-map-timeline { display: grid; grid-template-columns: auto auto minmax(5rem, 1fr) 5ch auto; gap: .5rem .75rem; align-items: center; }
+.uk-map-timeline button { min-width: 4.3rem; }
+.uk-map-timeline label { font-size: .875rem; white-space: nowrap; }
+.uk-map-timeline input { min-width: 0; width: 100%; margin: 0; accent-color: var(--ink-blue); }
+.uk-map-timeline output { font-family: var(--font-mono); text-align: right; }
+.uk-map-timeline p { margin: 0; color: var(--text-muted); font-size: .8125rem; }
+.uk-map-timeline :disabled { opacity: .65; cursor: default; }
+@media (max-width: 650px) {
+  .uk-map-timeline { grid-template-columns: auto auto minmax(3rem, 1fr) 5ch; }
+  .uk-map-timeline p { grid-column: 1 / -1; }
+}

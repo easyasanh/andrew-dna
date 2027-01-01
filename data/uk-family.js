@@ -48,6 +48,7 @@ export const ukPlaces = {
 
 const pin = (id, place, date, branch, kind, note, evidence, displayName) => ({
   id, name: displayName ?? people[id].name, place, date, branch, kind, note, evidence,
+  year: date === 'Undated' ? null : Number(date.match(/\b\d{4}\b/)[0]),
   side: people[id]?.branch === 'paternal' ? 'dad' : 'mum',
 });
 

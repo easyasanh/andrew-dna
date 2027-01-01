@@ -4,7 +4,7 @@ import { ids, validate, relationship, conflicts } from './js/family.js';
 import { people, records, portraits, matches, clusters, shared, parents } from './data/archive.js';
 import { places, routes } from './data/research.js';
 import { ukPeople, ukPlaces, ukRoutes } from './data/uk-family.js';
-import { mapArrow, mapGesture, spaceMapPins, transformMapView } from './js/uk-family-map.js';
+import { mapArrow, mapGesture, mapPeopleThrough, mapTimelineYears, spaceMapPins, transformMapView } from './js/uk-family-map.js';
 import { CHROMOSOMES, TRAITS_DATA, HISTORICAL_MATCHES } from './data/genome-data.js';
 validate();
 for (const p of portraits) assert.ok(existsSync(p.src), p.src);
@@ -23,6 +23,15 @@ assert.ok(ukPeople.some(({ side, place }) => side === 'mum' && place === 'Aghnaf
 assert.ok(ukPeople.some(({ side, place }) => side === 'dad' && place === 'Baalbek'));
 for (const person of ukPeople) assert.ok(ukPlaces[person.place] && person.evidence.length, person.id);
 for (const [from, to] of ukRoutes) assert.ok(mapIds.has(from) && mapIds.has(to) && from !== to);
+const mumMap = ukPeople.filter((person) => person.side === 'mum');
+const dadMap = ukPeople.filter((person) => person.side === 'dad');
+assert.equal(mapTimelineYears(mumMap)[0], 1694);
+assert.equal(mapTimelineYears(mumMap).at(-1), 1936);
+assert.deepEqual(mapTimelineYears(dadMap), []);
+assert.deepEqual(mapPeopleThrough(dadMap, 1694), dadMap);
+assert.ok(mapPeopleThrough(mumMap, 1772).some((person) => person.id === 'william-1770'));
+assert.ok(!mapPeopleThrough(mumMap, 1772).some((person) => person.id === 'laing'));
+assert.ok(mapPeopleThrough(mumMap, 1773).some((person) => person.id === 'laing'));
 const closePins = [[0, 0], [0, 0], [3, 4], [30, 4]];
 for (const unit of [0.2, 1, 2]) {
   const pins = spaceMapPins(closePins, unit);
