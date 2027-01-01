@@ -1,14 +1,63 @@
-import { ukLand } from '../data/uk-land.js?v=30';
-import { ukPeople, ukPlaces, ukRoutes } from '../data/uk-family.js?v=30';
+import { ukLand } from '../data/uk-land.js?v=31';
+import { ukPeople, ukPlaces, ukRoutes } from '../data/uk-family.js?v=31';
 
 const project = ([lon, lat]) => [(lon + 10) * 39, (61.2 - lat) * 65];
-const views = { UK: [0, 0, 520, 780], 'Scottish Borders': [192, 316, 144, 92], London: [378, 620, 20, 14] };
+const views = {
+  'UK & Ireland': [-54, 0, 574, 780],
+  Ireland: [-44, 340, 272, 318],
+  'Scottish Borders': [192, 316, 144, 92],
+  London: [378, 620, 20, 14],
+  'Lebanon & Syria': [1735, 1665, 154, 158],
+};
 const regions = [
   ['Scotland', [-4.45, 57.18]], ['Northern Ireland', [-7.0, 54.57]],
-  ['England', [-1.78, 53.26]], ['Wales', [-3.75, 52.25]], ['Ireland', [-8.2, 53.1]],
+  ['England', [-1.78, 53.26]], ['Wales', [-3.75, 52.25]],
+  ['Republic of Ireland', [-8.45, 53.15]],
+  ['Lebanon', [35.90, 34.49]], ['Syria', [37.1, 34.90]], ['Eastern Mediterranean', [35.3, 33.55]],
 ];
 const byId = Object.fromEntries(ukPeople.map((p) => [p.id, p]));
-const isLead = (p) => /candidate|Marriage location/i.test(p.kind);
+const isLead = (p) => /candidate/i.test(p.kind);
+const isBirthplace = (p) => /birth|baptism/i.test(p.kind) && !isLead(p);
+const connected = new Set(ukRoutes.flatMap(([from, to]) => [from, to]));
+const pinRadius = (selected) => selected ? 6 : 4.5;
+const vector = (x, y) => {
+  const length = Math.hypot(x, y) || 1;
+  return [x / length, y / length];
+};
+
+export function spaceMapPins(anchors, unit) {
+  const placed = [];
+  const separation = 24 * unit;
+  return anchors.map(([anchorX, anchorY]) => {
+    let point = [anchorX, anchorY];
+    for (let ring = 1; placed.some(([x, y]) => Math.hypot(point[0] - x, point[1] - y) < separation - unit * 0.01); ring++) {
+      const count = ring * 8;
+      for (let i = 0; i < count; i++) {
+        const angle = (i / count - 0.25) * Math.PI * 2;
+        point = [anchorX + Math.cos(angle) * ring * separation, anchorY + Math.sin(angle) * ring * separation];
+        if (placed.every(([x, y]) => Math.hypot(point[0] - x, point[1] - y) >= separation - unit * 0.01)) break;
+      }
+    }
+    placed.push(point);
+    return point;
+  });
+}
+
+export function mapArrow([x, y], [u, v], unit, fromRadius, toRadius) {
+  const [dx, dy] = vector(u - x, v - y);
+  const bend = Math.max(14 * unit, Math.hypot(u - x, v - y) * 0.17);
+  const control = [(x + u) / 2 + dy * bend, (y + v) / 2 - dx * bend];
+  const [sx, sy] = vector(control[0] - x, control[1] - y);
+  const [tx, ty] = vector(u - control[0], v - control[1]);
+  const start = [x + sx * fromRadius, y + sy * fromRadius];
+  const tip = [u - tx * toRadius, v - ty * toRadius];
+  const base = [tip[0] - tx * 8 * unit, tip[1] - ty * 8 * unit];
+  const fin = 3.2 * unit;
+  const left = [base[0] - ty * fin, base[1] + tx * fin];
+  const right = [base[0] + ty * fin, base[1] - tx * fin];
+  return { start, tip, path: 'M' + start + 'Q' + control + ' ' + base,
+    head: 'M' + tip + 'L' + left + 'L' + right + 'Z' };
+}
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[c]);
@@ -20,25 +69,27 @@ const sourceCard = (source) => '<li>' + tag('a', { href: source.url, target: '_b
 export function initUkFamilyMap() {
   const host = document.querySelector('#uk-family-map');
   const branches = [...new Set(ukPeople.map((p) => p.branch))];
-  host.innerHTML = '<div class="cell-bar mono"><span>UK FAMILY MAP</span><span id="uk-map-count"></span></div>' +
+  host.innerHTML = '<div class="cell-bar mono"><span>FAMILY BIRTHPLACES &amp; RECORDS</span><span id="uk-map-count"></span></div>' +
     '<div class="archive-tools uk-map-tools">' +
+      '<fieldset class="uk-map-branches"><legend>Branch</legend>' +
+      '<label><input id="uk-map-mum" type="checkbox" checked> Mum’s branch</label>' +
+      '<label><input id="uk-map-dad" type="checkbox" checked> Dad’s branch</label></fieldset>' +
       '<label>Family <select id="uk-map-family"><option value="">All families</option>' +
       branches.map((branch) => '<option>' + esc(branch) + '</option>').join('') + '</select></label>' +
       '<label>Arrows <select id="uk-map-routes"><option value="siblings">Successive children</option>' +
-      '<option value="descent">Parent to child</option><option value="all">Both</option><option value="none">None</option></select></label>' +
+      '<option value="descent">Parent to child</option><option value="all" selected>Both</option><option value="none">None</option></select></label>' +
       '<label><input id="uk-map-leads" type="checkbox" checked> Include research leads</label></div>' +
     '<div class="uk-map-layout"><div class="uk-map-column"><div class="archive-tools uk-map-nav">' +
       Object.keys(views).map((name) => tag('button', { type: 'button', 'data-map-view': name }, name)).join('') +
       '<button type="button" data-zoom="out" aria-label="Zoom out">−</button>' +
       '<button type="button" data-zoom="in" aria-label="Zoom in">+</button></div>' +
-    '<svg class="uk-map-svg" tabindex="0" aria-label="UK family map. Drag or use arrow keys to pan. Use plus and minus to zoom.">' +
-      '<defs><marker id="uk-siblings-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">' +
-      '<path d="M0 0L10 5L0 10Z" class="uk-arrow-fill"/></marker>' +
-      '<marker id="uk-descent-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">' +
-      '<path d="M0 0L10 5L0 10Z" class="uk-descent-fill"/></marker></defs>' +
-      ukLand.map((area) => tag('path', { class: area.uk ? 'uk-land uk-home' : 'uk-land', d: area.d, 'fill-rule': 'evenodd' })).join('') +
+    '<svg class="uk-map-svg" tabindex="0" aria-label="Family map. Drag or use arrow keys to pan. Use plus and minus to zoom.">' +
+      ukLand.map((area) => tag('path', { class: area.focus ? 'uk-land uk-home' : 'uk-land', d: area.d, 'fill-rule': 'evenodd' })).join('') +
       '<g class="uk-map-marks"></g></svg>' +
-      '<p class="uk-map-key"><span>● Birth or baptism locality</span><span>○ Research lead or other event</span><span>Dashed line: proposed link</span></p>' +
+      '<p class="uk-map-key"><span class="uk-mum-key">● Mum’s branch</span><span class="uk-dad-key">● Dad’s branch</span>' +
+      '<span>○ Other record or research lead</span><span>◇ Standalone record</span><span class="uk-siblings-key">→ Successive children</span>' +
+      '<span class="uk-descent-key">→ Parent to child</span><span>Dashed line: proposed link</span></p>' +
+      '<p id="uk-map-coverage" class="uk-map-note"></p>' +
       '<p class="uk-map-note">Locations are approximate. Arrows show the order of known records. Other children may be missing from the archive. ' +
       '<a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/" target="_blank" rel="noreferrer">Coastlines: Natural Earth 1:10m</a>.</p></div>' +
     '<aside class="uk-map-sidebar"><div class="uk-map-evidence" aria-live="polite"></div>' +
@@ -51,12 +102,14 @@ export function initUkFamilyMap() {
   const family = host.querySelector('#uk-map-family');
   const mode = host.querySelector('#uk-map-routes');
   const leads = host.querySelector('#uk-map-leads');
-  const shown = () => ukPeople.filter((p) => (!family.value || family.value === p.branch) && (leads.checked || !isLead(p)));
+  const mum = host.querySelector('#uk-map-mum'), dad = host.querySelector('#uk-map-dad');
+  const shown = () => ukPeople.filter((p) => (p.side === 'mum' ? mum.checked : dad.checked) &&
+    (!family.value || family.value === p.branch) && (leads.checked || !isLead(p)));
   const routeIds = (people) => ukRoutes.flatMap(([a, b, kind, , proposed], index) =>
     (mode.value === 'all' || mode.value === kind) && (leads.checked || !proposed) &&
     people.some((p) => p.id === a) && people.some((p) => p.id === b) ? [index] : []);
   let active = 'laing';
-  let view = [...views.UK];
+  let view = [...views['UK & Ireland']];
   let drag;
 
   function draw() {
@@ -64,40 +117,34 @@ export function initUkFamilyMap() {
     const bounds = svg.getBoundingClientRect();
     const unit = Math.max(view[2] / (bounds.width || 520), view[3] / (bounds.height || 650));
     const people = shown();
-    const points = {};
-    for (const place of new Set(people.map((p) => p.place))) {
-      const group = people.filter((p) => p.place === place);
-      const [x, y] = project(ukPlaces[place]);
-      group.forEach((p, i) => {
-        const angle = 2 * Math.PI * i / group.length - Math.PI / 2;
-        const spread = group.length === 1 ? 0 : 12 * unit;
-        points[p.id] = [x + Math.cos(angle) * spread, y + Math.sin(angle) * spread];
-      });
-    }
-    const arcs = routeIds(people).map((index) => {
+    const anchors = ukPeople.map((p) => project(ukPlaces[p.place]));
+    const points = Object.fromEntries(spaceMapPins(anchors, unit).map((point, i) => [ukPeople[i].id, point]));
+    const visibleRoutes = routeIds(people);
+    const arcs = visibleRoutes.sort((a, b) => Number(a === active) - Number(b === active)).map((index) => {
       const [a, b, kind, , proposed] = ukRoutes[index];
-      const [x, y] = points[a], [u, v] = points[b];
-      const bend = Math.max(18 * unit, Math.hypot(u - x, v - y) * 0.25);
-      const cx = (x + u) / 2 + bend, cy = (y + v) / 2 - bend;
-      const trim = 7 * unit / (Math.hypot(cx - u, cy - v) || 1);
-      const d = 'M' + [x, y] + 'Q' + [cx, cy] + ' ' + [u + (cx - u) * trim, v + (cy - v) * trim];
+      const { path, head } = mapArrow(points[a], points[b], unit,
+        (pinRadius(active === a) + 0.6) * unit, (pinRadius(active === b) + 0.6) * unit);
       const label = byId[a].name + ' to ' + byId[b].name;
       const css = ['uk-route', kind, proposed ? 'proposed' : '', active === index ? 'selected' : ''].join(' ');
       return tag('g', { class: css, role: 'button', tabindex: 0, 'aria-label': label, 'aria-pressed': active === index, 'data-uk-route': index },
-        '<title>' + esc(label) + '</title>' + tag('path', { class: 'uk-route-target', d }) +
-        tag('path', { class: 'uk-route-line', d, 'marker-end': 'url(#uk-' + kind + '-arrow)' }));
+        '<title>' + esc(label) + '</title>' + tag('path', { class: 'uk-route-target', d: path }) +
+        tag('path', { class: 'uk-route-line', d: path }) + tag('path', { class: 'uk-arrow-head', d: head }));
     });
     const pins = people.map((p) => {
       const [x, y] = points[p.id];
       const [ax, ay] = project(ukPlaces[p.place]);
       const label = p.name + ', ' + p.place;
-      const css = ['uk-pin', isLead(p) ? 'lead' : '', active === p.id ? 'selected' : ''].join(' ');
+      const css = ['uk-pin', p.side, isBirthplace(p) ? '' : 'lead', active === p.id ? 'selected' : ''].join(' ');
+      const radius = pinRadius(active === p.id) * unit;
+      const symbol = connected.has(p.id)
+        ? tag('circle', { class: 'uk-pin-dot', cx: x, cy: y, r: radius })
+        : tag('path', { class: 'uk-pin-dot standalone', d: 'M' + [x, y - radius] + 'L' + [x + radius, y] +
+          'L' + [x, y + radius] + 'L' + [x - radius, y] + 'Z' });
       return tag('g', { class: css, role: 'button', tabindex: 0, 'aria-label': label, 'aria-pressed': active === p.id, 'data-uk-person': p.id },
         '<title>' + esc(label) + '</title>' + tag('path', { class: 'uk-pin-stem', d: 'M' + [ax, ay] + 'L' + [x, y] }) +
-        tag('circle', { class: 'uk-pin-target', cx: x, cy: y, r: 13 * unit }) +
-        tag('circle', { class: 'uk-pin-dot', cx: x, cy: y, r: (active === p.id ? 6 : 4.5) * unit }));
+        tag('circle', { class: 'uk-pin-target', cx: x, cy: y, r: 11.5 * unit }) + symbol);
     });
-    const placeLabels = byId[active] && points[active] ? [byId[active]] :
+    const placeLabels = byId[active] && people.some((p) => p.id === active) ? [byId[active]] :
       (typeof active === 'number' ? ukRoutes[active].slice(0, 2).map((id) => byId[id]) : []);
     const labels = placeLabels.map((p, i) => {
       const [x, y] = points[p.id];
@@ -105,11 +152,12 @@ export function initUkFamilyMap() {
       return tag('text', { class: 'uk-place-label', x: x + (right ? 10 : -10) * unit, y: y + (i ? 21 : -12) * unit,
         'text-anchor': right ? 'start' : 'end', 'font-size': 13 * unit }, esc(p.place));
     });
-    const geography = view[2] > 270 ? regions.map(([name, coords]) => {
+    const geography = regions.filter(([, coords]) =>
+      coords[0] > 20 ? view[2] > 90 : view[2] > 200).map(([name, coords]) => {
       const [x, y] = project(coords);
       return tag('text', { class: 'uk-region-label', x, y, 'text-anchor': 'middle',
         'font-size': 10 * unit }, name);
-    }).join('') : '';
+    }).join('');
     marks.innerHTML = geography + arcs.join('') + pins.join('') + labels.join('');
   }
 
@@ -120,17 +168,22 @@ export function initUkFamilyMap() {
       const p = byId[active];
       panel.innerHTML = '<div class="kicker mono">' + esc(p.kind) + '</div><h3>' + esc(p.name) + '</h3>' +
         '<p class="uk-map-date">' + esc(p.place + ' · ' + p.date) + '</p><p>' + esc(p.note) + '</p><ul>' +
-        p.evidence.map(sourceCard).join('') + '</ul>';
+        p.evidence.map(sourceCard).join('') + '</ul>' +
+        (connected.has(p.id) ? '' : '<p class="uk-map-ref">Standalone record. A supported link to another plotted person is still open.</p>');
     } else if (typeof active === 'number') {
       const [a, b, type, note, proposed] = ukRoutes[active];
       const from = byId[a], to = byId[b];
-      const sources = new Map([...from.evidence, ...to.evidence].map((s) => [s.ref, s]));
+      const sources = new Map([...from.evidence, ...to.evidence].map((s) => [s.ref + s.note, s]));
       panel.innerHTML = '<div class="kicker mono">' + (proposed ? 'Proposed link' : 'Record sequence') + '</div>' +
         '<h3>' + esc(from.place + ' → ' + to.place) + '</h3><p>' + esc(from.name + ' → ' + to.name) + '</p><p>' +
         esc((type === 'siblings' ? 'Successive children. ' : 'Parent to child. ') + note) + '</p><ul>' +
         [...sources.values()].map(sourceCard).join('') + '</ul>';
     } else panel.textContent = 'No people match these filters.';
     host.querySelector('#uk-map-count').textContent = people.length + ' PEOPLE · ' + routes.length + ' CONNECTIONS';
+    host.querySelector('#uk-map-coverage').textContent = dad.checked && people.some((p) => p.side === 'dad')
+      ? 'Dad’s Lebanon and Syria records are in the Lebanon & Syria view. Select a person in the list to find their record on the map.'
+      : '';
+    const scrollTop = list.scrollTop;
     list.innerHTML = routes.map((index) => {
       const [a, b] = ukRoutes[index];
       return tag('button', { type: 'button', 'data-uk-route': index, 'aria-pressed': active === index },
@@ -138,6 +191,7 @@ export function initUkFamilyMap() {
         esc(byId[a].name + ' → ' + byId[b].name) + '</small>');
     }).join('') + people.map((p) => tag('button', { type: 'button', 'data-uk-person': p.id, 'aria-pressed': active === p.id },
       esc(p.name) + '<small>' + esc(p.place + ' · ' + p.date) + '</small>')).join('');
+    list.scrollTop = scrollTop;
     draw();
     if (focus) host.querySelector(focus)?.focus({ preventScroll: true });
   }
@@ -152,10 +206,21 @@ export function initUkFamilyMap() {
     const scope = el.closest('svg') ? '.uk-map-svg' : '.uk-map-list';
     active = el.dataset.ukPerson ?? Number(el.dataset.ukRoute);
     const selector = typeof active === 'number' ? '[data-uk-route="' + active + '"]' : '[data-uk-person="' + active + '"]';
-    if (scope === '.uk-map-list' && byId[active]) {
-      const [x, y] = project(ukPlaces[byId[active].place]);
-      if (x < view[0] || x > view[0] + view[2] || y < view[1] || y > view[1] + view[3]) {
-        view = [x - view[2] / 2, y - view[3] / 2, view[2], view[3]];
+    if (scope === '.uk-map-list') {
+      const ids = typeof active === 'number' ? ukRoutes[active].slice(0, 2) : [active];
+      const selected = ids.map((id) => project(ukPlaces[byId[id].place]));
+      const outside = selected.some(([x, y]) => x < view[0] || x > view[0] + view[2] || y < view[1] || y > view[1] + view[3]);
+      if (outside) {
+        const [x, y] = selected[0];
+        if (selected.length === 2) {
+          const [u, v] = selected[1];
+          const w = Math.max(28, Math.abs(x - u) * 1.6);
+          const h = Math.max(28, Math.abs(y - v) * 1.6);
+          view = [(x + u - w) / 2, (y + v - h) / 2, w, h];
+        } else {
+          const w = Math.min(view[2], 150), h = Math.min(view[3], 145);
+          view = [x - w / 2, y - h / 2, w, h];
+        }
       }
     }
     refresh(scope + ' ' + selector);
@@ -172,7 +237,14 @@ export function initUkFamilyMap() {
     }
     if (step) zoom(step === 'in' ? 0.72 : 1.4);
   });
-  host.addEventListener('change', () => refresh());
+  host.addEventListener('change', (event) => {
+    if (event.target === mum || event.target === dad) {
+      if (!shown().length) family.value = '';
+      if (dad.checked && !mum.checked) view = [...views['Lebanon & Syria']];
+      if (mum.checked && !dad.checked) view = [...views['UK & Ireland']];
+    }
+    refresh();
+  });
   svg.addEventListener('keydown', (event) => {
     const item = event.target.closest('[data-uk-person],[data-uk-route]');
     if (item && (event.key === 'Enter' || event.key === ' ')) {
