@@ -180,6 +180,10 @@ export const observations = [
   ['isobel', 'Father’s death (William Laing)', '1774, aged 58 (b. c. 1716)', 'Annals of a Border Club, p. 247 (matches Apr 1775 sasine)'],
   ['isobel', 'Father’s death (William Laing)', 'By 27 Apr 1775', 'Roxburgh Sasines XXII:72–75 (NLS)'],
   ['isobel', 'Father’s death (William Laing)', 'Summer/harvest 1776', 'Thomas Beattie, Chronicles of Muckledale'],
+  ['laing', 'Birth / baptism', '9 Mar 1773', 'Family archive notes'],
+  ['laing', 'Birth / baptism', '2 Apr 1773', 'ScotlandsPeople OPR Stow 699 20/104 (FR1000)'],
+  ['walter_laing', 'Birth / baptism', 'c. 1650 (d. Feb 1736, aged 86)', 'Annals of a Border Club, pp. 246–247'],
+  ['walter_laing', 'Birth / baptism', '27 Nov 1694 (son of John Laing)', 'ScotlandsPeople OPR Westerkirk 854 10/5 (possible namesake/nephew)'],
   ['gg_victoria', 'Surname', 'Kyriakos (فيكتوريا كيرياكوس)', 'Baalbek civil roll (3ayli.com)'],
   ['gg_victoria', 'Surname', 'Kiriakides (Κυριακίδης)', 'Sabbagha Family Tree (Ancestry 116751508)'],
 ];
