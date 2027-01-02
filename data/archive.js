@@ -256,7 +256,7 @@ export const people = {
     row: 2,
     branch: 'paternal',
     rel: 'موسكا دمسيس · Μόσχα',
-    note: 'The Baalbek roll identifies Antoine Daimsis and Victoria Kyriakos as Mosca’s parents. The Montreal branch includes Stephanos A. and Frazia. Earlier Aegean and Cilician origins remain under study.',
+    note: 'The Baalbek roll identifies Antoine Daimsis and Victoria Kyriakos (Kiriakides) as Mosca’s parents. The Montreal branch includes Stephanos A. and Frazia. Earlier Aegean and Cilician origins remain under study.',
   },
   gu_stephanos: {
     name: 'Stephanos A. Daimsis',
@@ -347,7 +347,7 @@ export const people = {
     row: 3,
     branch: 'paternal',
     rel: 'أنطوان دمسيس · Baalbek',
-    note: 'Antoine or Antonios Daimsis and Victoria Kyriakos are recorded as Mosca’s parents. The proposed earlier generation depends on naming tradition.',
+    note: 'Antoine or Antonios Daimsis and Victoria Kyriakos (Kiriakides) are recorded as Mosca’s parents. The proposed earlier generation depends on naming tradition.',
   },
   gg_victoria: {
     name: 'Victoria Kyriakos (Kiriakides)',
