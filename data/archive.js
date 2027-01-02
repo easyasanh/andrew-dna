@@ -503,7 +503,7 @@ export const people = {
     rel: 'Fakhry · Kayrouz · Succar',
     note: 'Regional surname group including Fakhry, Kayrouz, Succar, Habchy and Haddad Abed. It is not an identified common ancestor.',
   },
-  claude: { name: 'Claude Khawam', rel: 'كلود خوام · Baalbek', row: 2, branch: 'paternal', note: '' },
+  claude: { name: 'Claude Khawam', rel: 'كلود خوام · Baalbek', row: 2, branch: 'paternal', note: 'Second wife of Fredy Hariz (mother of Cynthia & Daniel Hariz). Khoolood obituary/memorial identifies her parents as Georges Naoum Khawam (جورج نعوم خوّام) and Josephine Georges Bou Yazbeck (جوزفين جرجس بو يزبك).' },
   cynthia: {
     name: 'Cynthia Hariz',
     rel: 'سينتيا حريز · Baalbek',
@@ -1779,7 +1779,7 @@ export const records = [
     event: 'Fredy Hariz, Beauty Hariz & Zahlé Hreiz Notices',
     date: '2023–2024',
     names:
-      'Khoolood explicitly lists فريدي حريز (wife كلود خوّام / Claude Khawam) in the obituary and annual memorial of Josephine Georges Bou Yazbeck. A separate notice names بيوتي حريز (Beauty Hariz, wife of Eng. Tony, head of finance at Furn el-Chebbak Municipality) in the obituary of Emile Alfred Ghaoui. Zahlé Hariz/Hreiz notices (Al-Bayader cemetery) span both Greek Orthodox (St. Nicholas Midan: Ramona Jamil Hariz) and Melkite Greek Catholic (Mar Elias Tawk: Ibrahim & Hilda Jamil Hariz; also Nehad Tawfiq Hariz, brother Elias Tawfiq Hariz — kinship to Toufic Iskandar Hreiz unverified).',
+      'Khoolood explicitly lists فريدي حريز (wife كلود خوّام / Claude Khawam) in the obituary and annual memorial of Josephine Georges Bou Yazbeck (widow of Georges Naoum Khawam — confirming Claude’s parents). A 2017 notice for Emile Alfred Ghaoui (Furn el-Chebbak / Tahouitet el-Nahr) names بيوتي حريز (Beauty Hariz, wife of Eng. Tony Ghaoui, head of finance at Furn el-Chebbak Municipality). Regional Baalbek note: Souad Njeim (sister of Nassib Georges Njeim of Douris, aunt of actress Nadine Nassib Njeim) was widow of Michel Hariz (ميشال حريز). Zahlé Hariz/Hreiz notices (Al-Bayader cemetery) span both Greek Orthodox (St. Nicholas Midan: Ramona Jamil Hariz) and Melkite Greek Catholic (Mar Elias Tawk: Ibrahim & Hilda Jamil Hariz; also Nehad Tawfiq Hariz, brother Elias Tawfiq Hariz — kinship to Toufic Iskandar Hreiz unverified).',
     district: 'Beirut · Furn el-Chebbak · Zahlé · Baalbek',
     ref: 'Khoolood.com notices',
     kind: 'Historical sources',
