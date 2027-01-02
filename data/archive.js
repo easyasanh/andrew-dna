@@ -494,7 +494,7 @@ export const people = {
     row: 5,
     branch: 'paternal',
     rel: 'حريز · Mar Mikhael & Al-Barbarah',
-    note: 'Melkite Greek Catholic & Christian Hreiz (حريز) ancestral clan across Mar Mikhael (64 voters) & Haouch El-Oumara (15), Zahlé + Al-Barraniyeh (6) & Al-Barbarah (8, incl. elder Iskandar → Beauty, Jean, Salim & Victoria Hreiz), Baalbek · Y-DNA J-L26',
+    note: 'Melkite Greek Catholic & Christian Hreiz (حريز) ancestral clan across Mar Mikhael (64 voters) & Haouch El-Oumara (15), Zahlé + Al-Barraniyeh (6) & Al-Barbarah (8, incl. elder Iskandar → Beauty, Jean, Salim & Victoria Hreiz — As-Safir Jan 2000 identifies Victoria Iskandar Hariz as mother of former First Lady Mona Hrawi, wife of President Elias Hrawi, 1989–1998; whether the same Iskandar as Toufic Iskandar Hreiz’s father remains unverified), Baalbek · Y-DNA J-L26',
   },
   g3_bsharri_root: {
     name: 'Bsharri & Deir el-Ahmar Clans',
@@ -613,7 +613,7 @@ export const people = {
   },
   jane: { name: 'Jane McCormick', rel: 'c. 1849–50 · Ayrshire', row: 5, branch: 'maternal', note: '' },
   robert: { name: 'Robert Black', rel: 'bap. 15 Jun 1802 · Girvan', row: 6, branch: 'maternal', note: 'ScotlandsPeople OPR Births (Girvan 594, Ref 20/170, FR374 — eldest of 6 children of James Black & Elizabeth Kerr, 1802–1813: Robert, Mary 1804, Elizabeth 1805, Margaret 1809, Agnes 1811, James 1813). Married Margaret McBride 25 Apr 1828 in Girvan (594 30/478, FR813).' },
-  james_black: { name: 'James Black', rel: 'fl. 1802 · Girvan, Ayrshire', row: 7, branch: 'maternal', note: 'Named as father of Robert Black (bap. 15 Jun 1802, Girvan 594 20/170, FR374, ScotlandsPeople OPR Births).' },
+  james_black: { name: 'James Black', rel: 'fl. 1802 · Girvan, Ayrshire', row: 7, branch: 'maternal', note: 'Named as father of Robert Black (bap. 15 Jun 1802, Girvan 594 20/170, FR374). Zero Girvan OPR baptisms for James Black (1760–1786); nearest South Ayrshire candidate is Maybole (8 May 1769, son of James Black & Isabell Keil — unverified).' },
   elizabeth_kerr: { name: 'Elizabeth Kerr', rel: 'fl. 1802 · Girvan, Ayrshire', row: 7, branch: 'maternal', note: 'Named as mother of Robert Black (bap. 15 Jun 1802, Girvan 594 20/170, FR374, ScotlandsPeople OPR Births).' },
   mcbride: {
     name: 'Margaret (Dazell) McBride',
