@@ -1595,7 +1595,7 @@ export const records = [
     event: 'William Laing and his father Walter',
     date: 'c. 1680–18th century',
     names:
-      'Beattie identifies William of Meikledale as Walter Laing’s son (married a Johnstone of Annandale; siblings Gilbert of St. Petersburg, Violet m. David Scott of Blackhall, Murzy m. John Laing of Westerkirk, and Margaret m. Elliot of Borthwickbrae). Beattie places William’s death in 1776, though Roxburgh Sasines prove his brother Gilbert succeeded as heir by 27 Apr 1775. Beattie also traces Walter to “old Bailiff Laing of Hawick” — comparable to Bailie James Laing of Hawick (from 1670 into the 1680s) in Annals of Hawick.',
+      'Beattie identifies William of Meikledale as Walter Laing’s son (married a Johnstone of Annandale; siblings Gilbert of St. Petersburg, Violet m. David Scott of Blackhall, Murzy m. John Laing of Westerkirk, and Margaret m. John Elliot of Borthwickbrae — whose son William Elliott of Borthwickbrae, 1764–1832, later became Elliott-Lockhart). Beattie places William’s death in 1776, though Roxburgh Sasines prove his brother Gilbert succeeded as heir by 27 Apr 1775. Beattie also traces Walter to “old Bailiff Laing of Hawick” — comparable to Bailie James Laing of Hawick (from 1670 into the 1680s) in Annals of Hawick.',
     district: 'Scottish Borders',
     ref: 'The Chronicles of Muckledale, p. 121. Robson, pp. 135–137',
     kind: 'Historical sources',
