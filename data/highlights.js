@@ -27,15 +27,17 @@ export const highlights = [
   },
   {
     id: 'hawick-bailie-armstrong',
-    kicker: '1600s LEAD · HAWICK, ROXBURGHSHIRE',
-    title: 'Bailie James Laing of Hawick (1670) & the Borders Clan Candidate Line',
-    people: 'James Laing (Bailie 1670–1680s) · Candidate: Adam Laing × Isobell Armstrong',
+    kicker: '1600s LEAD · WESTERKIRK, DUMFRIESSHIRE (c. 1620s–1736)',
+    title: 'John Laing of Wester Keir & Walter Laing (c. 1650–1736)',
+    people: 'John Laing of Westerkirk (b. c. 1620–1628) · Walter Laing (b. c. 1650 – d. Feb 1736)',
     category: '1600s lead',
-    conf: 'Provisional · Requires parish link',
+    conf: 'Annals of a Border Club + RPS 1690/1696',
     summary:
-      'Annals of Hawick (1850) records James Laing serving as Bailie of Hawick starting in 1670 — a direct match for Beattie’s “old Bailiff Laing of Hawick.” Unconfirmed web trees link him to Helen Eliot “of Stobs” (daughter of William Eliot × Jeanne/Margaret Murray) and parents Adam Laing × Isobell Armstrong (“Jock of the Glen”). Baronetage records refute the 2nd Baronet Stobs link: Sir William Eliott (c. 1645–1694) did not marry Margaret Murray until 3 Feb 1680, after Helen’s supposed 1653 child. Linking Walter Laing back to James (Hawick) or John Laing of Westerkirk (1690 & 1696 Acts of Supply) remains open.',
+      'Annals of a Border Club (pp. 246–247) identifies John Laing of Wester Keir (Westerkirk, Commissioner of Supply in the 1690 & 1696 Acts) as father of Walter Laing (d. Feb 1736 at Todshawhaugh, aged 86 — implying b. c. 1650, and John b. c. 1620–1628), John Laing of Flex (The Roan), and Helen (m. James Grieve of Todshawhaugh). This supersedes the earlier Hawick Bailie James Laing candidate (and eliminates the 1680 Stobs Baronet chronology conflation for Helen Eliot).',
     link: 'https://www.rps.ac.uk/search.php?action=fc&fn=williamii_trans&id=55172&type=trans',
     linkLabel: '1696 PARLIAMENTARY ACT ↗',
+    altLink: 'https://archive.org/stream/annalsabordercl00tancgoog/annalsabordercl00tancgoog_djvu.txt',
+    altLabel: 'ANNALS OF A BORDER CLUB ↗',
   },
   {
     id: 'times-compositor',

@@ -1577,7 +1577,7 @@ export const records = [
     event: 'John Laing of Westerkirk in the supply commission',
     date: '1690 & 25 Sep 1696',
     names:
-      'The 1690 and 1696 Acts of Supply (Records of the Parliaments of Scotland) name Mr. John Laing of Westerkirk as Commissioner of Supply and the Duchess of Buccleuch’s bailie and chamberlain. A local history identifies him as a candidate for Walter’s father. Walter’s parish identification and the descent to the Johnston family remain open.',
+      'The 1690 and 1696 Acts of Supply (Records of the Parliaments of Scotland) name Mr. John Laing of Westerkirk as Commissioner of Supply and the Duchess of Buccleuch’s bailie and chamberlain. Annals of a Border Club (pp. 246–247) names John Laing of Wester Keir (Westerkirk) as father of Walter Laing (b. c. 1650, d. Feb 1736 at Todshawhaugh, aged 86 — implying John was born c. 1620–1628), John Laing of Flex (The Roan, Liddesdale chamberlain), Helen (m. James Grieve of Todshawhaugh), and a daughter (m. Ogilvie of Briery-yards).',
     district: 'Westerkirk, Dumfriesshire',
     ref: 'NRS PA2/36, ff. 229–236v',
     kind: 'Historical sources',
@@ -1593,9 +1593,9 @@ export const records = [
     id: 'laing-walter',
     source: 'Thomas Beattie’s memoir and M. J. H. Robson’s study',
     event: 'William Laing and his father Walter',
-    date: 'c. 1680–18th century',
+    date: 'c. 1650–1777',
     names:
-      'Beattie identifies William of Meikledale as Walter Laing’s son (married a Johnstone of Annandale; siblings Gilbert of St. Petersburg, Violet m. David Scott of Blackhall, Murzy m. John Laing of Westerkirk, and Margaret m. John Elliot of Borthwickbrae — whose son William Elliott of Borthwickbrae, 1764–1832, later became Elliott-Lockhart). Beattie places William’s death in 1776, though Roxburgh Sasines prove his brother Gilbert succeeded as heir by 27 Apr 1775. Beattie also traces Walter to “old Bailiff Laing of Hawick” — comparable to Bailie James Laing of Hawick (from 1670 into the 1680s) in Annals of Hawick.',
+      'Annals of a Border Club (pp. 246–247) records Walter Laing (Chamberlain to the Duke of Buccleuch, Selkirk) dying at Todshawhaugh on 1 Feb 1736 (OCR “zst”: 1st or 21st), aged 86 (b. c. 1650), and William Laing of Meikledale dying in 1774, aged 58 (b. c. 1716) — matching Roxburgh Sasines (27 Apr 1775) and correcting Beattie’s 1776 death date. Siblings included Gilbert (St. Petersburg), Violet (m. David Scott of Blackhall), Murzy (m. John Laing of Westerkirk), and Margaret (m. John Elliot of Borthwickbrae; son William Elliott-Lockhart, b. 30 Nov 1764 – d. 6 Aug 1832).',
     district: 'Scottish Borders',
     ref: 'The Chronicles of Muckledale, p. 121. Robson, pp. 135–137',
     kind: 'Historical sources',
