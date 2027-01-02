@@ -101,9 +101,11 @@ export const highlights = [
     category: 'Coincidence',
     conf: '100% roll · tree siblings provisional',
     summary:
-      'Mosca Daimsis is the single entry under دمسيس in Lebanon’s entire civil voter roll (3ayli.com), pointing to external Greek/Aegean/Anatolian origins rather than an Irish “Dempsey” link. The Sabbagha Family Tree (116751508) places her father Anthony/Antoine (1885–1972) in Izmir and Cyprus, her siblings across Beirut, Montreal (OPC Permit #701802, Daimsis Inc.), Athens, and St. Austell, Cornwall (where UK GRO indexes confirm Stephanos’s 1967 marriage and Anthony R. Daimsis’s 1972 birth).',
-    link: 'https://www.3ayli.com/',
-    linkLabel: '3AYLI ROLL ↗',
+      'Mosca Daimsis is the single entry under دمسيس in Lebanon’s civil voter roll (3ayli.com). Corporations Canada (#214621-5, inc. 21 Jan 1987) lists “Nosca Daimsis” (902 Rue Sherbrooke E, Montréal) as Director of I.A.C.G. International Aviation Consultant Group Inc. at 3436 Rue Saint-Denis, Suite 303 — the exact same building as brother Stephanos’s Daimsis Inc. (Permit #701802). UK GRO indexes confirm Stephanos’s 1967 St. Austell marriage and the births of Helen Victoria (1970; 2014 TCC 118) and Prof. Anthony R. Daimsis (1972, uOttawa). Siblings span Beirut, Montreal, and Athens.',
+    link: 'https://ised-isde.canada.ca/cc/lgcy/fdrlCrpDtls.html?Open=1&corpId=2146215&wbdisable=true',
+    linkLabel: 'CORP #214621-5 ↗',
+    altLink: 'https://www.3ayli.com/',
+    altLabel: '3AYLI ROLL ↗',
   },
   {
     id: 'aghnafarcan-twins',
