@@ -1,4 +1,4 @@
-import { highlights } from '../data/highlights.js?v=38';
+import { highlights } from '../data/highlights.js?v=39';
 
 export function initHighlights() {
   const host = document.getElementById('highlights-grid');
