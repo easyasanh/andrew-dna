@@ -1787,6 +1787,22 @@ export const records = [
     url: 'https://www.khoolood.com/',
     urlLabel: 'KHOOLOOD.COM ↗',
   },
+  {
+    nodeId: 'g2_stefanos',
+    alsoNodes: ['g2_calliopi', 'gg_victoria', 'pgm'],
+    id: 'greekancestry-daimsis',
+    source: 'GreekAncestry.net (Zeus PowerSearch, Free)',
+    event: 'Damtsos / Demsis / Kyriakides Refugee Register Check',
+    date: '1850s–1947',
+    names:
+      '0 records exist for Daims* / Δαϊμσ* / Daimsis across Greece and the Asia Minor Refugee Registers — confirming Daimsis is a transliterated/altered surname. Damts* / Δαμτσ* returns 25 rows, notably a 1935 Refugee Register family in Arnaoutkioi (Derkoi): Kalliopi Damtsaki i Ntoutsou (REF451286), Dimitrios (REF451287), Ilias (REF451288), and Christos (REF451289), plus Volos (1870s–1934) and Florina (1914) clusters. Dems* returns 10 rows (Kozani; Saframpoli REF106443). Kyriakid* returns 22 Smyrni rows (incl. 1850s student SR2427) and 10 Mersini (Tarsos & Adana) 1935 Refugee Register rows. Direct kinship unverified; father’s names are behind paid cart records.',
+    district: 'Derkoi · Smyrni · Mersini · Volos · Florina',
+    ref: 'REF451286–89 · REF106443 · SR2427',
+    kind: 'Historical sources',
+    conf: null,
+    url: 'https://greekancestry.net/search/',
+    urlLabel: 'GREEKANCESTRY SEARCH ↗',
+  },
 ];
 
 export const portraits = [
