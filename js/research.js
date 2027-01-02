@@ -1,7 +1,7 @@
-import { people, records, clusters, matches, shared } from '../data/archive.js?v=39';
-import { questions, routes, places } from '../data/research.js?v=39';
-import { name, conflicts } from './family.js?v=39';
-import { initUkFamilyMap } from './uk-family-map.js?v=39';
+import { people, records, clusters, matches, shared } from '../data/archive.js?v=40';
+import { questions, routes, places } from '../data/research.js?v=40';
+import { name, conflicts } from './family.js?v=40';
+import { initUkFamilyMap } from './uk-family-map.js?v=40';
 import { land } from '../data/land.js?v=28';
 const $ = (id) => document.getElementById(id);
 const byKey = Object.fromEntries(records.map((r) => [r.id, r]));
