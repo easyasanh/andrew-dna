@@ -184,6 +184,8 @@ export const observations = [
   ['laing', 'Birth / baptism', '2 Apr 1773', 'ScotlandsPeople OPR Stow 699 20/104 (FR1000)'],
   ['walter_laing', 'Birth / baptism', 'c. 1650 (d. Feb 1736, aged 86)', 'Annals of a Border Club, pp. 246–247'],
   ['walter_laing', 'Birth / baptism', '27 Nov 1694 (son of John Laing)', 'ScotlandsPeople OPR Westerkirk 854 10/5 (possible namesake/nephew)'],
+  ['robert', 'Birth / baptism', '1801', 'Family archive notes'],
+  ['robert', 'Birth / baptism', '15 Jun 1802 (James Black & Elizabeth Kerr)', 'ScotlandsPeople OPR Girvan 594 20/170 (FR374)'],
   ['gg_victoria', 'Surname', 'Kyriakos (فيكتوريا كيرياكوس)', 'Baalbek civil roll (3ayli.com)'],
   ['gg_victoria', 'Surname', 'Kiriakides (Κυριακίδης)', 'Sabbagha Family Tree (Ancestry 116751508)'],
 ];

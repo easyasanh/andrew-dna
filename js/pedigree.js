@@ -8,10 +8,10 @@ import {
   matches,
   snapshot,
   reviewed,
-} from '../data/archive.js?v=41';
-import { questions } from '../data/research.js?v=41';
-import { ids, name, forPerson, relationship, trace, conflicts, edges } from './family.js?v=41';
-import { initResearch } from './research.js?v=41';
+} from '../data/archive.js?v=42';
+import { questions } from '../data/research.js?v=42';
+import { ids, name, forPerson, relationship, trace, conflicts, edges } from './family.js?v=42';
+import { initResearch } from './research.js?v=42';
 
 const $ = (id) => document.getElementById(id);
 const simplify = (s) =>
