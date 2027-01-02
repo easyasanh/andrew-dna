@@ -1422,3 +1422,47 @@ body:has(#paper-profile)>:not(#paper-profile){display:none!important}
     gap: 4px;
   }
 }
+
+/* 08A. I.A.C.G. Corporate Dossier */
+.iacg-title {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.iacg-lead p {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  max-width: 78ch;
+}
+
+.iacg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--line, var(--border));
+  border-left: 1px solid var(--line, var(--border));
+}
+
+.iacg-cell {
+  border-right: 1px solid var(--line, var(--border));
+  border-bottom: 1px solid var(--line, var(--border));
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.iacg-k {
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted, #666);
+}
+
+.iacg-v {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--ink);
+  word-break: break-word;
+}
