@@ -1771,6 +1771,22 @@ export const records = [
     altUrl: 'https://www.khoolood.com/georges-rony-robert-sabbagha-obituary/43516',
     altLabel: 'SABBAGHA OBITUARY ↗',
   },
+  {
+    nodeId: 'pgf',
+    alsoNodes: ['claude', 'gu_beauty'],
+    id: 'khoolood-hariz',
+    source: 'Khoolood (Lebanese Obituaries)',
+    event: 'Fredy Hariz, Beauty Hariz & Zahlé Hreiz Notices',
+    date: '2023–2024',
+    names:
+      'Khoolood explicitly lists فريدي حريز (wife كلود خوّام / Claude Khawam) in the obituary and annual memorial of Josephine Georges Bou Yazbeck. A separate notice names بيوتي حريز (Beauty Hariz, wife of Eng. Tony, head of finance at Furn el-Chebbak Municipality) in the obituary of Emile Alfred Ghaoui. Zahlé Hariz/Hreiz notices (Al-Bayader cemetery) span both Greek Orthodox (St. Nicholas Midan: Ramona Jamil Hariz) and Melkite Greek Catholic (Mar Elias Tawk: Ibrahim & Hilda Jamil Hariz; also Nehad Tawfiq Hariz, brother Elias Tawfiq Hariz — kinship to Toufic Iskandar Hreiz unverified).',
+    district: 'Beirut · Furn el-Chebbak · Zahlé · Baalbek',
+    ref: 'Khoolood.com notices',
+    kind: 'Historical sources',
+    conf: 90,
+    url: 'https://www.khoolood.com/',
+    urlLabel: 'KHOOLOOD.COM ↗',
+  },
 ];
 
 export const portraits = [
