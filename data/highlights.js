@@ -33,7 +33,7 @@ export const highlights = [
     category: '1600s lead',
     conf: 'Provisional · Requires parish link',
     summary:
-      'Annals of Hawick (1850) records James Laing serving as Bailie of Hawick starting in 1670 — a direct match for Beattie’s “old Bailiff Laing of Hawick.” Unconfirmed border genealogies link him to Helen Eliot (of Stobs) and parents Adam Laing × Isobell Armstrong (“Jock of the Glen”). Linking Walter Laing back to James remains open alongside John Laing of Westerkirk (1696).',
+      'Annals of Hawick (1850) records James Laing serving as Bailie of Hawick starting in 1670 — a direct match for Beattie’s “old Bailiff Laing of Hawick.” Unconfirmed web trees link him to Helen Eliot “of Stobs” (daughter of William Eliot × Jeanne/Margaret Murray) and parents Adam Laing × Isobell Armstrong (“Jock of the Glen”). Baronetage records refute the 2nd Baronet Stobs link: Sir William Eliott (c. 1645–1694) did not marry Margaret Murray until 3 Feb 1680, after Helen’s supposed 1653 child. Linking Walter Laing back to James (Hawick) or John Laing of Westerkirk (1690 & 1696 Acts of Supply) remains open.',
     link: 'https://www.rps.ac.uk/search.php?action=fc&fn=williamii_trans&id=55172&type=trans',
     linkLabel: '1696 PARLIAMENTARY ACT ↗',
   },

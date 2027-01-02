@@ -1575,9 +1575,9 @@ export const records = [
     id: 'laing-1696',
     source: 'Records of the Parliaments of Scotland',
     event: 'John Laing of Westerkirk in the supply commission',
-    date: '25 Sep 1696',
+    date: '1690 & 25 Sep 1696',
     names:
-      'The act names John Laing as the Duchess of Buccleuch’s bailie and chamberlain. A local history identifies him as a candidate for Walter’s father. Walter’s parish identification and the descent to the Johnston family are open.',
+      'The 1690 and 1696 Acts of Supply (Records of the Parliaments of Scotland) name Mr. John Laing of Westerkirk as Commissioner of Supply and the Duchess of Buccleuch’s bailie and chamberlain. A local history identifies him as a candidate for Walter’s father. Walter’s parish identification and the descent to the Johnston family remain open.',
     district: 'Westerkirk, Dumfriesshire',
     ref: 'NRS PA2/36, ff. 229–236v',
     kind: 'Historical sources',
