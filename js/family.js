@@ -1,5 +1,5 @@
-import { people, parents, links, records, matches, shared, portraits } from '../data/archive.js?v=37';
-import { observations, questions } from '../data/research.js?v=37';
+import { people, parents, links, records, matches, shared, portraits } from '../data/archive.js?v=38';
+import { observations, questions } from '../data/research.js?v=38';
 export const ids = Object.keys(people);
 export const name = (id) => people[id].name;
 export const forPerson = (id) => records.filter((r) => r.nodeId === id || r.alsoNodes?.includes(id));
